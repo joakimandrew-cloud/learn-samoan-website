@@ -191,7 +191,7 @@ export default function GrandmotherQuiz() {
                   {chosen && (
                     <div className="qz-foot" ref={footRef}>
                       <button type="button" className="btn btn-primary" onClick={next}>
-                        {idx + 1 >= TOTAL ? COPY.finish : COPY.next} <span className="arr">→</span>
+                        {idx + 1 >= TOTAL ? COPY.finish : COPY.next} <EntryMotif size={20} />
                       </button>
                     </div>
                   )}

@@ -190,7 +190,7 @@ export default function Quiz() {
               <div className="qz-foot" ref={footRef}>
                 <span className="qz-hint kbd-only">{answered ? <>Press <kbd>Enter</kbd> to continue</> : <>Press <kbd>A</kbd>–<kbd>D</kbd> to answer</>}</span>
                 <button className="btn btn-primary" onClick={next} disabled={!answered}>
-                  {idx + 1 >= total ? 'See your score' : 'Next question'} <span className="arr">→</span>
+                  {idx + 1 >= total ? 'See your score' : 'Next question'} <EntryMotif size={20} />
                 </button>
               </div>
             </Motion.div>

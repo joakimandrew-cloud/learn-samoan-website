@@ -1,13 +1,16 @@
+/* The quiz parts. The first block is the shared base: the chapter quiz, the grandmother test
+   and the home page's practice preview (home-practice-film.css) all read it. The quiz pages'
+   own look in the white mix follows it, under .qz and .gq. */
 .qz { min-height: calc(100vh - 70px); background: var(--paper-soft); display: flex; flex-direction: column; }
 .qz-top { background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: var(--hdr-top); transition: top .45s var(--ease-out); z-index: 10; }
 .qz-top-in { max-width: 980px; margin: 0 auto; padding: 14px var(--gutter); display: flex; align-items: center; gap: 20px; }
-.qz-close { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; text-decoration: none; font-size: 26px; line-height: 1; border: 1px solid var(--line); flex: none; transition: all .2s; }
+.qz-close { width: 42px; height: 42px; display: grid; place-items: center; text-decoration: none; font-size: 26px; line-height: 1; border: 1px solid var(--line); flex: none; transition: all .2s; }
 .qz-close:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
 .qz-title { display: flex; flex-direction: column; min-width: 0; }
 .qz-k { font-family: var(--f-display); font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-size: 12px; color: var(--red); }
 .qz-t { font-weight: 650; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .qz-segs { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; }
-.qz-segs i { height: 8px; border-radius: 4px; background: var(--line); transition: background-color .4s; }
+.qz-segs i { height: 8px; background: var(--line); transition: background-color .4s; }
 .qz-segs i.cur { background: var(--ink); animation: segpulse 1.8s ease-in-out infinite; }
 .qz-segs i.ok { background: var(--success); }
 .qz-segs i.no { background: var(--error); }
@@ -23,16 +26,16 @@
 .qz-opts { display: flex; flex-direction: column; gap: 10px; }
 .qz-opt {
   display: grid; grid-template-columns: 40px 1fr 28px; align-items: center; gap: 16px; text-align: left; width: 100%;
-  background: var(--paper); border: 1.5px solid var(--line); border-radius: 16px; padding: 16px 18px; min-height: 68px;
+  background: var(--paper); border: 1.5px solid var(--line); padding: 16px 18px; min-height: 68px;
   font-family: var(--f-serif); font-size: 19px; line-height: 1.4;
   box-shadow: var(--shadow-1);
   transition: border-color .2s, transform .25s var(--ease-out), background-color .25s, opacity .3s, box-shadow .25s;
 }
 .qz-opt .to { color: var(--red); }
 .qz-opt:hover:not(:disabled):not(.is-right):not(.is-wrong) { border-color: var(--ink); transform: translateX(4px); box-shadow: var(--shadow-2); }
-.qz-l { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-family: var(--f-display); font-weight: 800; font-size: 17px; background: var(--paper-soft); border: 1px solid var(--line); transition: all .25s; }
+.qz-l { width: 40px; height: 40px; display: grid; place-items: center; font-family: var(--f-display); font-weight: 800; font-size: 17px; background: var(--paper-soft); border: 1px solid var(--line); transition: all .25s; }
 .qz-opt:hover .qz-l { background: var(--ink); color: #fff; border-color: var(--ink); }
-.qz-mark { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-family: var(--f-ui); }
+.qz-mark { width: 28px; height: 28px; display: grid; place-items: center; font-weight: 800; font-family: var(--f-ui); }
 .qz-opt.is-right { border-color: var(--success); background: var(--success-soft); }
 .qz-opt.is-right .qz-l, .qz-opt.is-right .qz-mark { background: var(--success); color: #fff; border-color: var(--success); }
 .qz-opt.is-wrong { border-color: var(--error); background: var(--error-soft); animation: shake .4s; }
@@ -41,7 +44,7 @@
 @keyframes shake { 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
 
 .qz-why { overflow: hidden; }
-.qz-why-in { margin-top: 18px; display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 22px 24px; border-radius: 18px; background: var(--band); color: #fff; }
+.qz-why-in { margin-top: 18px; display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 22px 24px; background: var(--band); color: #fff; }
 .qz-why-tile { width: 44px; height: 44px; }
 .qz-why-tile .kp-tile { width: 100%; height: 100%; }
 .qz-why.no .qz-why-tile .kp-tile { color: var(--error); }
@@ -55,7 +58,7 @@
 
 .qz-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 28px; }
 .qz-hint { font-size: 13.5px; color: var(--muted); }
-kbd { font-family: var(--f-ui); font-size: 12px; font-weight: 600; padding: 2px 7px; border-radius: 6px; background: var(--paper); border: 1px solid var(--line-strong); box-shadow: 0 1px 0 var(--line-strong); }
+kbd { font-family: var(--f-ui); font-size: 12px; font-weight: 600; padding: 2px 7px; background: var(--paper); border: 1px solid var(--line-strong); }
 .qz-l { box-shadow: none; }
 .qz-foot .btn:disabled { opacity: .35; pointer-events: none; }
 
@@ -74,7 +77,7 @@ kbd { font-family: var(--f-ui); font-size: 12px; font-weight: 600; padding: 2px 
 .qz-res-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 30px; }
 .qz-review { width: 100%; margin-top: 64px; text-align: left; }
 .qz-review-h { font-family: var(--f-display); text-transform: uppercase; font-weight: 800; font-size: 32px; margin: 0 0 14px; }
-.qz-rv { display: grid; grid-template-columns: 50px 1fr; gap: 14px; padding: 22px; border-radius: 18px; background: var(--paper); border: 1px solid var(--line); margin-bottom: 10px; }
+.qz-rv { display: grid; grid-template-columns: 50px 1fr; gap: 14px; padding: 22px; background: var(--paper); border: 1px solid var(--line); margin-bottom: 10px; }
 .qz-rv-n { font-family: var(--f-display); font-weight: 800; font-size: 28px; color: var(--line-strong); }
 .qz-rv-q { font-family: var(--f-serif); font-size: 20px; margin: 0 0 12px; }
 .qz-rv-a { margin: 4px 0; font-size: 15px; font-family: var(--f-serif); }
@@ -90,7 +93,85 @@ kbd { font-family: var(--f-ui); font-size: 12px; font-weight: 600; padding: 2px 
   .qz-l { width: 34px; height: 34px; }
   .qz-hint { display: none; }
   .qz-foot .btn { width: 100%; }
-  .qz-foot { position: sticky; bottom: 0; background: linear-gradient(transparent, var(--paper-soft) 30%); padding: 20px 0 16px; margin-top: 12px; z-index: 5; }
+  .qz-foot { position: sticky; bottom: 0; background: var(--paper-soft); padding: 20px 0 16px; margin-top: 12px; z-index: 5; }
   .qz-why-in { grid-template-columns: 1fr; }
   .qz-why-tile { display: none; }
+}
+
+/* ───────── The quiz pages in the white mix (DECISIONS 2026-12-02; drawn in
+   reviews/2026-12-02-site-redesign/directions/4-mix/quiz.html): the question in a 2 px ink
+   frame, the answers in ruled rows with square letter keys, progress as square cells. Right
+   and wrong keep their green and red. ───────── */
+.qz { background: var(--paper); }
+.qz .qz-top { border-bottom: 1px solid var(--rule); }
+.qz .qz-top-in { display: grid; grid-template-columns: 44px auto minmax(0, 1fr) auto; align-items: center; gap: 22px; max-width: var(--max); min-height: 76px; padding: 0 var(--gutter); }
+.qz .qz-close { width: 44px; height: 44px; border: 1.5px solid var(--rule); color: var(--ink); font-size: 26px; transition: none; }
+.qz .qz-close:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.qz .qz-k { font-size: 12px; letter-spacing: .16em; }
+.qz .qz-t { font-weight: 600; line-height: 1.3; }
+:is(.qz, .gq) .qz-segs { flex: 1; width: 100%; gap: 4px; }
+.qz .qz-top .qz-segs { justify-self: center; max-width: 520px; }
+:is(.qz, .gq) .qz-segs i { height: 10px; border: 1.5px solid var(--rule); background: none; }
+:is(.qz, .gq) .qz-segs i.cur { border-color: var(--red); background: var(--red); }
+:is(.qz, .gq) .qz-segs i.ok { border-color: var(--success); background: var(--success); }
+:is(.qz, .gq) .qz-segs i.no { border-color: var(--error); background: var(--error); }
+.qz .qz-tally { min-width: 0; color: var(--muted); font: 700 13px/1.3 var(--f-display); letter-spacing: .16em; text-transform: uppercase; }
+
+.qz .qz-stage { padding: 64px var(--gutter) 80px; }
+.qz .qz-card { max-width: 800px; border: 2px solid var(--rule); background: var(--paper); }
+.qz .qz-count { display: flex; align-items: center; gap: 14px; margin: 0; border-bottom: 2px solid var(--rule); color: var(--muted); font: 700 14px/1.3 var(--f-display); letter-spacing: .16em; text-transform: uppercase; }
+.qz .qz-count .display { display: grid; place-items: center; width: 52px; min-height: 52px; margin: 0; background: var(--ink); color: #fff; font-size: 28px; line-height: 1; letter-spacing: 0; vertical-align: 0; }
+.qz .qz-q { margin: 30px 32px 28px; font-weight: 500; font-size: 36px; line-height: 1.25; letter-spacing: -.01em; }
+.qz .qz-q .to { font-size: 1.05em; }
+.qz .qz-opts { margin: 0 32px 32px; }
+.qz .qz-why { margin: -14px 32px 32px; }
+
+/* Answers: ruled rows that share their hairlines. */
+:is(.qz, .gq) .qz-opts { gap: 0; border: 1px solid var(--rule); }
+:is(.qz, .gq) .qz-opt { grid-template-columns: 34px minmax(0, 1fr) 24px; gap: 18px; min-height: 66px; padding: 12px 20px; border: 0; background: var(--paper); box-shadow: none; transition: background-color .15s ease, opacity .2s ease; }
+:is(.qz, .gq) .qz-opt + .qz-opt { border-top: 1px solid var(--rule); }
+:is(.qz, .gq) .qz-opt:hover:not(:disabled):not(.is-right):not(.is-wrong) { background: var(--paper-soft); box-shadow: none; transform: none; }
+:is(.qz, .gq) .qz-opt:focus-visible { position: relative; z-index: 1; }
+:is(.qz, .gq) .qz-l { width: 34px; height: 34px; padding: 0; border: 1.5px solid var(--rule); background: var(--paper); color: var(--ink); font-weight: 700; font-size: 16px; transition: none; }
+:is(.qz, .gq) .qz-opt:hover:not(:disabled):not(.is-right):not(.is-wrong) .qz-l { background: var(--ink); border-color: var(--ink); color: #fff; }
+:is(.qz, .gq) .qz-mark { width: 24px; height: 24px; }
+:is(.qz, .gq) .qz-opt.is-right { background: var(--success-soft); }
+:is(.qz, .gq) .qz-opt.is-right .qz-l, :is(.qz, .gq) .qz-opt.is-right .qz-mark { border-color: var(--success); background: var(--success); color: #fff; }
+:is(.qz, .gq) .qz-opt.is-wrong { background: var(--error-soft); }
+:is(.qz, .gq) .qz-opt.is-wrong .qz-l, :is(.qz, .gq) .qz-opt.is-wrong .qz-mark { border-color: var(--error); background: var(--error); color: #fff; }
+
+/* What the answer was, and why. */
+:is(.qz, .gq) .qz-why-in { margin-top: 0; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
+:is(.qz, .gq) .qz-why.ok .qz-why-h { color: var(--success); }
+:is(.qz, .gq) .qz-why.no .qz-why-h { color: var(--error); }
+:is(.qz, .gq) .qz-why-p, :is(.qz, .gq) .qz-why-c strong { color: var(--ink); }
+:is(.qz, .gq) .qz-why-p .to { color: var(--red); }
+:is(.qz, .gq) .qz-why-c { border-color: var(--rule); }
+
+.qz .qz-foot { flex-wrap: wrap; margin-top: 0; padding: 16px 32px; border-top: 1px solid var(--rule); }
+.qz .qz-hint { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+:is(.qz, .gq) .qz-hint kbd { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 5px; border: 1.5px solid var(--rule); color: var(--ink); font: 700 13px/1 var(--f-display); }
+:is(.qz, .gq) .qz-foot .btn:disabled { opacity: 1; border-color: color-mix(in srgb, var(--ink) 25%, transparent); background: var(--paper-soft); color: var(--muted); }
+
+/* The result. The score stands in a square frame; the misses are ruled rows. */
+:is(.qz, .gq) .ring { display: none; }
+:is(.qz, .gq) .qz-score { border: 2px solid var(--rule); }
+.qz .qz-results .qz-k { letter-spacing: .16em; }
+:is(.qz, .gq) .qz-review-h { margin: 0; padding-bottom: 14px; border-bottom: 3px solid var(--rule); }
+:is(.qz, .gq) .qz-rv { margin: 0; padding: 22px 0; border: 0; border-bottom: 1px solid var(--rule); background: none; }
+:is(.qz, .gq) .qz-rv-n { color: var(--red); }
+
+@media (max-width: 700px) {
+  .qz .qz-top-in { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 8px 14px; padding-top: 10px; padding-bottom: 12px; }
+  .qz .qz-top .qz-segs { grid-column: 1 / -1; grid-row: 2; max-width: none; }
+  .qz .qz-stage { padding: 28px var(--gutter) 60px; }
+  .qz .qz-card { margin: 0 calc(-1 * var(--gutter)); border-left: 0; border-right: 0; }
+  .qz .qz-q { margin: 22px 20px; font-size: 27px; }
+  .qz .qz-opts { margin: 0 20px 24px; }
+  .qz .qz-why { margin: -8px 20px 24px; }
+  :is(.qz, .gq) .qz-opt { gap: 14px; padding: 12px 14px; font-size: 17px; }
+  .qz .qz-foot { position: sticky; bottom: 0; z-index: 5; margin-top: 0; padding: 14px 20px; background: var(--paper); }
+  .qz .qz-foot .btn { width: 100%; }
+  .qz .qz-hint { display: none; }
+  :is(.qz, .gq) .qz-why-in { padding: 18px; }
 }
