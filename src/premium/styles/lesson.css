@@ -125,6 +125,10 @@
 .fig-t { font: 800 24px/1.1 var(--f-display); letter-spacing: .01em; text-transform: uppercase; }
 .fig figcaption { position: relative; margin: 12px 0 0; color: var(--muted); font: 450 14px/1.55 var(--f-ui); }
 .ix-fig > :not(.fig-head, figcaption), .fx-panel { padding: 24px 26px 26px; border: 1px solid var(--rule); background: #fff; }
+/* A tile the engine draws wider than its stage is cut at the panel's edge, as the old card cut
+   it, so it never widens the page (Chapter 45 on a phone with motion reduced). Only sideways:
+   the panel's padding keeps every focus ring inside it whole. */
+.fx-panel { overflow-x: clip; }
 
 /* Anatomy: the parts of one sentence on the flat blue block. Each part is outlined in white;
    the chosen one is a white cell in a 3 px ink border; the reading sits below in a white cell. */
