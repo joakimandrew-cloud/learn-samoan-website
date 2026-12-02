@@ -111,13 +111,13 @@
 .wr-home__book-or,
 .wr-home__book-note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* The Refined Cutouts cover on a flat blue block. */
+/* The Refined Cutouts cover sits on the same paper as the hero copy. */
 .wr-home__hero-visual { display: grid; min-width: 0; }
 .wr-home__hero-book {
   display: grid;
   grid-template-rows: 1fr auto;
   margin: 0;
-  background: var(--red);
+  background: var(--paper);
 }
 .wr-home__cover { position: relative; aspect-ratio: 470 / 602; max-height: 602px; overflow: hidden; }
 .wr-home__cover-art {
@@ -127,7 +127,7 @@
   width: min(85%, 400px);
   /* Centre the book itself within the original mockup's image bounds. */
   transform: translate(-52.1%, -49.4%);
-  filter: drop-shadow(0 5px 9px #091c43a0);
+  filter: drop-shadow(0 5px 8px #1a18152b);
 }
 .wr-home__cover-art img {
   display: block;
@@ -143,12 +143,13 @@
 .wr-home__hero-book figcaption {
   display: flex;
   align-items: center;
+  justify-content: center;
   min-height: 73px;
   padding: 14px 5%;
-  border-top: 1px solid color-mix(in srgb, #fff 55%, transparent);
-  color: #fff;
+  color: var(--muted);
   font-size: 13px;
   line-height: 1.4;
+  text-align: center;
 }
 
 /* ---- The tile band, kept ---- */
