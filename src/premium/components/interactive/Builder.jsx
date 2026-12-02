@@ -2,8 +2,8 @@
  * Figure: build a sentence by choosing one option per slot. Only sentences the
  * chapter prints can appear: choosing an option shows the printed sentence
  * that uses it, keeping as many of the other choices as the chapter allows.
- * Options that need another slot to move are drawn lighter. Until the student
- * chooses, it shows the printed sentences one after another, in their own
+ * Options that need another slot to move are drawn lighter. While the student
+ * is not using it, it shows the printed sentences one after another, in their own
  * order, in the same one-at-a-time queue as the moving figures (loop.js).
  * The Tongan site's Lesson 1 "build any sentence" figure, made general.
  *

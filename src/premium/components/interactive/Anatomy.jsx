@@ -1,6 +1,6 @@
 /**
  * Figure: the parts of one printed sentence, in order. Tap a part to read
- * what it does; until then the figure goes round the parts by itself, in the
+ * what it does; otherwise the figure goes round the parts by itself, in the
  * same one-at-a-time queue as the moving figures (loop.js).
  * The Tongan site's Lesson 1 "three parts" figure, made general.
  *
@@ -22,7 +22,7 @@ export default function Anatomy({ data, id }) {
   const [on, setOn] = useState(0)
   const ref = useRef(null)
   // One turn goes round every part and back to the first; scrolled away, it starts again from the first.
-  const auto = useLoop({ id, rootRef: ref, count: parts.length, at: on, play: roundTurn(parts.length, setOn, PART_MS), away: () => setOn(0) })
+  const auto = useLoop({ id, rootRef: ref, count: parts.length, at: on, play: roundTurn(parts.length, setOn, { at: on, dwell: PART_MS }), away: () => setOn(0) })
   const part = parts[on]
   // A part of more than one word, or a long one, is set smaller so three parts still sit side by side on a phone.
   const long = parts.some(p => [...String(p.sm)].length > 6)

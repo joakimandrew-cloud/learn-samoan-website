@@ -4,8 +4,9 @@
  * Tap a form to read it: its meaning, a note and a printed example. With
  * `quiz`, a second mode, Find the form, asks for every form once by its
  * meaning, in a fresh order each round, and counts the ones found first time.
- * Until the student takes over, it reads one form after another, in reading
- * order, in the same one-at-a-time queue as the moving figures (loop.js).
+ * While the student is not using it, it reads one form after another, in reading
+ * order, in the same one-at-a-time queue as the moving figures (loop.js); never in
+ * Find the form, where it would answer for them.
  * The Tongan site's pronoun paradigm drill and clusivity matrix, made a
  * figure and fed from chapter data.
  *
@@ -100,6 +101,7 @@ export default function Grid({ data, id }) {
   const exploreRef = useRef(null)
   const quizRef = useRef(null)
   const rootRef = useRef(null)
+  const asking = Boolean(data.quiz) && mode === 'quiz'
   // Each turn reads the next form in reading order, and round again.
   const at = Math.max(0, entries.findIndex(e => e.key === selected))
   const auto = useLoop({
@@ -108,9 +110,9 @@ export default function Grid({ data, id }) {
     count: entries.length,
     at,
     play: nextTurn(() => setSelected(key => entries[(entries.findIndex(e => e.key === key) + 1) % entries.length].key)),
+    busy: () => asking,
   })
 
-  const asking = Boolean(data.quiz) && mode === 'quiz'
   const total = quiz.order.length
   const targetKey = quiz.at < total ? quiz.order[quiz.at] : null
   const target = targetKey ? byKey.get(targetKey) : null

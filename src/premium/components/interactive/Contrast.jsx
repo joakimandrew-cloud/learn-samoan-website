@@ -6,8 +6,8 @@
  * first form (toggle) or from the step before (steps) are marked in the
  * accent colour; inside a word built from an earlier one, only the letters it
  * adds. A form with a tune draws its pitch contour over the words: the Tongan
- * site's Lesson 1 intonation figure, made general. Until the student takes
- * over, it goes through its forms by itself and back to the first, and keeps
+ * site's Lesson 1 intonation figure, made general. While the student is not
+ * using it, it goes through its forms by itself and back to the first, and keeps
  * going, in the same one-at-a-time queue as the moving figures (loop.js).
  *
  * data: {
@@ -69,7 +69,7 @@ export default function Contrast({ data, id }) {
 
   const go = i => setView(v => (i === v.at || i < 0 || i >= n ? v : { at: i, from: v.at }))
   // One turn goes through every form and back to the first; scrolled away, it starts again from the first.
-  const auto = useLoop({ id, rootRef, count: n, at, play: roundTurn(n, go), away: () => setView({ at: 0, from: null }) })
+  const auto = useLoop({ id, rootRef, count: n, at, play: roundTurn(n, go, { at }), away: () => setView({ at: 0, from: null }) })
   const step = d => setView(v => {
     const i = v.at + d
     return i < 0 || i >= n ? v : { at: i, from: v.at }

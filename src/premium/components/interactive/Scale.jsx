@@ -2,8 +2,8 @@
  * Figure: printed forms placed along a line (time, distance, degree) or on a
  * small map (directions, positions). Choose a form, by tapping it or with
  * the arrow keys, to read its printed example in the panel underneath. One
- * form is chosen at a time. Until the student chooses, it reads one form after
- * another, in order along the line, in the same one-at-a-time queue as the
+ * form is chosen at a time. While the student is not using it, it reads one form
+ * after another, in order along the line, in the same one-at-a-time queue as the
  * moving figures (loop.js).
  *
  * A line runs left to right, from `axis.from` to `axis.to`. When the figure
