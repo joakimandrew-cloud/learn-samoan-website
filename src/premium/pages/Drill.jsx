@@ -26,6 +26,7 @@ import chapters from '@app/data/chapters.json'
 import '../styles/interactive.css'
 import '../styles/source-core.css'
 import '../styles/catalog.css'
+import '../styles/chapter-page.css'
 
 const DailyWords = lazy(() => import('../drills/DailyWords.jsx'))
 const WIDGETS = { pick: Pick, order: Order, match: Match, sort: Sort, type: Type }
@@ -107,7 +108,7 @@ export default function Drill() {
 
   const Widget = item ? WIDGETS[item.kind] : null
   return (
-    <section className="source-drill-shell" data-drill-id={id}>
+    <section className="source-drill-shell drill-page pl" data-drill-id={id}>
       <div className="premium-core ix-practice" onKeyDown={keepControlKeysLocal}>
         <DrillFrame
           backTo="/drills"

@@ -81,7 +81,6 @@
   min-height: 44px;
   align-items: center;
   border: 1px solid var(--line-strong);
-  border-radius: 999px;
   background: var(--paper);
   padding: 0 14px;
   color: var(--ink);
@@ -109,7 +108,6 @@
   min-width: 0;
   scroll-margin-top: calc(var(--hdr-h) + 24px);
   border: 1px solid var(--line-strong);
-  border-radius: 20px;
   background: var(--paper);
   padding: clamp(22px, 4vw, 42px);
   box-shadow: var(--shadow-1);
@@ -173,7 +171,6 @@
   max-width: 100%;
   overflow-x: auto;
   border: 1px solid var(--line-strong);
-  border-radius: 12px;
   background: var(--paper);
   overscroll-behavior-inline: contain;
 }
@@ -273,7 +270,6 @@
 .premium-reference .browse-panel {
   overflow: hidden;
   border: 1px solid var(--line-strong);
-  border-radius: 20px;
   background: var(--paper);
   box-shadow: var(--shadow-1);
 }
@@ -400,7 +396,6 @@
   width: 100%;
   max-width: none;
   border: 1px solid var(--line-strong);
-  border-radius: 22px;
   background: var(--paper);
   padding: clamp(24px, 5vw, 58px);
   box-shadow: var(--shadow-2);
@@ -438,7 +433,6 @@
 
 .premium-reference .reading-page > div:first-child > div:last-child > span {
   border: 1px solid var(--line-strong);
-  border-radius: 999px;
   background: var(--paper-soft);
   padding: 6px 10px;
   color: var(--muted);
@@ -475,7 +469,6 @@
 .premium-reference .reading-page blockquote {
   margin: 22px 0;
   border-left: 4px solid var(--orange);
-  border-radius: 0 12px 12px 0;
   background: var(--orange-soft);
   padding: 18px 20px;
   color: var(--ink);
@@ -488,7 +481,6 @@
   margin: 20px 0 24px;
   overflow: hidden;
   border: 1px solid var(--line-strong);
-  border-radius: 14px;
   background: var(--line);
 }
 
@@ -525,7 +517,6 @@
   gap: 8px;
   margin: 20px 0 0;
   padding: 22px 22px 22px 42px;
-  border-radius: 14px;
   background: var(--paper-warm);
 }
 
@@ -595,7 +586,6 @@
 .premium-reference-help-card {
   min-width: 0;
   border: 1px solid var(--line-strong);
-  border-radius: 20px;
   background: var(--paper);
   padding: clamp(24px, 4vw, 40px);
   box-shadow: var(--shadow-1);
@@ -734,7 +724,6 @@
 
   .premium-reference-article .premium-core {
     padding: 22px 18px;
-    border-radius: 16px;
   }
 
   .premium-reference .reading-page h1 {
@@ -783,67 +772,124 @@
   margin-top: 0;
 }
 
-.book-page--charts .ls-grid {
-  padding-top: clamp(34px, 5vw, 58px);
-}
-
-.book-page--charts .ls-sec {
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
-  background: var(--paper);
-  padding: clamp(20px, 3vw, 36px);
-}
-
-.book-page--charts .ls-sec + .ls-sec {
-  margin-top: 24px;
-  border-top: 1px solid var(--line-strong);
-}
-
-.book-page--charts .ls-sec-head {
-  margin-bottom: 22px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--line);
-}
-
-.book-page--charts .ls-sec-head .ls-h2 {
-  color: var(--red);
-}
-
-.book-page--charts .tbl-scroll {
-  border: 1px solid var(--line-strong);
-  border-radius: 12px;
-  background: var(--paper);
-  overscroll-behavior-inline: contain;
-}
-
-.book-page--charts .tbl th,
-.book-page--charts .tbl td {
-  border-right: 1px solid var(--line);
-  padding: 13px 15px;
-}
-
-.book-page--charts .tbl tr > *:last-child {
-  border-right: 0;
-}
-
-.book-page--charts .tbl thead th {
-  background: var(--ink);
-  color: var(--paper);
-  font: 750 12px/1.4 var(--f-ui);
-  letter-spacing: .08em;
-}
-
-.book-page--charts .tbl thead th .to {
-  color: var(--paper);
-}
-
 @media (max-width: 640px) {
-  .book-page--charts .tbl th,
-  .book-page--charts .tbl td {
-    padding: 10px 12px;
-  }
-
   .premium-reference.book-page-next {
     margin-top: 40px;
   }
+}
+
+/* ───────── The white mix (DECISIONS 2026-12-02) ─────────
+   The topic articles (/greetings, /alphabet) and the three book pages (/introduction,
+   /pronunciation, /charts) keep their layouts and take the site's rules: a 3 px ink rule
+   opens the page and each section, labels sit in outlined boxes, tables and examples are
+   ruled with ink hairlines, notes are ink outlines. Nothing is rounded or shaded. */
+.premium-reference { background: var(--paper); }
+
+/* A topic article. */
+.premium-reference-article { padding: 48px var(--gutter) clamp(90px, 12vw, 150px); }
+.premium-reference-article-shell { width: min(100%, 920px); padding-top: 12px; border-top: 3px solid var(--rule); }
+.premium-reference .premium-reference-crumbs { margin-bottom: 14px; color: var(--muted); font-weight: 500; }
+.premium-reference .premium-reference-crumbs a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.premium-reference .premium-reference-crumbs a:hover { text-decoration: underline; }
+.wr-inner .premium-reference-article .premium-core { padding: 0; border: 0; background: none; }
+.premium-reference .reading-page > div:first-child { margin-bottom: 0; padding-bottom: 30px; border-bottom: 0; }
+.premium-reference .reading-page > div:first-child > div:first-child { display: inline-block; margin-bottom: 0; padding: 7px 12px 6px; border: 1.5px solid var(--rule); color: var(--red); font: 700 13px/1.25 var(--f-display); letter-spacing: .2em; }
+.premium-reference .reading-page h1 { max-width: 820px; margin: 26px 0 24px; font: 800 clamp(56px, 5.8vw, 80px)/.94 var(--f-display); letter-spacing: -.005em; }
+.premium-reference .reading-page :is(h1, h2) [lang='sm'] { font-family: var(--f-serif); font-style: italic; font-weight: 500; letter-spacing: 0; text-transform: none; }
+/* The chips: joined square cells. */
+.premium-reference .reading-page > div:first-child > div:last-child { gap: 0; padding: 1px 0 0 1px; }
+.premium-reference .reading-page > div:first-child > div:last-child > span { margin: -1px 0 0 -1px; padding: 8px 14px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font-size: 13px; font-weight: 600; }
+.premium-reference .reading-page > div:first-child > div:last-child > span [lang='sm'] { color: var(--red); font: italic 450 16px/1.2 var(--f-serif); }
+.premium-reference .reading-page h2 { margin: 64px 0 20px; padding: 22px 0 0; border-top: 3px solid var(--rule); border-bottom: 0; color: var(--ink); font: 800 clamp(34px, 3.6vw, 48px)/.95 var(--f-display); letter-spacing: -.005em; text-wrap: balance; }
+.premium-reference .reading-page > div:last-child > h2:first-child { margin-top: 34px; }
+.premium-reference .reading-page h3 [lang='sm'] { font-family: var(--f-serif); font-style: italic; font-weight: 450; }
+.premium-reference .reading-page h3 { margin: 40px 0 12px; font: 650 22px/1.25 var(--f-ui); letter-spacing: -.01em; text-transform: none; }
+.premium-reference .reading-page p, .premium-reference .reading-page li { font: 19px/1.62 var(--f-serif); }
+.premium-reference .reading-page :is(p, li, td, blockquote) [lang='sm'] { color: var(--red); font-family: var(--f-serif); font-style: italic; font-weight: 450; }
+.premium-reference .reading-page blockquote { margin: 30px 0; padding: 18px 24px; border: 1.5px solid var(--rule); background: var(--paper); font: 400 15.5px/1.6 var(--f-ui); }
+/* Examples: a plate of ruled cells under a 3 px rule, the Sāmoan in the blue. */
+.premium-reference .reading-page .example-block { gap: 0; margin: 28px 0 36px; overflow: visible; border: 1px solid var(--rule); border-top: 3px solid var(--rule); background: var(--paper); }
+.premium-reference .reading-page .example-pair { align-items: baseline; padding: 18px 24px 20px; background: none; }
+.premium-reference .reading-page .example-pair + .example-pair { border-top: 1px solid var(--rule); }
+.premium-reference .reading-page .example-samoan { color: var(--red); font: italic 450 26px/1.2 var(--f-serif); }
+.premium-reference .reading-page .example-english { color: var(--body); font: 15.5px/1.5 var(--f-ui); }
+/* Tables: a 3 px rule over the head, a hairline under each row, no box. */
+.premium-reference .ch-table-wrap { border: 0; background: none; }
+.premium-reference .reading-page .ch-table-wrap { margin: 24px 0 30px; }
+.premium-reference .ch-table th, .premium-reference .ch-table td { padding: 11px 20px 11px 0; border-right: 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+.premium-reference .ch-table tr:last-child > * { border-bottom: 1px solid var(--rule); }
+.premium-reference .ch-table thead th { border-top: 3px solid var(--rule); background: none; color: var(--ink); font: 700 13px/1.5 var(--f-display); letter-spacing: .16em; }
+.premium-reference .reading-page .ch-table td { font: 400 16px/1.55 var(--f-ui); }
+.premium-reference .reading-page .ch-table td [lang='sm'] { font-size: 21px; }
+/* Where to read next: ruled rows. */
+.premium-reference .reading-page ul { display: block; margin: 20px 0 0; padding: 0; border-top: 3px solid var(--rule); background: none; list-style: none; }
+.premium-reference .reading-page ul li { border-bottom: 1px solid var(--rule); }
+.premium-reference .reading-page li a { display: flex; align-items: center; min-height: 56px; color: var(--ink); font: 650 17px/1.3 var(--f-ui); text-decoration: none; }
+.premium-reference .reading-page li a:hover { color: var(--red); }
+
+/* The Keep learning row on /charts: square cells. */
+.premium-reference .charts-jump { width: 100%; max-width: var(--max); margin-top: 40px; padding: 0 var(--gutter); border-bottom: 0; }
+.premium-reference .charts-jump > span { padding-top: 16px; font: 700 13px/1.3 var(--f-display); letter-spacing: .16em; }
+.premium-reference .charts-jump > div { gap: 0; padding: 1px 0 0 1px; }
+.premium-reference .charts-jump a, .wr-inner .premium-reference .charts-jump a { min-height: 48px; margin: -1px 0 0 -1px; padding: 0 16px; border: 1px solid var(--rule); font-size: 14px; font-weight: 600; }
+.wr-inner .premium-reference .charts-jump a:hover { border-color: var(--rule); background: var(--paper-soft); color: var(--ink); }
+.premium-reference .charts-jump a:focus-visible { position: relative; z-index: 1; }
+
+/* The three book pages. Their reading column carries the chapter page's rules (.pl); what is
+   the book pages' own (the opening, the page's list of sections, the section numbers) is here. */
+.wr-inner .book-page .ls-hero { padding: 48px 0 0; border-bottom: 0; background: var(--paper); }
+.wr-inner .book-page .ls-hero-grid { position: relative; display: block; padding-top: 10px; }
+.book-page .ls-hero-grid::before { content: ''; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); border-top: 3px solid var(--rule); }
+.book-page .crumbs { align-items: center; gap: 0 10px; color: var(--muted); }
+.book-page .crumbs a { min-width: 44px; min-height: 44px; }
+.book-page .ls-num { display: inline-block; margin: 6px 0 0; padding: 7px 12px 6px; border: 1.5px solid var(--rule); font-size: 13px; line-height: 1.25; }
+.wr-inner .book-page .ls-h1 { max-width: 900px; margin: 26px 0 24px; font-size: clamp(56px, 5.8vw, 80px); line-height: .94; text-wrap: balance; }
+.wr-inner .book-page .ls-line { padding-bottom: 0; }
+.wr-inner .book-page .ls-intro { max-width: 720px; margin: 0; color: var(--ink); font-size: 20px; line-height: 1.6; }
+.wr-inner .book-page .ls-grid { grid-template-columns: 240px minmax(0, 720px); gap: 96px; justify-content: start; padding-top: 0; padding-bottom: 96px; }
+.wr-inner .book-page .ls-body { padding-bottom: 0; color: var(--ink); font-size: 19px; line-height: 1.62; }
+.wr-inner .book-page .ls-body > .ls-sec:first-child { margin-top: 64px; }
+/* The section number stands above its heading: the left margin holds the list of sections. */
+.wr-inner .book-page .ls-body .ls-sec-n { position: static; display: block; margin: 0 0 12px; font-size: 96px; }
+.wr-inner .book-page .ls-body .ls-sec { scroll-margin-top: calc(var(--hdr-h) + 24px); }
+.wr-inner .book-page .rail { top: calc(var(--hdr-top) + 20px); padding-top: 64px; transition: top .45s var(--ease-out); }
+.book-page .rail-k { padding-top: 12px; border-top: 3px solid var(--rule); color: var(--ink); font-size: 13px; letter-spacing: .16em; }
+.book-page .rail-list::before { left: 5.5px; width: 1px; background: var(--rule); }
+.book-page .rail-dot { border: 1.5px solid var(--rule); }
+.book-page .rail-a.is-past .rail-dot { background: var(--ink); }
+.wr-inner .book-page .rail-a.is-on .rail-dot { border-color: var(--red); background: var(--red); transform: none; }
+.premium-reference.book-page-next { margin-top: 88px; }
+.premium-reference.book-page-next .reading-page h2 { margin-top: 0; }
+
+@media (max-width: 1080px) {
+  /* The bar that names the section in view: white, ruled, its button a square. */
+  .wr-inner .book-page .mobile-compass { top: var(--hdr-top); padding-block: 8px; border-bottom: 1px solid var(--rule); background: var(--paper); color: var(--ink); transition: top .45s var(--ease-out); }
+  .wr-inner .book-page .mobile-compass-k { color: var(--red); font: 700 11px/1.2 var(--f-display); letter-spacing: .16em; }
+  .wr-inner .book-page .mobile-compass-open { min-height: 44px; border: 1.5px solid var(--rule); color: var(--ink); }
+  .wr-inner .book-page .mobile-compass-open:hover { background: var(--ink); color: var(--paper); }
+  .wr-inner .book-page .mobile-compass-segs i { background: color-mix(in srgb, var(--ink) 18%, transparent); }
+  .wr-inner .book-page .mobile-compass-segs i.is-past { background: var(--ink); }
+  .wr-inner .book-page .mobile-compass-segs i.is-active { background: var(--red); }
+}
+
+@media (max-width: 699.98px) {
+  .premium-reference-article { padding: 22px var(--gutter) 72px; }
+  .premium-reference .reading-page h1 { margin: 20px 0 18px; font-size: clamp(40px, 12.4vw, 56px); line-height: .95; overflow-wrap: break-word; }
+  .premium-reference .reading-page > div:first-child > div:first-child { padding: 6px 10px 5px; font-size: 11px; letter-spacing: .16em; }
+  .premium-reference .reading-page h2 { margin-top: 52px; font-size: clamp(32px, 9.6vw, 40px); }
+  .premium-reference .reading-page p, .premium-reference .reading-page li { font-size: 18px; }
+  .premium-reference .reading-page .example-pair { padding: 16px 18px 18px; }
+  .premium-reference .reading-page .example-samoan { font-size: 24px; }
+  /* A table wider than the phone scrolls inside its own box; a hairline marks the edge it scrolls under. */
+  .premium-reference .ch-table-wrap { border-right: 1px solid var(--rule); }
+  .premium-reference .charts-jump { margin-top: 28px; }
+  .premium-reference .charts-jump > span { padding-top: 0; }
+  .wr-inner .book-page .ls-hero { padding-top: 22px; }
+  .book-page .ls-num { padding: 6px 10px 5px; font-size: 11px; letter-spacing: .16em; }
+  .wr-inner .book-page .ls-h1 { margin: 20px 0 18px; font-size: clamp(40px, 12.4vw, 56px); line-height: .95; overflow-wrap: break-word; }
+  .wr-inner .book-page .ls-intro { font-size: 18px; }
+  .wr-inner .book-page .ls-body { font-size: 18px; }
+  .wr-inner .book-page .ls-body > .ls-sec:first-child { margin-top: 44px; }
+  .wr-inner .book-page .ls-body .ls-sec-n { margin: 0; font-size: 64px; line-height: .8; }
+  .premium-reference.book-page-next { margin-top: 64px; }
 }

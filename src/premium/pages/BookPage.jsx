@@ -14,7 +14,9 @@ import '../styles/lesson-experience.css'
 import '../styles/source-core.css'
 import '../styles/reference.css'
 
-// The Introduction and two appendices, read in the chapter layout.
+// The Introduction and two appendices, read in the chapter layout. The reading column carries
+// the chapter page's class (pl), so its blocks take the chapter's rules (chapter-page.css, which
+// arrives with Lesson.jsx).
 // /charts carries the Tongan charts page's Keep learning row and chart frames
 // (reference.css, scoped by book-page--charts); every book page ends with the
 // call to read on into Chapter 1, as the Tongan topic articles do.
@@ -95,7 +97,7 @@ export default function BookPage({ page }) {
         <aside className="ls-rail-wrap">
           {doc && <Rail sections={sections} active={active} exStats={{ total: 0, answered: 0 }} label="On this page" />}
         </aside>
-        <div className="ls-body">
+        <div className="ls-body pl">
           {!doc && <div className="ls-skel" aria-busy="true">{[...Array(6)].map((_, i) => <i key={i} />)}</div>}
           {sections.map((s, si) => (
             <section key={s.id} id={s.id} className="ls-sec">

@@ -307,3 +307,26 @@
   .premium-core .pcs-pair-cols .pcs-btn { padding: 10px 7px; }
   .premium-core .pcs-pair-cols .pcs-btn-label { font-size: 14.5px; line-height: 1.25; }
 }
+
+/* ───────── The drill page in the white mix (DECISIONS 2026-12-02) ─────────
+   One drill at /drill/<id>: the page opens under a 3 px ink rule, and the drill sits in the
+   frame a chapter's practice wears (.embedded-drill in chapter-page.css), its label and the
+   deck's own row in the frame's head. */
+.wr-inner .source-drill-shell.drill-page { padding: 48px var(--gutter) 110px; background: var(--paper); }
+.source-drill-shell.drill-page .premium-core.ix-practice { width: min(100%, 760px); margin: 0 auto; padding: 0; }
+.drill-page .pcs-page { max-width: none; padding-top: 6px; border-top: 3px solid var(--rule); }
+.drill-page .pcs-header { margin-bottom: 0; }
+.drill-page .x-frame-back { color: var(--ink); font-size: 13.5px; font-weight: 600; }
+.drill-page .pcs-title { margin: 20px 0 20px; font-size: clamp(48px, 5.4vw, 72px); line-height: .94; text-wrap: balance; }
+.drill-page .pcs-title .to { font-family: var(--f-serif); font-weight: 500; text-transform: none; }
+.wr-inner .drill-page .pcs-sub { max-width: 600px; color: var(--body); font: 18px/1.55 var(--f-ui); }
+.wr-inner .drill-page .pcs-sub .to { color: var(--red); font-size: 1.06em; }
+.source-drill-shell.drill-page .lesson-practice.embedded-drill { margin: 40px 0 0; }
+.drill-page .embedded-drill > header .pcs-eyebrow { margin: 0; color: var(--ink); }
+.drill-page .embedded-drill .pcs-end-link { color: var(--ink); }
+@media (max-width: 699.98px) {
+  .wr-inner .source-drill-shell.drill-page { padding: 22px var(--gutter) 72px; }
+  .drill-page .pcs-title { margin: 14px 0 16px; font-size: clamp(38px, 11.4vw, 52px); }
+  .wr-inner .drill-page .pcs-sub { font-size: 17px; }
+  .source-drill-shell.drill-page .lesson-practice.embedded-drill { margin-top: 28px; }
+}
