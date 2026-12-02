@@ -8,6 +8,9 @@
 // 8 to 10, 1 to 8 and 52; the drum room that shrinks in the morph after the last three-word spin is found by position instead
 // of a Tongan row id; on desktop a level longer than twelve chapters wraps into balanced rows; the road under the sentence runs
 // to one past the page chapter, and its numbered stops are the chapters the play draws on.
+// The white mix (DECISIONS 2026-12-02) changed the stylesheet below, and only this: the 2 px and 3 px corners are square and
+// the soft shadows are gone (the chapter preview card takes an ink hairline in their place). The play's own round pieces, the
+// chapter chips and the stops on its road, keep their shape.
 // Sentence bloom for the homepage: a 32 s play that ends on the whole course, explorable chapter by chapter.
 // 0 to 19.45 s: one sentence spins its tense, its verb and its person, grows a describing verb and a doer, takes the not-word, then
 // a place, time words and a companion (scripts/sentence-bloom-spec.json). Then the page chapter's page (Chapter 20) holds, the
@@ -88,8 +91,8 @@ const CSS = `
 .sb{position:relative;font-family:var(--f-ui);color:var(--wr-ink);--sbk:1}
 .sb *{box-sizing:border-box}
 .sb [lang="sm"]{font-family:var(--f-serif);font-style:italic;font-weight:450}
-.sb-panel{position:relative;border-radius:2px;padding:18px 24px 22px}
-.sb-ground{position:absolute;inset:0;border-radius:2px;background-color:${BP};background-image:linear-gradient(rgba(196,222,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(196,222,255,.16) 1px,transparent 1px),linear-gradient(rgba(196,222,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(196,222,255,.07) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;opacity:0;pointer-events:none}
+.sb-panel{position:relative;border-radius:0;padding:18px 24px 22px}
+.sb-ground{position:absolute;inset:0;border-radius:0;background-color:${BP};background-image:linear-gradient(rgba(196,222,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(196,222,255,.16) 1px,transparent 1px),linear-gradient(rgba(196,222,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(196,222,255,.07) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;opacity:0;pointer-events:none}
 .sb-top{position:relative;z-index:3;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px;padding:0 0 6px}
 .sb-flag{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
 .sb-flag .k{font:800 15px/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--wr-red)}
@@ -101,10 +104,10 @@ const CSS = `
 .sb-hd>*{grid-area:1/1}
 .sb-hd>[hidden]{display:none}
 .sb-ctl{display:flex;flex-wrap:wrap;gap:8px;flex-shrink:0}
-.sb-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid var(--home-rule,#cfcfcf);border-radius:2px;background:#fff;color:var(--wr-ink);font:600 13px/1.1 var(--f-ui);cursor:pointer;white-space:nowrap}
+.sb-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid var(--home-rule,#cfcfcf);border-radius:0;background:#fff;color:var(--wr-ink);font:600 13px/1.1 var(--f-ui);cursor:pointer;white-space:nowrap}
 .sb-btn:hover{border-color:var(--wr-red);color:var(--wr-red-deep)}
 .sb-btn[hidden]{display:none}
-.sb :focus-visible{outline:3px solid var(--wr-red-deep);outline-offset:3px;border-radius:2px}
+.sb :focus-visible{outline:3px solid var(--wr-red-deep);outline-offset:3px;border-radius:0}
 .sb.is-dark .sb-top .sb-btn{background:transparent;color:${BPINK};border-color:rgba(196,222,255,.5)}
 .sb.is-dark .sb-top .sb-btn:hover{color:#fff;border-color:#fff}
 .sb.is-dark .sb-top :focus-visible,.sb.is-dark .sb-course :focus-visible{outline-color:#fff}
@@ -115,8 +118,8 @@ const CSS = `
 .sb-en p{position:absolute;left:0;right:0;margin:0 auto;padding:0 8px;text-align:center;font-size:33px;line-height:1.2;color:var(--wr-ink);will-change:transform,opacity}
 .sb-line{position:absolute;left:0;right:0;top:0}
 .sb-cell{position:absolute;top:0;perspective:760px}
-.sb-cell.drum::after{content:'';position:absolute;inset:-6px;border:3px solid var(--wr-red);border-radius:3px;transform:translateZ(2px) scale(var(--sbk));pointer-events:none}
-.sb-face{position:absolute;left:0;top:0;display:grid;grid-template-rows:auto 1fr;padding:11px 18px 13px;background:#fff;border:1px solid var(--line-strong,#d3cdc4);border-bottom:3px solid var(--wr-red);border-radius:2px;box-shadow:0 10px 20px -17px rgba(35,22,16,.9);backface-visibility:hidden;white-space:nowrap}
+.sb-cell.drum::after{content:'';position:absolute;inset:-6px;border:3px solid var(--wr-red);border-radius:0;transform:translateZ(2px) scale(var(--sbk));pointer-events:none}
+.sb-face{position:absolute;left:0;top:0;display:grid;grid-template-rows:auto 1fr;padding:11px 18px 13px;background:#fff;border:1px solid var(--line-strong,#d3cdc4);border-bottom:3px solid var(--wr-red);border-radius:0;box-shadow:none;backface-visibility:hidden;white-space:nowrap}
 .sb-face.off{background:var(--paper-soft,#f7f5f2);box-shadow:none}
 .sb-face.new{background:color-mix(in srgb,var(--wr-red-pale) 35%,#fff)}
 .sb-lab{color:var(--wr-red-deep);font:750 12px/1.1 var(--f-display);letter-spacing:.14em;text-transform:uppercase}
@@ -147,7 +150,7 @@ const CSS = `
 .sb .sb-say-s{margin:5px auto 0;max-width:1100px;font-size:36px;line-height:1.1}
 .sb-saylink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .sb-saylink path{fill:none;stroke:var(--wr-red);stroke-width:1.5;stroke-dasharray:2 4;opacity:.9}
-.sb-card{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;padding:14px 12px 44px;background:#fff;border:1px solid var(--line-strong,#d3cdc4);border-top:5px solid var(--wr-red);box-shadow:0 14px 24px -20px rgba(35,22,16,.75);text-align:center;transform-origin:50% 50%;visibility:hidden;opacity:0}
+.sb-card{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;padding:14px 12px 44px;background:#fff;border:1px solid var(--line-strong,#d3cdc4);border-top:5px solid var(--wr-red);box-shadow:none;text-align:center;transform-origin:50% 50%;visibility:hidden;opacity:0}
 .sb-ck{align-self:flex-start;display:flex;align-items:baseline;gap:6px;font-family:var(--f-display);color:var(--wr-red);white-space:nowrap}
 .sb-ck b{font-weight:800;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
 .sb-ck i{font-style:normal;font-weight:800;font-size:38px;line-height:.85}
@@ -155,7 +158,7 @@ const CSS = `
 .sb-cen{display:block;margin:7px 0 auto;font-size:13px;line-height:1.3;color:var(--wr-muted)}
 .sb-cr{position:absolute;left:0;right:0;bottom:20px;height:2px;background:var(--wr-red-pale)}
 .sb-cr i{position:absolute;left:50%;top:-6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;border:3px solid var(--wr-red-pale)}
-.sb-card.cur{box-shadow:0 0 0 4px var(--wr-red),0 14px 24px -20px rgba(35,22,16,.75)}
+.sb-card.cur{box-shadow:0 0 0 4px var(--wr-red)}
 .sb-card.cur .sb-cr{background:var(--wr-red)}
 .sb-card.cur .sb-cr i{border-color:var(--wr-red)}
 .sb-course{position:relative;padding:10px 8px 14px;visibility:hidden;opacity:0;color:${BPINK}}
@@ -182,7 +185,7 @@ const CSS = `
 .sb.is-sheet .sb-row{justify-content:flex-start;margin-bottom:8px}
 .sb.is-sheet .sb-ls{width:44px;height:44px;justify-content:center}
 .sb.is-sheet .sb-chip{width:36px;height:36px;font-size:15px;line-height:33px}
-.sb-pv{position:absolute;z-index:4;width:460px;background:#fff;color:var(--wr-ink);border-top:6px solid var(--wr-red);padding:18px 22px 16px;box-shadow:var(--shadow-3,0 30px 70px -20px rgba(0,0,0,.5));border-radius:2px}
+.sb-pv{position:absolute;z-index:4;width:460px;background:#fff;color:var(--wr-ink);padding:18px 22px 16px;border:1.5px solid var(--wr-ink);border-top:6px solid var(--wr-red);box-shadow:none;border-radius:0}
 .sb-pv[hidden]{display:none}
 .sb .sb-pv-h{margin:0 44px 0 0;outline-offset:4px}
 .sb-pv-e{display:flex;flex-wrap:wrap;gap:4px 10px;font:700 15px/1.1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--wr-red)}
@@ -196,19 +199,19 @@ const CSS = `
 .sb .sb-pv-ex{margin:7px 0 0}
 .sb-pv-ex [lang="sm"]{display:block;font-size:20px;line-height:1.15}
 .sb-pv-ex .e{display:block;margin-top:1px;font-size:13.5px;line-height:1.3;color:var(--wr-muted)}
-.sb-close{position:absolute;right:8px;top:8px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--wr-ink);font:400 26px/1 var(--f-ui);cursor:pointer;border-radius:2px}
+.sb-close{position:absolute;right:8px;top:8px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--wr-ink);font:400 26px/1 var(--f-ui);cursor:pointer;border-radius:0}
 .sb-close:hover{color:var(--wr-red-deep)}
 .sb-nav{display:flex;align-items:stretch;gap:8px;margin:14px 0 0}
 .sb-nav .sb-start{flex:1}
 .sb-nav .sb-btn{background:#fff;color:var(--wr-ink);border-color:var(--home-rule,#cfcfcf)}
 .sb-nav .sb-btn[hidden]{display:inline-flex;visibility:hidden}
-.sb-start{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 10px;text-align:center;color:#fff;background:var(--wr-red);font-size:16px;font-weight:800;letter-spacing:.02em;border-radius:2px;text-decoration:none}
+.sb-start{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 10px;text-align:center;color:#fff;background:var(--wr-red);font-size:16px;font-weight:800;letter-spacing:.02em;border-radius:0;text-decoration:none}
 .sb-start:hover{background:var(--wr-red-deep)}
 .sb .sb-pv :focus-visible,.sb.is-dark .sb-course .sb-pv :focus-visible{outline-color:var(--wr-red-deep)}
 .sb .sb-keys{margin:8px 0 0;font-size:12px;color:var(--wr-muted);text-align:center}
 .sb-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .sb-measure{position:absolute;left:-9999px;top:0;visibility:hidden}
-.sb.is-sheet .sb-pv{position:relative;width:auto;margin:2px 0 16px;padding:16px 16px 14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+.sb.is-sheet .sb-pv{position:relative;width:auto;margin:2px 0 16px;padding:16px 16px 14px;box-shadow:none}
 .sb.is-sheet .sb-pv-t{font-size:28px}
 .sb.is-sheet .sb-pv li{font-size:14px}
 .sb.is-sheet .sb-pv-by{font-size:14px}

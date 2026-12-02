@@ -2,46 +2,30 @@
    builder, glossary letters, answer notes and given lines. Everything else is
    the Tongan premium stylesheet, recoloured. */
 
-/* Text-only wordmark (logo pending). */
-.wm-text { font-family: var(--f-display); font-weight: 800; font-size: 24px; letter-spacing: .02em; text-transform: uppercase; }
+/* Text-only wordmark (logo pending): drawn in chrome.css. */
 
-/* The approved mockup already includes its perspective and soft ground shadow. */
-.wr-home .wr-home__hero-book .sm-book-cover {
-  display: block;
-  filter: none;
-}
-
-.sm-cover-colours {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin: 12px auto 16px;
-}
+/* The Charcoal and White choice: two small square buttons on the cover's blue block
+   (white-red-home.css draws the block). The cover image carries its own perspective and ground
+   shadow, so it takes no filter. */
+.sm-cover-colours { display: flex; padding: 14px 20px; }
 .sm-cover-colours button {
+  min-width: 96px;
   min-height: 44px;
-  padding: 8px 14px;
-  border: 1px solid #b8b8b8;
-  border-radius: 4px;
-  color: var(--wr-ink);
-  background: #fff;
-  font: 600 .875rem/1.2 var(--f-ui);
-}
-.sm-cover-colours button:hover { border-color: var(--wr-red); }
-.sm-cover-colours button[aria-pressed="true"] {
+  padding: 0 14px;
+  border: 1.5px solid #fff;
+  border-radius: 0;
   color: #fff;
-  background: var(--wr-red);
-  border-color: var(--wr-red);
+  background: transparent;
+  font: 600 14px/1.2 var(--f-ui);
 }
-.sm-cover-colours button:focus-visible {
-  outline: 3px solid var(--wr-red);
-  outline-offset: 3px;
-}
+.sm-cover-colours button + button { border-left: 0; }
+.sm-cover-colours button:hover { background: rgba(255, 255, 255, .16); }
+.sm-cover-colours button[aria-pressed="true"] { color: var(--ink); background: #fff; }
+.sm-cover-colours button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
-/* The band under the hero, in place of the Tongan kupesi band. */
-.wr-home__band, .ftr-band { background: var(--band); }
+/* The tile band under the hero (and on the page-not-found page), between two ink hairlines. */
 .kp-band .kp-tile { color: #4a72d4; --kp-ground: var(--band); }
-.wr-home__band.kp-band { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.wr-home__band.kp-band { background: #fff; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .wr-home__band .kp-tile { color: #1e449c; --kp-ground: #fff; }
 
 /* ---- Chapter 1 sentence builder ---- */
@@ -66,7 +50,7 @@
   min-height: 44px;
   padding: 6px 14px;
   border: 1px solid var(--line-strong);
-  border-radius: 999px;
+  border-radius: 0;
   background: #fff;
   font: italic 500 18px/1 var(--f-serif);
 }
@@ -96,16 +80,6 @@
 
 /* ---- Reference list ---- */
 .reference-list .quiz-copy span { white-space: normal; }
-
-.wr-home .wr-home__hero-book figcaption {
-  position: relative;
-  right: auto;
-  bottom: auto;
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto;
-}
-.wr-home .wr-home__book-halo { display: none; }
 
 /* Chapter hero: the big number only. The Tongan site sets kupesi tiles here;
    with no approved Samoan motif the grid is left out. */

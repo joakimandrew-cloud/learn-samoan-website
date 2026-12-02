@@ -6,6 +6,7 @@ import { Md } from '../lesson/Blocks.jsx'
 import { DrillSentence, DrillChoices, DrillFeedback } from './DrillParts.jsx'
 import { QuizChoices, QuizExplanation } from './QuizParts.jsx'
 import PracticeCard from './PracticeCard.jsx'
+import EntryMotif from '../EntryMotif.jsx'
 import '../../styles/drill.css'
 import '../../styles/quiz.css'
 import '../../styles/cards.css'
@@ -124,7 +125,7 @@ export default function PracticeFilm({ surface, autoCycle, playing, setPlaying, 
         <div className="practice-film__playback">
           {!reduceMotion && <button type="button" data-practice-playback disabled={!ready} onClick={() => { if (finished) { setElapsed(0); onReplay() } else setPlaying(value => !value) }} aria-label={finished ? 'Replay previews' : playing ? 'Pause preview' : 'Play preview'}><span aria-hidden="true">{finished ? '↻' : playing ? 'Ⅱ' : '▷'}</span>{finished ? 'Replay all' : playing ? 'Pause' : 'Play'}</button>}
         </div>
-        <Link className="wr-home__button wr-home__button--primary" to={surface.to} onPointerEnter={onHold}>Try {surface.name.toLowerCase()}</Link>
+        <Link className="wr-home__button wr-home__button--primary" to={surface.to} onPointerEnter={onHold}>Try {surface.name.toLowerCase()} <EntryMotif size={18} /></Link>
       </div>
     </div>
   )
