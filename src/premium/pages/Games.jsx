@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { Fragment, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import EntryMotif from '../components/EntryMotif.jsx'
 import T from '../components/T.jsx'
@@ -7,7 +7,12 @@ import { STATIC_META } from '@app/seo/meta.js'
 import { GAMES } from '@app/games/registry.js'
 import '../styles/catalog.css'
 
+// A sample that holds a sentence's tiles (the registry joins them with a middle dot) is drawn
+// as outlined tiles, as the game draws them. The dots stay in the text, unseen.
+const TILE_JOIN = ' · '
+
 function GameCard({ game, sample }) {
+  const tiles = sample.sm.split(TILE_JOIN)
   return (
     <Link className="catalog-card" to={game.route}>
       <span className="catalog-card-top">
@@ -16,7 +21,9 @@ function GameCard({ game, sample }) {
       </span>
       <span className="catalog-sample" aria-hidden="true">
         <span>{sample.q}</span>
-        <T>{sample.sm}</T>
+        {tiles.length > 1
+          ? <T className="catalog-tiles">{tiles.map((tile, i) => <Fragment key={i}>{i > 0 && <span className="catalog-tile-sep">{TILE_JOIN}</span>}<T className="catalog-tile">{tile}</T></Fragment>)}</T>
+          : <T>{sample.sm}</T>}
       </span>
       <strong>{game.title}</strong>
       <span className="catalog-card-copy">{game.blurb}</span>

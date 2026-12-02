@@ -26,10 +26,8 @@ export function EntryRow({ entry }) {
     <li className="dictionary-entry">
       <T as={Link} className="dictionary-samoan dictionary-word-link" to={entry.path}>{entry.display}</T>
       <span className="dictionary-english"><Md text={entry.english} /></span>
-      <span className="dictionary-meta">
-        {entry.listName && <span className="dictionary-pos">{entry.listName}</span>}
-        {entry.chapters.length > 0 && <ChapterLinks entry={entry} short />}
-      </span>
+      {entry.listName && <span className="dictionary-pos">{entry.listName}</span>}
+      {entry.chapters.length > 0 && <span className="dictionary-chapters"><ChapterLinks entry={entry} short /></span>}
     </li>
   )
 }

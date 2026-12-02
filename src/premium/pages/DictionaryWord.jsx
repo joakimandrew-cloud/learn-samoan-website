@@ -24,19 +24,52 @@ function Sentence({ pair }) {
   )
 }
 
-function Entry({ entry, heading }) {
+// The head of the index card: the word as the page's title when it is the only entry, or as
+// one of several under the title. Its size follows its length, so a long word stays on the card.
+function CardWord({ words, title }) {
+  const chars = words.reduce((sum, word) => sum + [...word].length, 0) + 3 * (words.length - 1)
+  const Tag = title ? 'h1' : 'h2'
   return (
-    <article className="dictionary-word-entry" aria-label={heading ? undefined : entry.display}>
-      {heading && <T as="h2" className="dictionary-word-heading">{entry.display}</T>}
-      {heading && <p className="dictionary-word-meaning"><Md text={entry.english} /></p>}
-      <dl className="dictionary-facts">
-        {entry.chapters.length > 0 && <div><dt>Taught in</dt><dd><ChapterLinks entry={entry} /></dd></div>}
-        {entry.listName && <div><dt>Word list</dt><dd>{entry.listName}</dd></div>}
-        {entry.alsoTyped && <div><dt>Also typed</dt><dd><T>{entry.alsoTyped}</T></dd></div>}
-        {entry.englishPages.length > 0 && (
-          <div><dt>English to Sāmoan</dt><dd>{entry.englishPages.map((page, index) => <span key={page.path}>{index > 0 && ', '}<Link to={page.path}>{page.headword}</Link></span>)}</dd></div>
+    <Tag className={`dictionary-card-word ${title ? 'dictionary-word-title' : 'dictionary-word-heading'}`} style={{ '--chars': Math.max(chars, 1) }}>
+      {words.map((word, index) => (
+        <span key={word}>{index > 0 && <span className="dictionary-word-sep" aria-hidden="true"> · </span>}<T>{word}</T></span>
+      ))}
+    </Tag>
+  )
+}
+
+// The card's top line repeats two facts the card states below: the word list and the chapter.
+function chapterLabel(chapters) {
+  const numbers = chapters.map(chapter => chapter.number)
+  return numbers.length === 1 ? `Chapter ${numbers[0]}` : `Chapters ${numbers.join(', ')}`
+}
+
+// A meaning longer than this is set smaller on the card, so a sentence of grammar does not shout.
+const LONG_MEANING = 48
+
+function Entry({ entry, words }) {
+  return (
+    <article className="dictionary-word-entry">
+      <div className="dictionary-card">
+        {(entry.listName || entry.chapters.length > 0) && (
+          <div className="dictionary-card-top">
+            <span>{entry.listName}</span>
+            {entry.chapters.length > 0 && <span>{chapterLabel(entry.chapters)}</span>}
+          </div>
         )}
-      </dl>
+        <div className="dictionary-card-head">
+          <CardWord words={words || [entry.display]} title={Boolean(words)} />
+          <p className={`${words ? 'dictionary-word-lead' : 'dictionary-word-meaning'}${entry.english.length > LONG_MEANING ? ' is-long' : ''}`}><Md text={entry.english} /></p>
+        </div>
+        <dl className="dictionary-facts">
+          {entry.chapters.length > 0 && <div><dt>Taught in</dt><dd><ChapterLinks entry={entry} /></dd></div>}
+          {entry.listName && <div><dt>Word list</dt><dd>{entry.listName}</dd></div>}
+          {entry.alsoTyped && <div><dt>Also typed</dt><dd><T>{entry.alsoTyped}</T></dd></div>}
+          {entry.englishPages.length > 0 && (
+            <div><dt>English to Sāmoan</dt><dd>{entry.englishPages.map((page, index) => <span key={page.path}>{index > 0 && ', '}<Link to={page.path}>{page.headword}</Link></span>)}</dd></div>
+          )}
+        </dl>
+      </div>
       {entry.examples.length > 0 && (
         <section className="dictionary-examples" aria-label="Sentences from the book">
           <h3 className="catalog-kicker">From the book</h3>
@@ -70,20 +103,20 @@ export default function DictionaryWord() {
       <header className="catalog-hero band grain">
         <div className="wrap">
           <p className="eyebrow"><Link to="/dictionary">Dictionary</Link><span aria-hidden="true">·</span><span>Sāmoan word</span></p>
-          <h1 className="display dictionary-word-title">
-            {page.words.map((word, index) => (
-              <span key={word}>{index > 0 && <span className="dictionary-word-sep" aria-hidden="true"> · </span>}<T>{word}</T></span>
-            ))}
-          </h1>
-          {several
-            ? (page.typed
-              ? <p>{page.entries.length} entries are typed <T>{page.typed}</T>. Each is shown with its own marks, meaning and chapter.</p>
-              : <p>{page.entries.length} entries share this page. Each is shown with its own marks, meaning and chapter.</p>)
-            : <p className="dictionary-word-lead"><Md text={page.entries[0].english} /></p>}
+          {several && (
+            <h1 className="display dictionary-word-title">
+              {page.words.map((word, index) => (
+                <span key={word}>{index > 0 && <span className="dictionary-word-sep" aria-hidden="true"> · </span>}<T>{word}</T></span>
+              ))}
+            </h1>
+          )}
+          {several && (page.typed
+            ? <p>{page.entries.length} entries are typed <T>{page.typed}</T>. Each is shown with its own marks, meaning and chapter.</p>
+            : <p>{page.entries.length} entries share this page. Each is shown with its own marks, meaning and chapter.</p>)}
         </div>
       </header>
       <div className="wrap catalog-body">
-        {page.entries.map(entry => <Entry key={entry.id} entry={entry} heading={several} />)}
+        {page.entries.map(entry => <Entry key={entry.id} entry={entry} words={several ? null : page.words} />)}
         {page.sameChapter.map(group => (
           <section key={group.chapter.number} className="catalog-group dictionary-related" aria-labelledby={`same-chapter-${group.chapter.number}`}>
             <header>

@@ -119,7 +119,7 @@ export default function Dictionary() {
             ))}
           </div>
         </div>
-        <p className="catalog-count" role="status" aria-live="polite">
+        <p className={`catalog-count${searching ? ' is-sentence' : ''}`} role="status" aria-live="polite">
           {letter
             ? `${plural(matches.length, 'entry', 'entries')} under ${letter}`
             : !searching

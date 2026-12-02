@@ -109,9 +109,9 @@ export default function Drills() {
           </div>
         </div>
         {failed ? (
-          <p className="catalog-count" role="status">The drills could not be loaded. Reload the page to try again.</p>
+          <p className="catalog-count is-sentence" role="status">The drills could not be loaded. Reload the page to try again.</p>
         ) : !groups ? (
-          <p className="catalog-count" role="status" style={{ minHeight: '100vh' }}>Loading the drills.</p>
+          <p className="catalog-count is-sentence" role="status" style={{ minHeight: '100vh' }}>Loading the drills.</p>
         ) : (
           <>
             <p className="catalog-count" role="status" aria-live="polite">{shown} of {TOTAL} drills{filtering ? ' match your filters' : ''}</p>

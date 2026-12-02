@@ -1,5 +1,6 @@
-/* Ported from the Tongan site's premium/styles/topics.css (the /topics card
-   groups), used by /reference. Only the language tag differs. */
+/* /reference: the card groups, ported from the Tongan site's topics.css and set in the white
+   mix (DECISIONS 2026-12-02): each group opens under a 3 px ink rule, its pages are joined
+   square cells that share their ink hairlines. */
 
 .premium-reference.premium-reference-topics {
   min-height: 0;
@@ -8,7 +9,7 @@
 .premium-reference-topics .topics-index {
   width: min(calc(100% - 2 * var(--gutter)), 1200px);
   margin: 0 auto;
-  padding: 48px 0 80px;
+  padding: 64px 0 80px;
 }
 
 .premium-reference-topics .topic-hero {
@@ -27,8 +28,8 @@
 .premium-reference-topics .topic-eyebrow {
   margin: 0;
   color: var(--red);
-  font: 700 12px/1.4 var(--f-ui);
-  letter-spacing: .1em;
+  font: 700 13px/1.3 var(--f-display);
+  letter-spacing: .16em;
   text-transform: uppercase;
 }
 
@@ -52,8 +53,7 @@
   gap: 18px;
   min-height: 44px;
   padding: 10px 16px;
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  border: 1.5px solid var(--rule);
   color: var(--red);
   font: 650 14px/1.4 var(--f-ui);
   text-decoration: none;
@@ -70,39 +70,42 @@
   grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
   align-items: start;
   gap: 40px;
-  padding: 36px 0;
-}
-
-.premium-reference-topics .topic-section + .topic-section {
-  border-top: 1px solid var(--line);
+  padding: 26px 0 64px;
+  border-top: 3px solid var(--rule);
 }
 
 .premium-reference-topics .topic-section-heading h2 {
   margin: 12px 0 14px;
-  font: 750 clamp(32px, 3vw, 40px)/1 var(--f-display);
-  letter-spacing: -.015em;
+  font: 800 clamp(32px, 3vw, 40px)/.95 var(--f-display);
+  letter-spacing: -.005em;
   text-transform: uppercase;
 }
 
 .premium-reference-topics .topic-section-lead {
   margin: 0;
-  color: var(--muted);
+  color: var(--body);
   font: 15px/1.6 var(--f-ui);
 }
 
 .premium-reference-topics .topic-count {
   margin: 16px 0 0;
   color: var(--muted);
-  font: 600 12px/1.4 var(--f-ui);
+  font: 700 12px/1.3 var(--f-display);
+  letter-spacing: .16em;
+  text-transform: uppercase;
 }
 
 .premium-reference-topics .topic-card-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 0;
   margin: 0;
-  padding: 0;
+  padding: 1px 0 0 1px;
   list-style: none;
+}
+
+.premium-reference-topics .topic-card-grid > li {
+  margin: -1px 0 0 -1px;
 }
 
 .premium-reference-topics .topic-card-grid > li:last-child:nth-child(odd) {
@@ -117,8 +120,7 @@
   height: 100%;
   min-height: 162px;
   padding: 24px 48px 24px 24px;
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  border: 1px solid var(--rule);
   color: var(--ink);
   background: var(--paper);
   text-decoration: none;
@@ -126,13 +128,13 @@
 }
 
 .premium-reference-topics .topic-card strong {
-  font: 750 27px/1.1 var(--f-display);
+  font: 800 28px/1 var(--f-display);
   text-transform: uppercase;
 }
 
 .premium-reference-topics .topic-card-description {
   max-width: 62ch;
-  color: var(--muted);
+  color: var(--body);
   font: 15px/1.6 var(--f-ui);
 }
 
@@ -151,8 +153,11 @@
 }
 
 .premium-reference-topics .topic-card:hover {
-  border-color: var(--red);
-  background: var(--red-soft);
+  background: var(--paper-soft);
+}
+
+.premium-reference-topics .topic-card:focus-visible {
+  z-index: 1;
 }
 
 .premium-reference-topics .topics-index a:focus-visible {
@@ -181,7 +186,7 @@
   .premium-reference-topics .topic-section {
     grid-template-columns: 1fr;
     gap: 22px;
-    padding: 28px 0;
+    padding: 20px 0 44px;
   }
 
   .premium-reference-topics .topic-section-heading {
@@ -196,7 +201,6 @@
 @media (max-width: 540px) {
   .premium-reference-topics .topic-card-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
   }
 
   .premium-reference-topics .topic-card {
