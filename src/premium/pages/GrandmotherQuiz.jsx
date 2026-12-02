@@ -20,13 +20,14 @@ const CARDS = QUESTIONS.map(q => ({
 const TOTAL = CARDS.length
 const two = n => String(n).padStart(2, '0')
 
+/** The score's square frame. It draws itself round, clockwise from its top left corner, to the share that was right. */
 function Ring({ right, total }) {
-  const r = 70, c = 2 * Math.PI * r
+  const frame = 'M0 5H175V175H5V0', c = 690
   return (
     <svg viewBox="0 0 180 180" className="ring" aria-hidden="true">
-      <circle cx="90" cy="90" r={r} className="ring-bg" />
-      <Motion.circle
-        cx="90" cy="90" r={r} className="ring-fg"
+      <path d={frame} className="ring-bg" />
+      <Motion.path
+        d={frame} className="ring-fg"
         strokeDasharray={c}
         initial={{ strokeDashoffset: c }}
         animate={{ strokeDashoffset: c * (1 - right / total) }}

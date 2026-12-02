@@ -80,7 +80,7 @@ export default function Home() {
         </div>
       </section>
 
-      <TileBand className="wr-home__band" tile={phone ? 34 : 44} animate={false} />
+      <TileBand className="wr-home__band" tile={phone ? 34 : 44} />
 
       <section className="wr-home__sentence" aria-labelledby="wr-sentence-heading">
         <div className="wr-home__block">

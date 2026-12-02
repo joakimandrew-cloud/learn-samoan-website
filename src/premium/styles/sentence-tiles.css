@@ -125,6 +125,9 @@
 @media (hover: hover) {
   .tiles-tile:hover:not(:disabled):not(.is-used) { border-color: var(--red); background: var(--paper-soft); }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .tiles-tile:active:not(:disabled) { transform: translateY(2px); }
+}
 .tiles-tile:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .tiles-tile:disabled { cursor: default; }
 .rain-scene.is-frozen .tiles-tile { opacity: 0.55; }

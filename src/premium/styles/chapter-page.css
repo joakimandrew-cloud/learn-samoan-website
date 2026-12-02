@@ -420,7 +420,7 @@ html[data-hdr='shown'] .pl-contents { top: calc(var(--hdr-h) + 16px); }
 .pl .xi.is-late .xi-mark { background: none; box-shadow: inset 0 0 0 1.5px var(--ink); }
 /* Choices and the answer keep their live right and wrong colours: they are states, not an accent. */
 .pl .opt { min-height: 48px; border: 1.5px solid var(--ink); background: #fff; }
-.pl .opt:hover:not(:disabled) { border-color: var(--red); transform: none; }
+.pl .opt:hover:not(:disabled) { border-color: var(--red); }
 .pl .opt.is-wrong { border-color: var(--error); background: var(--error-soft); }
 .pl .opt.is-right { border-color: var(--success); background: var(--success); }
 .pl .slot { border-bottom: 2.5px solid var(--ink); }
@@ -518,7 +518,10 @@ html[data-hdr='shown'] .pl-contents { top: calc(var(--hdr-h) + 16px); }
 .pl .finish-check { color: #fff; background: var(--red); box-shadow: none; }
 .pl .finish-next { margin-top: 32px; }
 .wr-inner .pl .nx { border: 1px solid var(--rule); background: #fff; }
-.wr-inner .pl .nx:hover { background: var(--paper-soft); transform: none; }
+.wr-inner .pl .nx:hover { background: var(--paper-soft); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pl .nx:hover .entry-arrow { transform: translateX(6px); }
+}
 .wr-inner .pl .nx-main { border-color: var(--red); color: #fff; background: var(--red); }
 .wr-inner .pl .nx-main:hover { background: var(--red-deep); }
 

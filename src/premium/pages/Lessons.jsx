@@ -67,16 +67,18 @@ function BandHead({ band, lead, done, shown }) {
   )
 }
 
-function Row({ c, done }) {
+function Row({ c, i, done }) {
   // Each chapter's own sample sentence (scripts/sync-course.mjs picks one no
   // earlier chapter shows).
   const ex = c.example
   return (
     <Motion.li
       layout="position"
-      initial={false}
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: .3, ease: [.16, 1, .3, 1] }}
+      viewport={{ once: true, margin: '-6% 0px' }}
+      transition={{ duration: .6, delay: (i % 6) * .04, ease: [.16, 1, .3, 1] }}
     >
       <Link to={`/chapters/${c.chapter}`} className={`row ${done ? 'is-done' : ''}`}>
         <span className="row-tile" aria-hidden="true"><Tile {...lessonTile(c.chapter)} framed style={{ color: COLOURS[c.chapter] }} /></span>
@@ -162,6 +164,7 @@ export default function Lessons() {
           <div className="seg" role="radiogroup" aria-labelledby="lx-level-label">
             {LEVELS.map(l => (
               <button key={l.key} type="button" role="radio" aria-checked={level === l.key} className={`seg-b ${level === l.key ? 'is-on' : ''}`} onClick={() => setLevel(l.key)}>
+                {level === l.key && <Motion.span layoutId="seg-pill" className="seg-pill" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
                 <span className="seg-t">{l.name}{l.key === 'all' && <span className="visually-hidden"> levels</span>}</span>
               </button>
             ))}
@@ -190,7 +193,7 @@ export default function Lessons() {
                 <div key={g.key} className="grp">
                   <BandHead band={t.total} lead={g.lead} done={done} shown={g.lessons.length} />
                   <ol className="rows">
-                    {g.lessons.map(c => <Row key={c.chapter} c={c} done={done.has(c.chapter)} />)}
+                    {g.lessons.map((c, i) => <Row key={c.chapter} c={c} i={i} done={done.has(c.chapter)} />)}
                   </ol>
                 </div>
               ))}

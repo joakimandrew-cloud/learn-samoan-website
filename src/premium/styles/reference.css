@@ -857,7 +857,7 @@
 .book-page .rail-list::before { left: 5.5px; width: 1px; background: var(--rule); }
 .book-page .rail-dot { border: 1.5px solid var(--rule); }
 .book-page .rail-a.is-past .rail-dot { background: var(--ink); }
-.wr-inner .book-page .rail-a.is-on .rail-dot { border-color: var(--red); background: var(--red); transform: none; }
+.wr-inner .book-page .rail-a.is-on .rail-dot { border-color: var(--red); background: var(--red); }
 .premium-reference.book-page-next { margin-top: 88px; }
 .premium-reference.book-page-next .reading-page h2 { margin-top: 0; }
 

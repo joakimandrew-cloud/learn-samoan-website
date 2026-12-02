@@ -37,6 +37,9 @@
 /* The current page: the blue, with a 2 px blue line along the foot of the link. */
 .hdr-link.is-active { color: var(--red); box-shadow: inset 0 -2px 0 var(--red); }
 .hdr-cta { display: flex; align-items: center; gap: 10px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hdr .btn-primary:hover:not(:disabled):not(:active) { transform: translateY(-1px); }
+}
 /* The one menu button: a square with a blue outline and three bars. */
 .hdr-burger {
   display: none; flex: none; position: relative; width: 44px; height: 44px; padding: 0;

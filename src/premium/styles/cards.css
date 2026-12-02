@@ -151,8 +151,8 @@
 .wr-inner .cards .fc-back { border: 1px solid var(--rule); border-top: 3px solid var(--rule); background: var(--paper-soft); }
 .cards .fc-front .fc-to { color: var(--red); }
 .cards .fc-meanings { border-color: var(--rule); }
-.cards .ca { border: 1.5px solid var(--rule); transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
-.cards .ca:hover { transform: none; background: var(--paper-soft); }
+.cards .ca { border: 1.5px solid var(--rule); transition: transform .25s var(--ease-out), background-color .15s ease, color .15s ease, border-color .15s ease; }
+.cards .ca:hover { background: var(--paper-soft); }
 .wr-inner .cards .ca.known { border-color: var(--red); background: var(--red); }
 .wr-inner .cards .ca.known:hover { border-color: var(--red-deep); background: var(--red-deep); }
 .cards .cards-deck-tools button { border: 1.5px solid var(--rule); font-size: 14.5px; }

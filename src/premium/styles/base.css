@@ -142,7 +142,7 @@ a { color: inherit; text-underline-offset: .18em; }
   text-decoration: none;
   white-space: nowrap;
   box-shadow: none;
-  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+  transition: transform .35s var(--ease-out), background-color .15s ease, color .15s ease, border-color .15s ease;
   -webkit-tap-highlight-color: transparent;
 }
 .btn-primary { background: var(--red); color: #fff; border-color: var(--red); }
@@ -154,12 +154,27 @@ a { color: inherit; text-underline-offset: .18em; }
 .btn-sm { --h: 44px; padding: 0 18px; font-size: 14.5px; }
 
 .link {
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: .22em;
+  padding-bottom: 2px;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
+  text-decoration: none;
+  transition: background-size .4s var(--ease-out), color .2s;
   font-weight: 650;
 }
-.link:hover { color: var(--red); }
+.link:hover { color: var(--red); background-size: 0 1.5px; background-position: 100% 100%; }
+
+/* ───────── Movement ─────────
+   The look is flat, so a part that rises under the pointer casts no shadow. A button rises 2 px, the arrow
+   in it slides on, and it sinks when pressed. The cards, rows and answers of each page move beside their
+   own rules, in their own sheets, under the same two conditions: a pointer that can hover, and a reader
+   who has not asked for less motion. */
+.entry-arrow { transition: transform .35s var(--ease-out); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn-primary:hover:not(:disabled) { transform: translateY(-2px); }
+  .btn:hover:not(:disabled) .entry-arrow { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn:active:not(:disabled) { transform: translateY(1px) scale(.985); }
+}
 
 /* Bands */
 .band { background: var(--band); color: var(--on-band); position: relative; isolation: isolate; }
