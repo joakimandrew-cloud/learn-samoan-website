@@ -2,7 +2,6 @@ import EntryMotif from './EntryMotif.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion as Motion, useScroll, useSpring } from 'motion/react'
-import { TileBand } from './Tile.jsx'
 import { useProgress } from '../lib/progress.js'
 import { CHAPTER_COUNT, COURSE_NAME } from '@app/lib/course.js'
 
@@ -21,6 +20,11 @@ const NAV = [
 // menu lists every header link and adds Games only if the header does not carry it.
 const GAMES_LINK = { to: '/games', label: 'Games' }
 const MENU_NAV = NAV.some(n => n.to === GAMES_LINK.to) ? NAV : [...NAV, GAMES_LINK]
+
+// Under 700 px the header is the slim one (wordmark, the start button, one menu button) and it
+// stays at the top as the page scrolls (the white mix, DECISIONS 2026-12-02). chrome.css draws it
+// at the same width.
+const SLIM_QUERY = '(max-width: 699.98px)'
 
 // Text-only wordmark: the logo is still to be chosen (DECISIONS, logo pending).
 export function Wordmark({ compact = false }) {
@@ -51,7 +55,8 @@ export function Header({ progress = false }) {
       // A chapter page: the site header stays away until the top of the page, so a scroll back
       // up to re-read adds no chrome (reviews/lesson-simplify-2026-11-06/Direction.md, E02).
       const stays = /\/chapters\/\d+\/?$/.test(window.location.pathname) || (__TEST_BUILD__ && /\/__proto\/chapter\/\d+\/?$/.test(window.location.pathname))
-      if (!open && !headerRef.current?.contains(document.activeElement)) {
+      if (window.matchMedia(SLIM_QUERY).matches) setHidden(false)
+      else if (!open && !headerRef.current?.contains(document.activeElement)) {
         setHidden(stays ? y > 240 : y > 240 && y > last + 2 ? true : y < last - 2 ? false : hidden)
       }
       last = y
@@ -59,6 +64,14 @@ export function Header({ progress = false }) {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [open, hidden])
+
+  // A window narrowed to the slim header brings a hidden header back.
+  useEffect(() => {
+    const slim = window.matchMedia(SLIM_QUERY)
+    const onSlim = () => { if (slim.matches) setHidden(false) }
+    slim.addEventListener('change', onSlim)
+    return () => slim.removeEventListener('change', onSlim)
+  }, [])
 
   useEffect(() => {
     if (!open) return
@@ -103,6 +116,8 @@ export function Header({ progress = false }) {
   const { done, last } = useProgress()
   const next = last ? (done.has(last) ? Math.min(CHAPTER_COUNT, last + 1) : last) : 1
   const ctaLabel = !last ? 'Start Chapter 1' : done.has(last) ? `Start Chapter ${next}` : `Continue Chapter ${next}`
+  // "Continue Chapter 52" is the longest the button gets; chrome.css closes the slim header up for it.
+  const longCta = ctaLabel.length > 16
   const hideCta = /^\/(chapters\/\d+|quizzes)/.test(loc.pathname) || (__TEST_BUILD__ && /^\/__proto\/chapter\/\d+/.test(loc.pathname))
   const toggleMenu = () => {
     if (!open) setHidden(false)
@@ -117,7 +132,7 @@ export function Header({ progress = false }) {
       }} onClick={event => {
         if (open && event.target.closest('a')) setMenuPath(null)
       }}>
-      <header ref={headerRef} className={`hdr ${hidden ? 'is-hidden' : ''} ${scrolled ? 'is-scrolled' : ''}`}>
+      <header ref={headerRef} className={`hdr ${hidden ? 'is-hidden' : ''} ${scrolled ? 'is-scrolled' : ''} ${longCta ? 'has-long-cta' : ''}`}>
         <div className="hdr-in">
           <Wordmark />
           <nav className="hdr-nav" aria-label="Main">
@@ -130,7 +145,7 @@ export function Header({ progress = false }) {
           <div className="hdr-cta">
             {!hideCta && <Link to={`/chapters/${next}`} className="btn btn-primary btn-sm">{ctaLabel}</Link>}
             <button ref={toggleRef} className="hdr-burger" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="site-menu" onClick={toggleMenu}>
-              <span /><span />
+              <span /><span /><span />
             </button>
           </div>
         </div>
@@ -141,7 +156,7 @@ export function Header({ progress = false }) {
         {open && (
           <Motion.div
             id="site-menu"
-            className="sheet band grain"
+            className="sheet"
             initial={{ clipPath: 'inset(0 0 100% 0)' }}
             animate={{ clipPath: 'inset(0 0 0% 0)' }}
             exit={{ clipPath: 'inset(0 0 100% 0)' }}
@@ -169,39 +184,40 @@ export function Header({ progress = false }) {
 export function Footer() {
   const compact = useLocation().pathname === '/'
   return (
-    <footer className={`ftr band grain${compact ? ' ftr--compact' : ''}`}>
-      <TileBand className="ftr-band" tile={40} />
-      <div className="wrap ftr-grid">
-        <div className="ftr-brand">
-          {compact ? <Wordmark /> : <p className="ftr-big display">Learn Sāmoan.<br />One sentence<br />at a time.</p>}
+    <footer className={`ftr${compact ? ' ftr--compact' : ''}`}>
+      <div className="ftr-in">
+        <div className="ftr-grid">
+          <div className="ftr-brand">
+            {compact ? <Wordmark /> : <p className="ftr-big display">Learn Sāmoan.<br />One sentence<br />at a time.</p>}
+          </div>
+          <div className="ftr-col">
+            <h2>Learn</h2>
+            <Link to="/chapters">All {CHAPTER_COUNT} chapters</Link>
+            <Link to="/chapters/1">Chapter 1</Link>
+            <Link to="/drills">Drills</Link>
+            <Link to="/quizzes">Quizzes</Link>
+            <Link to="/cards">Flip cards</Link>
+            <Link to="/games">Games</Link>
+          </div>
+          <div className="ftr-col">
+            <h2>Reference</h2>
+            <Link to="/introduction">Sounds and spelling</Link>
+            <Link to="/pronunciation">Pronunciation guide</Link>
+            <Link to="/alphabet">The alphabet</Link>
+            <Link to="/greetings">Greetings</Link>
+            <Link to="/charts">Reference charts</Link>
+            <Link to="/dictionary">Dictionary</Link>
+            <Link to="/word-lists">Word lists</Link>
+          </div>
+          <div className="ftr-col">
+            <h2>The course</h2>
+            <span className="ftr-note">{CHAPTER_COUNT} chapters, Beginner to Advanced.</span>
+            <span className="ftr-note">Every chapter has worked examples, exercises with answers and a 10-question quiz.</span>
+          </div>
         </div>
-        <div className="ftr-col">
-          <h2>Learn</h2>
-          <Link to="/chapters">All {CHAPTER_COUNT} chapters</Link>
-          <Link to="/chapters/1">Chapter 1</Link>
-          <Link to="/drills">Drills</Link>
-          <Link to="/quizzes">Quizzes</Link>
-          <Link to="/cards">Flip cards</Link>
-          <Link to="/games">Games</Link>
+        <div className="ftr-colophon">
+          <span>{COURSE_NAME} · © 2026 Andrew Joakim</span>
         </div>
-        <div className="ftr-col">
-          <h2>Reference</h2>
-          <Link to="/introduction">Sounds and spelling</Link>
-          <Link to="/pronunciation">Pronunciation guide</Link>
-          <Link to="/alphabet">The alphabet</Link>
-          <Link to="/greetings">Greetings</Link>
-          <Link to="/charts">Reference charts</Link>
-          <Link to="/dictionary">Dictionary</Link>
-          <Link to="/word-lists">Word lists</Link>
-        </div>
-        <div className="ftr-col">
-          <h2>The course</h2>
-          <span className="ftr-note">{CHAPTER_COUNT} chapters, Beginner to Advanced.</span>
-          <span className="ftr-note">Every chapter has worked examples, exercises with answers and a 10-question quiz.</span>
-        </div>
-      </div>
-      <div className="wrap ftr-colophon">
-        <span>{COURSE_NAME} · © 2026 Andrew Joakim</span>
       </div>
     </footer>
   )
