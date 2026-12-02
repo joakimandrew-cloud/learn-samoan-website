@@ -111,25 +111,41 @@
 .wr-home__book-or,
 .wr-home__book-note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* The cover on a flat blue block, with the Charcoal and White choice as small square buttons on it. */
+/* The Refined Cutouts cover on a flat blue block. */
 .wr-home__hero-visual { display: grid; min-width: 0; }
 .wr-home__hero-book {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
   grid-template-rows: 1fr auto;
   margin: 0;
   background: var(--red);
 }
-.wr-home__cover { grid-column: 1 / -1; display: grid; place-items: center; padding: 44px 40px 28px; }
-.wr-home .wr-home__hero-book .sm-book-cover { display: block; width: min(300px, 80%); height: auto; filter: none; }
-.wr-home__hero-book .sm-cover-colours,
-.wr-home__hero-book figcaption { border-top: 1px solid color-mix(in srgb, #fff 55%, transparent); }
+.wr-home__cover { position: relative; aspect-ratio: 470 / 602; max-height: 602px; overflow: hidden; }
+.wr-home__cover-art {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(85%, 400px);
+  /* Centre the book itself within the original mockup's image bounds. */
+  transform: translate(-52.1%, -49.4%);
+  filter: drop-shadow(0 5px 9px #091c43a0);
+}
+.wr-home__cover-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Follow the book silhouette to mask the studio reflection and backdrop. */
+  clip-path: polygon(
+    12.18% 11.2%, 13.05% 10.72%, 82.28% 8.47%, 85.46% 8.33%,
+    91.55% 9.94%, 92.1% 10.43%, 92.1% 82.98%, 91.78% 83.41%,
+    23.86% 90.48%, 22.94% 90.44%, 12.82% 87.30%, 12.38% 86.80%
+  );
+}
 .wr-home__hero-book figcaption {
   display: flex;
   align-items: center;
-  max-width: 220px;
-  padding: 0 20px;
-  border-left: 1px solid color-mix(in srgb, #fff 55%, transparent);
+  min-height: 73px;
+  padding: 14px 5%;
+  border-top: 1px solid color-mix(in srgb, #fff 55%, transparent);
   color: #fff;
   font-size: 13px;
   line-height: 1.4;
@@ -181,7 +197,6 @@
 /* Between a phone and a small laptop the hero stacks, the cover block under the words. */
 @media (max-width: 900px) {
   .wr-home__hero-inner { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .wr-home__hero-book figcaption { max-width: none; }
 }
 
 @media (max-width: 699.98px) {
@@ -196,10 +211,8 @@
   .wr-home__book-route a { min-height: 52px; padding: 6px 12px; }
   .wr-home__book-route a:first-of-type { border-left: 0; padding-left: 0; }
   .wr-home__hero-visual { margin: 30px calc(-1 * var(--gutter)) 0; }
-  .wr-home__hero-book { grid-template-columns: auto minmax(0, 1fr); }
-  .wr-home__cover { padding: 30px 20px 22px; }
-  .wr-home .wr-home__hero-book .sm-book-cover { width: 62%; }
-  .wr-home__hero-book figcaption { padding: 0 16px; }
+  .wr-home__cover { aspect-ratio: 390 / 347; }
+  .wr-home__cover-art { width: min(68.5%, 400px); }
   .wr-home .wr-home__band.kp-band { margin-top: 0; border-top: 0; }
 
   .wr-home__sentence { padding-top: 60px; }

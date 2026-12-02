@@ -12,11 +12,7 @@ import { CHAPTER_COUNT } from '@app/lib/course.js'
 import '../styles/white-red-home.css'
 import '../styles/home-practice-film.css'
 
-const COVER_COLOURS = [
-  { id: 'charcoal', label: 'Charcoal', description: 'Textured charcoal cover with ivory lettering and blue diagonal stripes.' },
-  { id: 'white', label: 'White', description: 'Textured white cover with black lettering and blue diagonal stripes.' },
-]
-const COVER_PATH = `${import.meta.env.BASE_URL}covers/2026-11-19-textured/`
+const COVER_PATH = `${import.meta.env.BASE_URL}covers/2026-12-03-refined-cutouts/cover-refined-cutouts`
 
 // The chapters the section's second paragraph names, bracketed under the 52 dots.
 const PATTERN_RUNS = [
@@ -36,41 +32,6 @@ function usePhone() {
     return () => query.removeEventListener('change', sync)
   }, [])
   return phone
-}
-
-function CourseBook() {
-  const [colour, setColour] = useState(COVER_COLOURS[0])
-  const cover = `${COVER_PATH}cover-${colour.id}-3d`
-
-  return (
-    <>
-      <div className="wr-home__cover">
-        <img
-          className="sm-book-cover"
-          src={`${cover}.webp`}
-          srcSet={`${cover}-640.webp 640w, ${cover}.webp 1280w`}
-          sizes="(max-width: 700px) 62vw, 300px"
-          alt={`Learn Sāmoan by Andrew Joakim, First Edition. ${colour.description}`}
-          width={1280}
-          height={1740}
-          fetchPriority="high"
-          decoding="async"
-        />
-      </div>
-      <div className="sm-cover-colours" role="group" aria-label="Book cover colour">
-        {COVER_COLOURS.map(option => (
-          <button
-            key={option.id}
-            type="button"
-            aria-pressed={colour.id === option.id}
-            onClick={() => setColour(option)}
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
-    </>
-  )
 }
 
 export default function Home() {
@@ -99,7 +60,20 @@ export default function Home() {
           </div>
           <div className="wr-home__hero-visual">
             <figure className="wr-home__hero-book">
-              <CourseBook />
+              <div className="wr-home__cover">
+                <div className="wr-home__cover-art">
+                  <img
+                    src={`${COVER_PATH}.webp`}
+                    srcSet={`${COVER_PATH}-640.webp 640w, ${COVER_PATH}.webp 1083w`}
+                    sizes="(max-width: 584px) 68.5vw, 400px"
+                    alt="Learn Sāmoan by Andrew Joakim, with a cream title panel and a cobalt and navy starfish motif."
+                    width={1083}
+                    height={1453}
+                    fetchPriority="high"
+                    decoding="async"
+                  />
+                </div>
+              </div>
               <figcaption>{CHAPTER_COUNT} chapters, each with exercises and a quiz.</figcaption>
             </figure>
           </div>

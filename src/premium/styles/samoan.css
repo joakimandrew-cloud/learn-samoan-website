@@ -1,27 +1,8 @@
-/* Samoan-only pieces: the approved cover in the hero, the Chapter 1 sentence
-   builder, glossary letters, answer notes and given lines. Everything else is
+/* Samoan-only pieces: the Chapter 1 sentence builder, glossary letters,
+   answer notes and given lines. Everything else is
    the Tongan premium stylesheet, recoloured. */
 
 /* Text-only wordmark (logo pending): drawn in chrome.css. */
-
-/* The Charcoal and White choice: two small square buttons on the cover's blue block
-   (white-red-home.css draws the block). The cover image carries its own perspective and ground
-   shadow, so it takes no filter. */
-.sm-cover-colours { display: flex; padding: 14px 0 14px 20px; }
-.sm-cover-colours button {
-  min-width: 96px;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1.5px solid #fff;
-  border-radius: 0;
-  color: #fff;
-  background: transparent;
-  font: 600 14px/1.2 var(--f-ui);
-}
-.sm-cover-colours button + button { border-left: 0; }
-.sm-cover-colours button:hover { background: rgba(255, 255, 255, .16); }
-.sm-cover-colours button[aria-pressed="true"] { color: var(--ink); background: #fff; }
-.sm-cover-colours button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
 /* The tile band under the hero (and on the page-not-found page), between two ink hairlines. */
 .kp-band .kp-tile { color: #4a72d4; --kp-ground: var(--band); }
