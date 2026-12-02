@@ -9,6 +9,8 @@
   --max: 1280px;
   --faint: #736c63;
 }
+/* The inner pages' heroes are white, so a label box there keeps its ink outline. */
+.wr-inner .eyebrow { border-color: var(--rule); }
 .wr-inner .btn-primary { background: var(--red); color: white; border-color: var(--red); box-shadow: none; }
 .wr-inner .btn-primary:hover { background: var(--red-deep); color: white; }
 .wr-inner .arr { display: none; }

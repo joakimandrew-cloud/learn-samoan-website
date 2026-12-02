@@ -72,7 +72,8 @@ a.dictionary-lesson:hover { text-decoration: underline; text-underline-offset: 4
 
 /* Search results, word pages and English pages (Build-Spec part f). Existing
    tokens only: the catalog hero, the rows above, and the catalog's filter pills. */
-.dictionary-catalog .eyebrow a { padding-block: 13px; color: inherit; text-decoration: none; }
+/* The link keeps its 44 px tap height; the negative margin stops it stretching the label box. */
+.dictionary-catalog .eyebrow a { padding-block: 13px; margin-block: -13px; color: inherit; text-decoration: none; }
 a.dictionary-lesson { padding-block: 12px; }
 .dictionary-related header a { padding-block: 11px; }
 .dictionary-catalog .eyebrow a:hover { text-decoration: underline; text-underline-offset: 4px; }
