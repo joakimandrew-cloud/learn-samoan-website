@@ -135,24 +135,10 @@
 
 /* Open reading pages, with quiet panels for demonstrations and notes. */
 .wr-inner .ls-body { min-width: 0; }
-.wr-inner :is(.note, .fig) { color: var(--ink); background: var(--paper-soft); border: 1px solid var(--line); border-radius: 0; box-shadow: none; --on-band-muted: var(--muted); --band-line: var(--line); }
+.wr-inner .note { color: var(--ink); background: var(--paper-soft); border: 1px solid var(--line); border-radius: 0; box-shadow: none; --on-band-muted: var(--muted); --band-line: var(--line); }
 .wr-inner .note { border-radius: 0; border-left: 3px solid var(--red); }
-.wr-inner :is(.note p, .note .xref, .pf-part, .pf-what p, .cb-chip, .st-replay) { color: var(--ink); }
-.wr-inner :is(.fig figcaption .to, .cb-chip .to, .into-words .to, .st-box .to) { color: var(--ink) !important; }
-.wr-inner :is(.pf-part, .cb-chip, .st-box) { border-color: var(--line-strong); background: white; box-shadow: none; }
-.wr-inner :is(.pf-part:hover, .cb-chip:hover, .st-syl.is-counted .st-box) { border-color: var(--red); }
-.wr-inner :is(.pf-part.is-on, .cb-chip.is-on, .st-syl.is-stress .st-box) { color: white; background: var(--red); border-color: var(--red); box-shadow: none; }
-.wr-inner :is(.cb-chip.is-on .to, .st-syl.is-stress .st-box .to) { color: white !important; }
-.wr-inner :is(.cb-toggle, .into-toggle) { background: #e7e4de; }
-.wr-inner :is(.cb-toggle button, .into-toggle button) { color: var(--muted); }
-.wr-inner :is(.cb-toggle button.is-on, .into-toggle button.is-on) { color: white; }
-.wr-inner :is(.cb-toggle button.is-on, .into-pill) { background: var(--red); }
-.wr-inner .into-base { stroke: var(--line-strong); }
-.wr-inner .st-syl.is-counted .st-count { background: var(--line); color: var(--ink); }
-.wr-inner .st-syl.is-stress .st-count { background: var(--red); color: white; }
-.wr-inner .st-replay:hover { color: var(--red); }
-.wr-inner .words-cta { color: var(--red); background: var(--paper-soft); border: 1px solid var(--line); border-radius: 0; }
-.wr-inner .words-toolbar button[aria-selected='true'] { background: var(--red); }
+.wr-inner :is(.note p, .note .xref) { color: var(--ink); }
+/* Figures, their parts, chips and switches are drawn once, in lesson.css (the white mix, 2026-12-02). */
 .wr-inner .finish { color: var(--ink); background: var(--paper-soft); border-top: 1px solid var(--line); }
 .wr-inner .finish-p { color: var(--muted); }
 .wr-inner .finish-check { color: white; box-shadow: 0 0 0 10px rgba(30, 68, 156, .07); }
@@ -276,7 +262,6 @@
 
 /* Small-screen refinements verified against the longest catalogue labels. */
 .wr-inner .kp-tile { --kp-ground: #fff; }
-.wr-inner .fig::before { display: none; }
 @media (max-width: 620px) {
   .wr-inner .dictionary-entry { grid-template-columns: minmax(0,1fr); gap: 6px; }
   .wr-inner .dictionary-meta { grid-column: 1; grid-row: auto; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: baseline; gap: 8px 14px; white-space: normal; }

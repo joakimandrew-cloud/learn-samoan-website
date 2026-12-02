@@ -8,6 +8,7 @@
  * focus kept inside, focus back to the opener, and the chosen section's heading focused.
  */
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { Md } from './Blocks.jsx'
 import { compassState } from './MobileCompass.jsx'
@@ -18,6 +19,22 @@ const SITE = [
   ['/', 'Home'], ['/chapters', 'Chapters'], ['/drills', 'Drills'], ['/quizzes', 'Quizzes'],
   ['/cards', 'Flip cards'], ['/dictionary', 'Dictionary'], ['/reference', 'Reference'],
 ]
+
+// Under 700 px the site header is the slim one and stays at the top (Chrome.jsx). The chapter bar
+// then sits inside it, in the slot Chrome.jsx leaves, so a phone reader has one row of chrome.
+const SLIM_QUERY = '(max-width: 699.98px)'
+
+function useHeaderSlot() {
+  const [slot, setSlot] = useState(null)
+  useEffect(() => {
+    const slim = window.matchMedia(SLIM_QUERY)
+    const read = () => setSlot(slim.matches ? document.getElementById('hdr-chapter') : null)
+    read()
+    slim.addEventListener('change', read)
+    return () => slim.removeEventListener('change', read)
+  }, [])
+  return slot
+}
 
 function reduced() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -167,6 +184,16 @@ export default function Contents({ n, level, sections, active, exStats, prev, ne
 
   const title = active === 'finish' ? 'Finish' : state.title
   const count = `${k} of ${sections.length}`
+  const slot = useHeaderSlot()
+  const bar = (
+    <div className={`pl-bar ${slot ? 'is-in-header' : ''}`}>
+      <span className="pl-bar-c">{count}</span>
+      <span className="pl-bar-t"><Md text={title} /></span>
+      <button ref={barOpenerRef} type="button" className="pl-bar-b" aria-haspopup="dialog" aria-expanded={open} aria-label="Open chapter contents" onClick={() => openSheet('bar')}>
+        <span aria-hidden="true">Contents</span>
+      </button>
+    </div>
+  )
 
   return (
     <>
@@ -174,13 +201,7 @@ export default function Contents({ n, level, sections, active, exStats, prev, ne
         <span className="pl-contents-t" aria-hidden="true">Contents</span>
         <span className="pl-contents-c" aria-hidden="true">{count}</span>
       </button>
-      <div className="pl-bar">
-        <span className="pl-bar-c">{count}</span>
-        <span className="pl-bar-t"><Md text={title} /></span>
-        <button ref={barOpenerRef} type="button" className="pl-bar-b" aria-haspopup="dialog" aria-expanded={open} aria-label="Open chapter contents" onClick={() => openSheet('bar')}>
-          <span aria-hidden="true">Contents</span>
-        </button>
-      </div>
+      {slot ? createPortal(bar, slot) : bar}
       <ContentsSheet dialogRef={dialogRef} n={n} level={level} sections={sections} active={active} exStats={exStats} prev={prev} next={next} onClose={onClose} />
     </>
   )

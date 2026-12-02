@@ -15,7 +15,6 @@
   margin-top: 12px;
   padding: 15px 16px 16px;
   border: 1px solid color-mix(in srgb, var(--orange) 52%, var(--line));
-  border-radius: 14px;
   background: color-mix(in srgb, var(--orange-soft) 58%, var(--paper));
 }
 

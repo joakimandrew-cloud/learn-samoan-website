@@ -35,7 +35,7 @@
 .ix-grid .ix-grid-cell .ix-grid-sm { font-size: 22px; line-height: 1.1; opacity: 1; }
 .ix-grid .ix-grid-cell .ix-grid-en { font-size: 11.5px; line-height: 1.3; color: var(--muted); opacity: 1; overflow-wrap: anywhere; }
 .ix-grid .ix-grid-cell.is-on .ix-grid-en { color: rgba(255, 255, 255, .9); }
-.ix-grid-empty { min-height: 64px; border: 1.5px dashed var(--line-strong); border-radius: 12px; opacity: .55; }
+.ix-grid-empty { min-height: 64px; border: 1.5px dashed var(--faint); opacity: .55; }
 
 /* Find the form: green when found first time, a dashed green edge when found
    after a miss, red and a shake when wrong, a ring round the answer. */
@@ -59,7 +59,7 @@
 .ix-grid-detail .cb-en { font-family: var(--f-serif); font-size: 19px; }
 .ix-grid-note { max-width: 52ch; margin: 12px auto 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.55; }
 .ix-grid-note .to { font-size: 1.08em; }
-.ix-grid-ex { max-width: 52ch; margin: 14px auto 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; line-height: 1.5; }
+.ix-grid-ex { max-width: 52ch; margin: 14px auto 0; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 15px; line-height: 1.5; }
 .ix-grid-ex .to { margin-right: 6px; color: var(--ink) !important; font-size: 19px; }
 
 .ix-grid-ask { margin-bottom: 18px; }
@@ -74,7 +74,7 @@
 .ix-grid-status.is-wrong { color: var(--error); }
 .ix-grid-status .to { color: inherit !important; font-size: 1.12em; font-weight: 600; }
 .ix-grid-mark { margin-right: 6px; font-weight: 800; }
-.ix-grid-again { margin-top: 14px; min-height: 44px; padding: 0 22px; border: 1.5px solid var(--red); border-radius: 999px; background: var(--red); color: #fff; font-size: 15px; font-weight: 650; }
+.ix-grid-again { margin-top: 14px; min-height: 44px; padding: 0 22px; border: 1.5px solid var(--red); background: var(--red); color: #fff; font-size: 15px; font-weight: 650; }
 .ix-grid-again:hover { border-color: var(--red-deep); background: var(--red-deep); }
 
 @media (max-width: 640px) {

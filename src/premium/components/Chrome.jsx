@@ -135,6 +135,10 @@ export function Header({ progress = false }) {
       <header ref={headerRef} className={`hdr ${hidden ? 'is-hidden' : ''} ${scrolled ? 'is-scrolled' : ''} ${longCta ? 'has-long-cta' : ''}`}>
         <div className="hdr-in">
           <Wordmark />
+          {/* A chapter page's own bar (section count, section title, Contents) sits here under 700 px
+              once the page is past its opening, in the wordmark's place: one row of controls, not two
+              stacked bars (Contents.jsx portals it in; chapter-page.css shows it). */}
+          <div className="hdr-chapter" id="hdr-chapter" />
           <nav className="hdr-nav" aria-label="Main">
             {NAV.map(n => (
               <NavLink key={n.to} to={n.to} className={({ isActive }) => `hdr-link ${isActive || (n.to === '/reference' && /^\/(charts|introduction|pronunciation)/.test(loc.pathname)) || (n.to === '/drills' && /^\/drill\//.test(loc.pathname)) ? 'is-active' : ''}`}>

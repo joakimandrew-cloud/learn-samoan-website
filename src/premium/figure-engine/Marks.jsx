@@ -10,7 +10,7 @@ export function PersonMark({ who, w = 44, frame = 0 }) {
   const h = (w * 52) / 44
   return (
     <svg className={`pm pm-${who}`} width={w} height={h} viewBox="0 0 44 52" aria-hidden="true">
-      {frame > 0 && <rect className="pm-frame" x="-3.5" y="-3.5" width="51" height="59" rx="10" style={{ opacity: frame }} />}
+      {frame > 0 && <rect className="pm-frame" x="-3.5" y="-3.5" width="51" height="59" style={{ opacity: frame }} />}
       <circle className="pm-fill" cx="22" cy="13.5" r="10.5" />
       <path className="pm-fill" d={BODY} />
       {who === 'speaker' && (

@@ -27,7 +27,7 @@ export default function Interactive({ item, figure }) {
   if (Fig) {
     return (
       <InteractiveBoundary id={item.id}>
-        <Figure label={figure ? `Figure ${figure}` : null} title={item.title} caption={item.caption}>
+        <Figure label={figure ? `Figure ${figure}` : null} title={item.title} caption={item.caption} kind={item.kind}>
           <Fig data={item.data} id={item.id} />
         </Figure>
       </InteractiveBoundary>

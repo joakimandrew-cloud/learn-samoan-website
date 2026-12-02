@@ -18,7 +18,7 @@
 .ix-scale .ix-scale-end-t { display: inline-block; white-space: nowrap; }
 .ix-scale .ix-scale-end .to { font-family: var(--f-serif); font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--ink-2) !important; }
 .ix-scale .ix-scale-rail { position: relative; flex: 1; min-width: 0; height: 142px; }
-.ix-scale .ix-scale-line { position: absolute; left: 0; right: 12px; top: 77px; height: 2px; border-radius: 2px; background: var(--faint); }
+.ix-scale .ix-scale-line { position: absolute; left: 0; right: 12px; top: 77px; height: 2px; background: var(--faint); }
 .ix-scale .ix-scale-line::after {
   content: ''; position: absolute; left: 100%; top: 50%; translate: 0 -50%;
   border-left: 12px solid var(--faint); border-top: 6.5px solid transparent; border-bottom: 6.5px solid transparent;
@@ -33,7 +33,7 @@
   translate: -50% 0;
   display: grid; grid-template-rows: 64px 28px auto; justify-items: center;
   width: max-content; min-width: 44px; padding: 0;
-  border: 0; border-radius: 12px; background: none; color: var(--ink);
+  border: 0; background: none; color: var(--ink);
   -webkit-tap-highlight-color: transparent;
 }
 .ix-scale .ix-scale-pt.is-start { justify-items: start; translate: -8px 0; }
@@ -41,17 +41,17 @@
 .ix-scale .ix-scale-chip {
   align-self: end; margin-bottom: 6px;
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px 2px;
-  border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--paper);
+  border: 1.5px solid var(--ink); background: var(--paper);
   white-space: nowrap; transition: background-color .2s, border-color .2s;
 }
-.ix-scale .ix-scale-chip .to { font-size: clamp(22px, 2.4vw, 27px); line-height: 1.15; color: var(--ink) !important; transition: color .2s; }
+.ix-scale .ix-scale-chip .to { font-size: clamp(22px, 2.4vw, 27px); line-height: 1.15; color: var(--red) !important; transition: color .2s; }
 .ix-scale .ix-scale-dot {
   position: relative; align-self: center;
-  width: 16px; height: 16px; border-radius: 50%;
+  width: 16px; height: 16px;
   background: var(--paper); border: 2px solid var(--faint);
 }
 .ix-scale .ix-scale-fill {
-  position: absolute; inset: -6px; border-radius: 50%;
+  position: absolute; inset: -6px;
   background: var(--red); box-shadow: 0 0 0 5px color-mix(in srgb, var(--red) 16%, transparent);
 }
 .ix-scale .ix-scale-gloss {
@@ -103,7 +103,7 @@
 /* ---- The map ---- */
 .ix-scale .ix-scale-map {
   position: relative; aspect-ratio: 16 / 10; overflow: hidden;
-  border: 1px solid var(--line); border-radius: 16px; background-color: var(--paper);
+  border: 1px solid var(--rule); background-color: var(--paper);
   background-image:
     linear-gradient(90deg, transparent calc(50% - .5px), var(--line) calc(50% - .5px), var(--line) calc(50% + .5px), transparent calc(50% + .5px)),
     linear-gradient(transparent calc(50% - .5px), var(--line) calc(50% - .5px), var(--line) calc(50% + .5px), transparent calc(50% + .5px)),
@@ -119,15 +119,14 @@
   translate: calc(var(--x) * -1%) calc(var(--y) * -1%);
   display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
   min-width: 44px; min-height: 44px; padding: 4px 14px 6px;
-  border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--paper);
+  border: 1.5px solid var(--ink); background: var(--paper);
   color: var(--ink); line-height: 1.1; white-space: nowrap;
-  box-shadow: 0 1px 2px rgba(18, 18, 18, .05);
   transition: border-color .2s;
   -webkit-tap-highlight-color: transparent;
 }
-.ix-scale .ix-scale-pin-fill { position: absolute; inset: -1.5px; border-radius: inherit; background: var(--red); }
+.ix-scale .ix-scale-pin-fill { position: absolute; inset: -1.5px; background: var(--red); }
 .ix-scale .ix-scale-pin > :not(.ix-scale-pin-fill) { position: relative; }
-.ix-scale .ix-scale-pin .to { font-size: 21px; color: var(--ink) !important; transition: color .2s; }
+.ix-scale .ix-scale-pin .to { font-size: 21px; color: var(--red) !important; transition: color .2s; }
 .ix-scale .ix-scale-pin .ix-scale-gloss { margin-top: 3px; font-size: 11.5px; letter-spacing: .14em; }
 .ix-scale .ix-scale-pin.is-on { border-color: var(--red); }
 .ix-scale .ix-scale-pin.is-on .to, .ix-scale .ix-scale-pin.is-on .ix-scale-gloss { color: #fff !important; }
@@ -146,7 +145,7 @@
 .ix-scale .ix-scale-sentence { font-size: clamp(28px, 4.2vw, 46px); overflow-wrap: anywhere; }
 .ix-scale .ix-scale-en { margin-top: 6px; }
 .ix-scale .ix-scale-note {
-  max-width: 54ch; margin: 14px auto 0; padding-top: 12px; border-top: 1px solid var(--line);
+  max-width: 54ch; margin: 14px auto 0; padding-top: 12px; border-top: 1px solid var(--rule);
   font-size: 15.5px; line-height: 1.55; color: var(--ink-2);
 }
 .ix-scale .ix-scale-note .to { font-size: 1.05em; color: var(--ink) !important; }
@@ -155,7 +154,7 @@
 @container ixscale (max-width: 460px) {
   .ix-scale .ix-scale-map { aspect-ratio: 5 / 4; }
   .ix-scale .ix-scale-field { inset: 10px; }
-  .ix-scale .ix-scale-pin { padding: 3px 9px 5px; border-radius: 10px; }
+  .ix-scale .ix-scale-pin { padding: 3px 9px 5px; }
   .ix-scale .ix-scale-pin .to { font-size: 17px; }
   .ix-scale .ix-scale-pin .ix-scale-gloss { font-size: 10px; letter-spacing: .1em; }
   .ix-scale .ix-scale-out { padding: 16px 14px 14px; }

@@ -24,9 +24,11 @@ export default function Anatomy({ data, id }) {
   // One turn goes round every part and back to the first; scrolled away, it starts again from the first.
   const auto = useLoop({ id, rootRef: ref, count: parts.length, at: on, play: roundTurn(parts.length, setOn, PART_MS), away: () => setOn(0) })
   const part = parts[on]
+  // A part of more than one word, or a long one, is set smaller so three parts still sit side by side on a phone.
+  const long = parts.some(p => [...String(p.sm)].length > 6)
   return (
     <div className="ix-anatomy" ref={ref}>
-      <div className={`pf ${parts.length > 3 ? 'is-many' : ''}`} style={{ '--n': parts.length }} role="group" aria-label="Parts of the sentence">
+      <div className={`pf ${parts.length > 3 ? 'is-many' : ''} ${long ? 'is-long' : ''}`} style={{ '--n': parts.length }} role="group" aria-label="Parts of the sentence">
         {parts.map((p, i) => (
           <button key={i} type="button" className={`pf-part ${on === i ? 'is-on' : ''}`} onClick={() => setOn(i)} aria-pressed={on === i} aria-labelledby={`${uid}-w${i} ${uid}-r${i}`}>
             <span className="pf-num" aria-hidden="true">{i + 1}</span>

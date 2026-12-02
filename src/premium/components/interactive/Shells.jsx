@@ -20,13 +20,15 @@ const ENTRANCE = {
   transition: { duration: .8, ease: [.16, 1, .3, 1] },
 }
 
-export function Figure({ label, title, caption, children }) {
+/* kind names the widget, so chapter-page.css can set the Anatomy kind on the flat blue block and
+   every other kind in the white ruled panel (the white mix, DECISIONS 2026-12-02). */
+export function Figure({ label, title, caption, kind, children }) {
   const titleId = useId()
   // On the calm chapter page the panel is at rest when reached (Direction.md, E19).
   const still = useContext(RevealOff)
   return (
     <Motion.figure
-      className="fig ix-fig"
+      className={`fig ix-fig${kind ? ` ix-fig--${kind}` : ''}`}
       aria-labelledby={titleId}
       onKeyDown={keepControlKeysLocal}
       {...(still ? {} : ENTRANCE)}

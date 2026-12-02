@@ -232,7 +232,7 @@ function RowTile({ tile, frame, geometry, s, slotLabel = 'no subject' }) {
     return (
       <span className="ft-tile" style={style}>
         <svg className="ft-slot-line" width={w} height={h} aria-hidden="true">
-          {frame.slot > 0 && <rect x=".75" y=".75" width={w - 1.5} height={h - 1.5} rx="9.5" pathLength="1" className="ft-slot-rect" strokeDasharray={frame.slot >= 1 ? '0.018 0.012' : `${frame.slot} 1`} />}
+          {frame.slot > 0 && <rect x=".75" y=".75" width={w - 1.5} height={h - 1.5} pathLength="1" className="ft-slot-rect" strokeDasharray={frame.slot >= 1 ? '0.018 0.012' : `${frame.slot} 1`} />}
         </svg>
         <span className="ft-slot-label" style={{ opacity: ramp(frame.slot, 0.6, 1) }}>{slotLabel}</span>
       </span>
@@ -695,35 +695,39 @@ export default function Figure({ def, number = null, external = null, autoplay =
         <span className="fig-k fx-k">{`Figure ${number ?? def.id}`}</span>
         <span className="fig-t fx-t" id={headingId}><Rich text={titleText(def.title)} whole /></span>
       </div>
-      <div className="fx-stage" ref={stageRef} aria-hidden={def.kind === 'row' || def.kind === 'path' || def.kind === 'build' ? 'true' : undefined}>
-        {width > 0 && def.kind === 'row' && <RowStage def={def} scene={scene} timeline={clock.timeline} t={clock.t} width={width} override={chipOverride} epoch={epoch} onSpare={setSpare} />}
-        {width > 0 && def.kind === 'path' && <PathStage def={def} scene={scene} timeline={clock.timeline} t={clock.t} width={width} picked={pathPick} />}
-        {width > 0 && def.kind === 'fork' && <ForkStage def={def} scene={scene} timeline={clock.timeline} t={clock.t} width={width} onLane={onLane} epoch={epoch} />}
-        {width > 0 && def.kind === 'grid' && <GridStage def={def} timeline={clock.timeline} t={clock.t} picked={picked} onPick={setPicked} width={width} pass={clock.pass} />}
-        {width > 0 && def.kind === 'build' && <BuildStage def={def} scene={scene} timeline={clock.timeline} t={clock.t} width={width} epoch={epoch} />}
+      {/* The square white panel with its ink hairline (the white mix, DECISIONS 2026-12-02): the stage and
+          its controls sit inside it, the head above it and the caption under it. */}
+      <div className="fx-panel">
+        <div className="fx-stage" ref={stageRef} aria-hidden={def.kind === 'row' || def.kind === 'path' || def.kind === 'build' ? 'true' : undefined}>
+          {width > 0 && def.kind === 'row' && <RowStage def={def} scene={scene} timeline={clock.timeline} t={clock.t} width={width} override={chipOverride} epoch={epoch} onSpare={setSpare} />}
+          {width > 0 && def.kind === 'path' && <PathStage def={def} scene={scene} timeline={clock.timeline} t={clock.t} width={width} picked={pathPick} />}
+          {width > 0 && def.kind === 'fork' && <ForkStage def={def} scene={scene} timeline={clock.timeline} t={clock.t} width={width} onLane={onLane} epoch={epoch} />}
+          {width > 0 && def.kind === 'grid' && <GridStage def={def} timeline={clock.timeline} t={clock.t} picked={picked} onPick={setPicked} width={width} pass={clock.pass} />}
+          {width > 0 && def.kind === 'build' && <BuildStage def={def} scene={scene} timeline={clock.timeline} t={clock.t} width={width} epoch={epoch} />}
+        </div>
+        <Alt def={def} scene={scene} />
+        {def.chips && (
+          <div className={`fx-chips ${chipsCrowded(def.chips, width) ? 'is-many' : ''}`} style={{ '--n': def.chips.length, '--half': Math.max(2, Math.ceil(def.chips.length / 2)) }}>
+            {def.chips.map(chip => (
+              <button key={chip.state} type="button" className={`fx-chip ${swapState === chip.state ? 'is-on' : ''}`} aria-pressed={swapState === chip.state} onClick={() => onSwapChip(chip.state)}>
+                <span className="fx-chip-sm" lang="sm" data-samoan={chip.sm}>{chip.sm}</span>
+                <span className="fx-chip-en" data-en={chip.en}>{chip.en}</span>
+              </button>
+            ))}
+          </div>
+        )}
+        {def.kind === 'path' && <PathChips scene={scene} current={pathCurrent} onPick={onPathChip} />}
+        {(!def.chips && def.kind !== 'path') || def.scenes.length > 1 ? (
+          <div className="fx-controls">
+            {!def.chips && def.kind !== 'path' && <button type="button" className="fx-b is-main" onClick={nextChange}>{clock.playAgain ? 'Play again' : 'Next change'}</button>}
+            {def.scenes.length > 1 && <button type="button" className="fx-b" onClick={another}>Another example</button>}
+          </div>
+        ) : null}
+        {def.limit && <LimitRow limit={def.limit} p={limitP} />}
+        {/* A shorter example's spare height, once, at the foot of the card (RowStage). */}
+        {def.kind === 'row' && spare > 0 && <div className="fx-spare" aria-hidden="true" style={{ height: spare }} />}
       </div>
-      <Alt def={def} scene={scene} />
-      {def.chips && (
-        <div className={`fx-chips ${chipsCrowded(def.chips, width) ? 'is-many' : ''}`} style={{ '--n': def.chips.length, '--half': Math.max(2, Math.ceil(def.chips.length / 2)) }}>
-          {def.chips.map(chip => (
-            <button key={chip.state} type="button" className={`fx-chip ${swapState === chip.state ? 'is-on' : ''}`} aria-pressed={swapState === chip.state} onClick={() => onSwapChip(chip.state)}>
-              <span className="fx-chip-sm" lang="sm" data-samoan={chip.sm}>{chip.sm}</span>
-              <span className="fx-chip-en" data-en={chip.en}>{chip.en}</span>
-            </button>
-          ))}
-        </div>
-      )}
-      {def.kind === 'path' && <PathChips scene={scene} current={pathCurrent} onPick={onPathChip} />}
-      {(!def.chips && def.kind !== 'path') || def.scenes.length > 1 ? (
-        <div className="fx-controls">
-          {!def.chips && def.kind !== 'path' && <button type="button" className="fx-b is-main" onClick={nextChange}>{clock.playAgain ? 'Play again' : 'Next change'}</button>}
-          {def.scenes.length > 1 && <button type="button" className="fx-b" onClick={another}>Another example</button>}
-        </div>
-      ) : null}
-      {def.limit && <LimitRow limit={def.limit} p={limitP} />}
       <Caption def={def} scene={clock.scene} />
-      {/* A shorter example's spare height, once, at the foot of the card (RowStage). */}
-      {def.kind === 'row' && spare > 0 && <div className="fx-spare" aria-hidden="true" style={{ height: spare }} />}
     </figure>
   )
 }

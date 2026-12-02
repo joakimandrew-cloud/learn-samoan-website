@@ -1,18 +1,19 @@
-/* Anatomy figure: the inherited .pf parts row (lesson.css), sized for any
-   number of parts. */
+/* Anatomy figure: the inherited .pf parts row (lesson.css) on the flat blue block, sized for
+   any number of parts, with the reading under it in one white cell. */
 .ix-anatomy .pf { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); }
 .ix-anatomy .pf-part { min-width: 0; }
 .ix-anatomy .pf-w { overflow-wrap: anywhere; }
-.ix-anatomy .pf.is-many .pf-w { font-size: clamp(24px, 2.6vw, 36px) !important; }
+.fig .ix-anatomy .pf.is-many .pf-w { font-size: clamp(24px, 2.6vw, 36px) !important; }
+/* A part of two words, or a long one, is set smaller so three parts still sit side by side. */
+.fig .ix-anatomy .pf.is-long .pf-w { font-size: 36px !important; line-height: 1.08; }
 .ix-anatomy .pf-g { overflow-wrap: anywhere; }
-.ix-anatomy-en { margin: 16px 0 0; font-size: 15px; color: var(--muted); }
-.ix-anatomy-en .to { font-size: 18px; color: var(--ink) !important; margin-right: 6px; }
-@media (max-width: 640px) {
-  .ix-anatomy .pf { grid-template-columns: 1fr; }
-  .ix-anatomy .pf-part { padding: 14px 12px; display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 4px 10px; }
-  .ix-anatomy .pf-num { grid-row: 1 / 4; }
-  .ix-anatomy .pf-w, .ix-anatomy .pf-g, .ix-anatomy .pf-role { grid-column: 2; }
-  .ix-anatomy .pf-w { font-size: clamp(22px, 7vw, 32px) !important; }
-  .ix-anatomy .pf-g { letter-spacing: .1em; font-size: 11.5px; }
-  .ix-anatomy .pf-role { font-size: 12px; }
+/* The reading: the sentence and its English, then the chosen part's note. Two blocks, one cell. */
+.ix-anatomy-en { margin: 32px -32px 0; padding: 22px 32px 0; border: 1px solid var(--rule); border-top: 2px solid var(--ink); border-bottom: 0; color: var(--muted); background: #fff; font-size: 16px; line-height: 1.3; }
+.fig .ix-anatomy-en .to { margin-right: 10px; color: var(--red) !important; font-size: 30px; }
+.ix-anatomy .pf-what { margin: 0 -32px; padding: 8px 32px 26px; border: 1px solid var(--rule); border-top: 0; background: #fff; }
+@media (max-width: 699.98px) {
+  .ix-anatomy-en { margin: 18px -16px 0; padding: 18px 20px 0; border-right: 0; border-left: 0; }
+  .ix-anatomy .pf-what { margin: 0 -16px; padding: 8px 20px 22px; border-right: 0; border-left: 0; }
+  .fig .ix-anatomy .pf.is-long .pf-w { font-size: 23px !important; }
+  .ix-anatomy .pf-g { letter-spacing: .1em; }
 }

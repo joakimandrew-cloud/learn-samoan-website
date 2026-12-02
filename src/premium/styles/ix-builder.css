@@ -1,11 +1,18 @@
-/* Builder figure: the inherited .cb combinator (lesson.css). An option that
-   needs another slot to change is drawn lighter, and stays clickable. */
+/* Builder figure: the inherited .cb combinator (lesson.css), drawn as the mockup's Figure 1.2:
+   the sentence and its English on one line over a hairline, then a labelled row of chips for
+   each slot. An option that needs another slot to change is drawn lighter, and stays clickable. */
+.ix-builder .cb-out { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 0 0 18px; border-bottom: 1px solid var(--rule); background: none; text-align: left; }
+.ix-builder .cb-sentence { min-height: 1.1em; font-size: 40px; line-height: 1.1; }
+.fig .ix-builder .cb-sentence .to { color: var(--red) !important; }
+.ix-builder .cb-en { margin: 0; font-size: 15px; }
+.ix-builder .cb-controls { gap: 0; margin-top: 0; }
+.ix-builder .cb-row { padding-top: 16px; }
+.ix-builder .cb-chip { flex-direction: row; align-items: baseline; gap: 8px; padding: 10px 14px; font-size: 15px; }
+.ix-builder .cb-chip span:last-child { font-size: 15px; }
 .ix-builder .cb-chip.is-far { opacity: .55; border-style: dashed; }
 .ix-builder .cb-chip.is-far:hover { opacity: 1; }
-.ix-builder .cb-sentence { font-size: clamp(30px, 4.4vw, 52px); }
 .ix-builder .cb-label .to { font-size: 13px; }
-@media (max-width: 640px) {
-  .ix-builder .cb-row { grid-template-columns: 1fr; gap: 6px; }
-  .ix-builder .cb-label { padding-top: 0; }
-  .ix-builder .cb-out { padding: 20px 14px 16px; }
+@media (max-width: 699.98px) {
+  .ix-builder .cb-sentence { font-size: 34px; }
+  .ix-builder .cb-row { grid-template-columns: 1fr; gap: 8px; }
 }

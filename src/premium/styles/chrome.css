@@ -24,6 +24,8 @@
   max-width: calc(var(--mix-max) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter);
   height: 70px; display: flex; align-items: center; gap: 28px;
 }
+/* The slot a chapter page's own bar takes under 700 px (chapter-page.css shows it). */
+.hdr-chapter { display: none; }
 .hdr-nav { display: flex; gap: 4px; margin-left: auto; }
 .hdr-link {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;

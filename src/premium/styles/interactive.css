@@ -9,18 +9,14 @@
 .ix-hold > .ix-hold-size { visibility: hidden; pointer-events: none; }
 .ix-fig .fig-t .to { color: inherit !important; font-family: var(--f-serif); text-transform: none; font-weight: 500; }
 .ix-fig figcaption .to { font-size: 1em; }
-/* One caption treatment for new and Interactive figures: the hairline, muted UI type (look note 4; matches .fx-caption). */
-.ix-fig figcaption { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font: 450 14.5px/1.55 var(--f-ui); }
+/* One caption treatment for new and Interactive figures: muted UI type under the panel (look note 4; matches .fx-caption). */
+.ix-fig figcaption { margin: 12px 0 0; color: var(--muted); font: 450 14px/1.55 var(--f-ui); }
 .ix-fig figcaption .to { color: var(--ink) !important; font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
-@media (max-width: 640px) { .ix-fig figcaption { font-size: 14px; } }
 .ix-practice { scroll-margin-top: 96px; }
 .ix-practice > header h3 .to { color: var(--ink-2); font-size: 1em; }
 .ix-practice > header p .to { color: var(--ink-2); }
 .premium-core .pcs-noun.ix-done-score { font-style: normal; font-family: var(--f-display); font-weight: 800; }
 @media (max-width: 640px) {
-  .ix-fig { margin: 30px 0; padding: 18px 14px; border-radius: 16px; }
-  .ix-fig .fig-head { flex-direction: column; gap: 6px; margin-bottom: 18px; }
-  .ix-fig .fig-t { font-size: 20px; line-height: 1.1; }
   .ix-practice { margin: 28px 0; padding: 14px 12px; }
   .ix-practice .premium-core .pcs-card { padding: 16px 14px; }
 }

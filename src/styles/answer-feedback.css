@@ -6,7 +6,6 @@
   margin: 14px 0 0;
   padding: 14px 16px;
   border: 2px solid var(--answer-feedback-tone);
-  border-radius: 12px;
   background: var(--success-soft, var(--correct-bg, #e8f4ed));
   color: var(--answer-feedback-tone);
   font-family: var(--f-ui, 'Inter', sans-serif);
@@ -24,7 +23,6 @@
   flex: 0 0 30px;
   width: 30px;
   height: 30px;
-  border-radius: 50%;
   background: var(--answer-feedback-tone);
   color: #fff;
   font-size: 23px;

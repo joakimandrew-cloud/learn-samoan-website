@@ -9,7 +9,7 @@
 
 .premium-core .ix-order .ix-order-label .to { color: inherit; font-size: 1.1em; letter-spacing: 0; text-transform: none; }
 .premium-core .ix-order .ix-order-en { margin: 8px 0 20px; color: var(--text-strong); font: 400 clamp(20px, 2.3vw, 23px)/1.35 var(--f-serif); overflow-wrap: anywhere; }
-.premium-core .ix-order .ix-order-en:focus-visible { outline-offset: 4px; border-radius: 4px; }
+.premium-core .ix-order .ix-order-en:focus-visible { outline-offset: 4px; }
 
 /* The answer row: the inherited dashed box, holding tiles instead of text. */
 .premium-core .ix-order .ix-order-answer { align-content: flex-start; margin: 0 0 18px; transition: border-color .2s ease, background-color .2s ease; }
@@ -31,7 +31,7 @@
 .premium-core .ix-order .ix-order-stop { align-self: flex-end; margin-left: -5px; padding-bottom: 9px; color: var(--correct); font: italic 30px/1 var(--f-serif); }
 /* The key number as a keycap on the corner (the hint's kbd), so it never
    reads as a superscript on the word. */
-.premium-core .ix-order .ix-order-word .pcs-btn-key { top: -7px; right: -7px; display: grid; min-width: 17px; height: 17px; place-items: center; padding: 0 4px; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-tone); color: var(--text-muted); font-size: 10px; font-style: normal; line-height: 1; }
+.premium-core .ix-order .ix-order-word .pcs-btn-key { top: -7px; right: -7px; display: grid; min-width: 17px; height: 17px; place-items: center; padding: 0 4px; border: 1px solid var(--border); background: var(--bg-tone); color: var(--text-muted); font-size: 10px; font-style: normal; line-height: 1; }
 .premium-core .ix-order .ix-order-pool { padding-top: 4px; }
 /* A finger leaves :hover on whatever tile slid under it; on a touch screen
    the tiles keep their resting look. */
@@ -48,7 +48,7 @@
 .premium-core .ix-order .ix-order-check:disabled { opacity: .4; cursor: default; pointer-events: none; }
 
 /* The verdict: Pick's feedback, as its own panel under the pool. */
-.premium-core .ix-order .ix-order-feedback { display: flex; gap: 10px; padding: 14px 16px; border: 1.5px solid var(--correct-border); border-radius: 10px; background: var(--correct-bg); }
+.premium-core .ix-order .ix-order-feedback { display: flex; gap: 10px; padding: 14px 16px; border: 1.5px solid var(--correct-border); background: var(--correct-bg); }
 .premium-core .ix-order .ix-order-feedback.is-wrong { border-color: var(--wrong-border); background: var(--wrong-bg); }
 .premium-core .ix-order .ix-order-feedback .pcs-btn-feedback-icon { background: var(--correct); }
 .premium-core .ix-order .ix-order-feedback.is-wrong .pcs-btn-feedback-icon { background: var(--wrong); }
@@ -58,7 +58,7 @@
 .premium-core .ix-order .ix-order-model .to { color: var(--text-strong); font-size: 20px; }
 /* The words that were not where the learner put them: the accent colour
    that marks a change elsewhere in the chapter, on a soft fill. */
-.premium-core .ix-order .ix-order-mark { border-radius: 3px; background: var(--accent-faint); color: var(--accent); padding: 0 .1em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.premium-core .ix-order .ix-order-mark { background: var(--accent-faint); color: var(--accent); padding: 0 .1em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .premium-core .ix-order .ix-order-next .pcs-next-container { margin-top: 16px; }
 
 /* Read aloud, never shown: the sentence so far and the verdict. */

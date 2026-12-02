@@ -33,6 +33,7 @@ import { Examples, Pairs, Table, Note, Para, List, WordCards, Md, RevealOff } fr
 import { ExerciseSet } from '../components/lesson/Exercises.jsx'
 import { SteppedExercises, SteppedSet } from '../components/lesson/SteppedExercises.jsx'
 import Contents from '../components/lesson/Contents.jsx'
+import ChapterDots from '../components/ChapterDots.jsx'
 import quickPractice from '@app/data/quick-practice.json'
 import { CHAPTER_COUNT } from '@app/lib/course.js'
 import { Tile } from '../components/Tile.jsx'
@@ -255,16 +256,20 @@ function Finish({ n, meta, next, exStats, vocabCount, firstUnfinishedHref }) {
   const finish = () => { markLessonDone(n); setPressed(true) }
 
   return (
-    <section className={`finish band grain ${isDone ? 'is-done' : ''}`} id="finish">
+    <section className={`finish ${isDone ? 'is-done' : ''}`} id="finish">
       <AnimatePresence mode="wait" initial={false}>
         {!isDone ? (
           <Motion.div key="ask" className="finish-ask" exit={{ opacity: 0 }} transition={{ duration: .2 }}>
-            <p className="finish-k">End of Chapter {n}</p>
-            <h2 className="finish-h display">Ready to mark it done?</h2>
-            {exStats.total > 0 && (
-              <p className="finish-p">You have answered {exStats.answered} of {exStats.total} exercise items{exStats.answered < exStats.total ? '. You can finish now and come back to the rest.' : '.'}</p>
-            )}
-            <button type="button" className="btn btn-primary finish-b" onClick={finish}>Finish Chapter {n} <span className="arr">✓</span></button>
+            <div className="finish-cell">
+              <p className="finish-k"><span className="label-box">End of Chapter {n}</span></p>
+              <h2 className="finish-h display">Ready to mark it done?</h2>
+            </div>
+            <div className="finish-cell">
+              {exStats.total > 0 && (
+                <p className="finish-p">You have answered {exStats.answered} of {exStats.total} exercise items{exStats.answered < exStats.total ? '. You can finish now and come back to the rest.' : '.'}</p>
+              )}
+              <button type="button" className="btn btn-primary finish-b" onClick={finish}>Finish Chapter {n} <EntryMotif size={20} /></button>
+            </div>
           </Motion.div>
         ) : (
           <div key="done" className="finish-done">
@@ -278,7 +283,7 @@ function Finish({ n, meta, next, exStats, vocabCount, firstUnfinishedHref }) {
               <Motion.span className="finish-check" initial={pressed ? { opacity: 0 } : false} animate={{ opacity: 1 }} transition={{ duration: .25 }}>✓</Motion.span>
             </div>
             <LessonFish className="finish-fish" />
-            <p className="finish-k">Chapter {n} complete</p>
+            <p className="finish-k"><span className="label-box">Chapter {n} complete</span></p>
             <h2 className="finish-h display"><Md text={meta.title} />. Done.</h2>
             <p className="finish-p">
               {exStats.answered > 0 ? `You got ${exStats.right} of ${exStats.answered} right first time. ` : ''}
@@ -292,22 +297,32 @@ function Finish({ n, meta, next, exStats, vocabCount, firstUnfinishedHref }) {
   )
 }
 
-/** The hero: where the chapter sits in the course, the title, the intro and one length line. No art, no motion. */
+/**
+ * The opening (the white mix, DECISIONS 2026-12-02): under a 3 px rule, a ruled row of cells
+ * (where the chapter sits in the course in the outlined label box, then the read time, the
+ * exercises and the new words), the title, the intro, and the 52 chapters as dots with this
+ * one filled. No art, no motion.
+ */
 function Hero({ n, meta, lesson, ctx, length }) {
-  // The length line sits under the intro, above a closing rule the book prints there.
+  // The book prints a closing rule under the intro; the ruled strip of dots stands in its place.
   const intro = lesson?.intro || []
   const closing = intro.at(-1)?.type === 'hr'
   const body = closing ? intro.slice(0, -1) : intro
+  const cells = length ? length.split(', ') : []
+  // A title with a very long word ("Counterfactuals") is set a little smaller on a phone, so the word stays whole.
+  const longWord = String(meta.title).replace(/[*_]/g, '').split(/\s+/).some(word => [...word].length >= 15)
   return (
     <header className="ls-hero pl-hero">
       <div className="pl-col">
-        <p className="pl-kicker">{`Chapter ${n} of ${CHAPTER_COUNT}`}</p>
-        <h1 className="ls-h1 display"><Md text={meta.title} /></h1>
+        <div className="pl-info" style={{ '--cells': cells.length }}>
+          <p className="pl-kicker"><span className="label-box">{`Chapter ${n} of ${CHAPTER_COUNT}`}</span></p>
+          {cells.map(cell => <p key={cell} className="pl-info-cell">{cell}</p>)}
+        </div>
+        <h1 className={`ls-h1 display ${longWord ? 'is-long-word' : ''}`}><Md text={meta.title} /></h1>
         {body.map((block, i) => (block.type === 'p'
           ? <p key={i} className="ls-intro"><Md text={block.text} /></p>
           : block.type === 'hr' ? <hr key={i} className="ls-intro-rule" /> : <div key={i} className="ls-intro-block"><RenderBlock block={block} n={n} ctx={ctx} /></div>))}
-        {length && <p className="pl-length">{length}</p>}
-        {closing && <hr className="ls-intro-rule pl-intro-rule" />}
+        <div className="pl-map"><ChapterDots filled={[n]} /></div>
       </div>
     </header>
   )

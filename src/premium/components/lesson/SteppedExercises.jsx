@@ -10,6 +10,7 @@
  */
 import { useEffect, useMemo, useState } from 'react'
 import { Md } from './Blocks.jsx'
+import EntryMotif from '../EntryMotif.jsx'
 import { GivenItem, MatchingItems, McqPresentation, Prompt } from './Exercises.jsx'
 import { exerciseAnchor, exerciseProgressFromSnapshot, initialExerciseSnapshot, writeExerciseSnapshot } from '../../lib/exercise-progress.js'
 import '../../styles/exercise-feedback.css'
@@ -55,7 +56,7 @@ function RevealRow({ item, n, record, current, onChange, onSkip, onChoose }) {
         {current || open ? <p className="xi-prompt"><Prompt text={item.prompt} /></p> : <TapPrompt item={item} onChoose={onChoose} />}
         {!open && current && (
           <div className="xi-now">
-            <button type="button" className="fx-b is-main xi-go" onClick={() => onChange({ kind: 'reveal', open: true, self: null })}>Say it, then show the answer</button>
+            <button type="button" className="btn btn-primary xi-go" onClick={() => onChange({ kind: 'reveal', open: true, self: null })}>Say it, then show the answer <EntryMotif size={20} /></button>
             <button type="button" className="xi-skip" onClick={onSkip}>Skip this one</button>
           </div>
         )}
@@ -185,7 +186,7 @@ function SetItems({ ex, snapshot, setSnapshot, progress, onDone, onNext, hasNext
       )}
       {answered === asked && <p className="xs-complete" role="status">Practice complete.</p>}
       {finished && hasNext && (
-        <button type="button" className="fx-b is-main xs-next" onClick={onNext}>Next exercise</button>
+        <button type="button" className="btn btn-primary xs-next" onClick={onNext}>Next exercise <EntryMotif size={20} /></button>
       )}
     </>
   )
@@ -196,15 +197,23 @@ export function SteppedSet({ ex, onProgress, compact = false }) {
   const { snapshot, setSnapshot, progress } = useSetProgress(ex, compact, onProgress)
   return (
     <section className={`xs is-stepped ${compact ? 'is-quick' : ''}`} id={exerciseAnchor(ex)}>
+      {/* The frame's head: the set's number in a filled ink square, its label, its progress. */}
       <header className="xs-head">
-        <div>
+        <div className="xs-bar">
+          {!compact && ex.number != null && <span className="xs-num" aria-hidden="true" data-n={ex.number} />}
           <span className="xs-k">{compact ? ex.title : ex.number == null ? 'Self-check' : `Exercise ${ex.number}`}</span>
-          {!compact && ex.number != null && ex.title && <h3 className="xs-t"><Md text={ex.title} /></h3>}
-          {ex.instructions && <p className="xs-i"><Md text={ex.instructions} /></p>}
+          <Dots ex={ex} state={progress.state} />
         </div>
-        <Dots ex={ex} state={progress.state} />
+        {((!compact && ex.number != null && ex.title) || ex.instructions) && (
+          <div className="xs-lead">
+            {!compact && ex.number != null && ex.title && <h3 className="xs-t"><Md text={ex.title} /></h3>}
+            {ex.instructions && <p className="xs-i"><Md text={ex.instructions} /></p>}
+          </div>
+        )}
       </header>
-      <SetItems ex={ex} snapshot={snapshot} setSnapshot={setSnapshot} progress={progress} />
+      <div className="xs-body">
+        <SetItems ex={ex} snapshot={snapshot} setSnapshot={setSnapshot} progress={progress} />
+      </div>
     </section>
   )
 }
@@ -222,13 +231,19 @@ function ExerciseRow({ ex, open, onToggle, onNext, hasNext, onProgress }) {
       onToggle={event => { if (event.currentTarget.open !== open) onToggle(event.currentTarget.open) }}
     >
       <summary className="px-sum" onClick={event => { event.preventDefault(); onToggle(!open) }}>
-        <span className="px-sum-main">
+        {/* The frame's head: the set's number in a filled ink square, its label, its count. */}
+        <span className="px-bar">
+          {ex.number != null && <span className="xs-num" aria-hidden="true" data-n={ex.number} />}
           <span className="xs-k">{ex.number == null ? 'Self-check' : `Exercise ${ex.number}`}</span>
-          {ex.number != null && ex.title && <h3 className="xs-t"><Md text={ex.title} /></h3>}
-          {ex.instructions && <p className="xs-i"><Md text={ex.instructions} /></p>}
+          <span className="px-sum-c" data-ui="">{`${answered} of ${asked} done`}</span>
+          <span className="px-chev" aria-hidden="true" />
         </span>
-        <span className="px-sum-c" data-ui="">{`${answered} of ${asked} done`}</span>
-        <span className="px-chev" aria-hidden="true" />
+        {((ex.number != null && ex.title) || ex.instructions) && (
+          <span className="px-sum-main">
+            {ex.number != null && ex.title && <h3 className="xs-t"><Md text={ex.title} /></h3>}
+            {ex.instructions && <p className="xs-i"><Md text={ex.instructions} /></p>}
+          </span>
+        )}
       </summary>
       <div className="px-body">
         <Dots ex={ex} state={progress.state} />

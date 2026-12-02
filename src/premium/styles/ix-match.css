@@ -17,7 +17,7 @@
 .premium-core .ix-match .match-cell[data-side="sm"] .to { font-size: 19px; line-height: 1.25; }
 /* A matched pair's tick: the round mark of the chapter exercises (.xi-mark),
    small, on the corner, so it never takes room from the words. */
-.premium-core .ix-match-tick { position: absolute; top: -7px; right: -7px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--success); color: #fff; box-shadow: 0 0 0 2px var(--surface-sunken); font: 800 10px/1 var(--f-ui); }
+.premium-core .ix-match-tick { position: absolute; top: -7px; right: -7px; display: grid; place-items: center; width: 18px; height: 18px; background: var(--success); color: #fff; box-shadow: 0 0 0 2px var(--surface-sunken); font: 800 10px/1 var(--f-ui); }
 /* Hover only outlines (as the Tongan cells do), so it never reads as a
    selection, and never covers the red of a wrong pair. */
 @media (hover: hover) {
