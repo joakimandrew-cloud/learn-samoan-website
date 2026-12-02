@@ -12,6 +12,7 @@ import { lessonColours, lessonTile } from '../lib/lesson-colour.js'
 import T from '../components/T.jsx'
 import { Tile } from '../components/Tile.jsx'
 import { useProgress } from '../lib/progress.js'
+import ChapterDots from '../components/ChapterDots.jsx'
 import '../styles/lessons.css'
 
 const LEVELS = [{ key: 'all', name: 'All' }, ...LESSON_TIERS.map(t => ({ key: t.key, name: t.name }))]
@@ -28,22 +29,20 @@ function ResumeCard() {
   const complete = done.size >= CHAPTER_COUNT
   const upNext = resuming && done.has(last) && target !== last
   return (
-    <Motion.aside className="resume band grain" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, delay: .2, ease: [.16, 1, .3, 1] }}>
+    <Motion.aside className="resume" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, delay: .2, ease: [.16, 1, .3, 1] }}>
       <div className="resume-top">
         <span className="resume-k">{complete ? 'Course complete' : upNext ? 'Up next' : resuming ? 'Pick up where you left off' : 'Your first chapter'}</span>
-        <span className="resume-n display">{String(lesson.chapter).padStart(2, '0')}</span>
+        <span className="resume-n display" aria-hidden="true">{String(lesson.chapter).padStart(2, '0')}</span>
       </div>
       <h2 className="resume-title display"><Md text={lesson.title} /></h2>
       {lesson.example && (
         <p className="resume-ex"><T>{lesson.example.samoan}</T> <span><Md text={lesson.example.english} /></span></p>
       )}
-      <Link to={`/chapters/${lesson.chapter}`} className="btn btn-primary">
+      <Link to={`/chapters/${lesson.chapter}`} className="btn resume-btn">
         {complete ? `Review Chapter ${lesson.chapter}` : upNext ? `Start Chapter ${lesson.chapter}` : resuming ? `Continue Chapter ${lesson.chapter}` : "Start Chapter 1, it's free"} <EntryMotif size={20} />
       </Link>
       <div className="resume-meter" aria-label={`${done.size} of ${CHAPTER_COUNT} chapters complete`}>
-        <div className="resume-bars" style={{ '--bars': chapters.length }}>
-          {chapters.map(c => <i key={c.chapter} className={done.has(c.chapter) ? 'on' : ''} />)}
-        </div>
+        <ChapterDots layout="line" tone="light" count={chapters.length} filled={[...done]} />
         <span>{done.size} of {CHAPTER_COUNT} complete</span>
       </div>
     </Motion.aside>
@@ -60,9 +59,7 @@ function BandHead({ band, lead, done, shown }) {
       <h3><span>{band.length} chapters</span></h3>
       <p><Md text={lead} /></p>
       <div className="grp-progress" aria-label={`${finished} of ${band.length} chapters in this band complete`}>
-        <div className="resume-bars" style={{ '--bars': band.length }}>
-          {band.map(c => <i key={c.chapter} className={done.has(c.chapter) ? 'on' : ''} />)}
-        </div>
+        <ChapterDots layout="band" count={band.length} first={band[0].chapter} filled={[...done]} />
         <span>{finished} of {band.length} complete</span>
       </div>
       {shown < band.length && <p className="grp-shown">Showing {shown} of {band.length}</p>}
@@ -70,18 +67,16 @@ function BandHead({ band, lead, done, shown }) {
   )
 }
 
-function Row({ c, i, done }) {
+function Row({ c, done }) {
   // Each chapter's own sample sentence (scripts/sync-course.mjs picks one no
   // earlier chapter shows).
   const ex = c.example
   return (
     <Motion.li
       layout="position"
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={false}
       exit={{ opacity: 0 }}
-      viewport={{ once: true, margin: '-6% 0px' }}
-      transition={{ duration: .6, delay: (i % 6) * .04, ease: [.16, 1, .3, 1] }}
+      transition={{ duration: .3, ease: [.16, 1, .3, 1] }}
     >
       <Link to={`/chapters/${c.chapter}`} className={`row ${done ? 'is-done' : ''}`}>
         <span className="row-tile" aria-hidden="true"><Tile {...lessonTile(c.chapter)} framed style={{ color: COLOURS[c.chapter] }} /></span>
@@ -97,7 +92,7 @@ function Row({ c, i, done }) {
           </span>
         )}
         <span className="row-end" aria-hidden="true">
-          {done ? <span className="row-check">✓</span> : <EntryMotif className="entry-row" />}
+          {done ? <span className="row-check">✓</span> : <EntryMotif className="entry-row" size={20} />}
         </span>
       </Link>
     </Motion.li>
@@ -163,17 +158,11 @@ export default function Lessons() {
             <input ref={inputRef} value={query} onChange={e => setQuery(e.target.value)} placeholder="Search chapters" />
             {query && <button className="lx-clear" onClick={() => { setQuery(''); inputRef.current?.focus() }} aria-label="Clear search">×</button>}
           </label>
-          <label className="lx-level-sel">
-            <span className="visually-hidden">Level</span>
-            <select value={level} onChange={e => setLevel(e.target.value)}>
-              {LEVELS.map(l => <option key={l.key} value={l.key}>{l.key === 'all' ? 'All levels' : l.name}</option>)}
-            </select>
-          </label>
-          <div className="seg" role="radiogroup" aria-label="Level">
+          <span id="lx-level-label" className="visually-hidden">Level</span>
+          <div className="seg" role="radiogroup" aria-labelledby="lx-level-label">
             {LEVELS.map(l => (
-              <button key={l.key} role="radio" aria-checked={level === l.key} className={`seg-b ${level === l.key ? 'is-on' : ''}`} onClick={() => setLevel(l.key)}>
-                {level === l.key && <Motion.span layoutId="seg-pill" className="seg-pill" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
-                <span className="seg-t">{l.name}</span>
+              <button key={l.key} type="button" role="radio" aria-checked={level === l.key} className={`seg-b ${level === l.key ? 'is-on' : ''}`} onClick={() => setLevel(l.key)}>
+                <span className="seg-t">{l.name}{l.key === 'all' && <span className="visually-hidden"> levels</span>}</span>
               </button>
             ))}
           </div>
@@ -201,7 +190,7 @@ export default function Lessons() {
                 <div key={g.key} className="grp">
                   <BandHead band={t.total} lead={g.lead} done={done} shown={g.lessons.length} />
                   <ol className="rows">
-                    {g.lessons.map((c, i) => <Row key={c.chapter} c={c} i={i} done={done.has(c.chapter)} />)}
+                    {g.lessons.map(c => <Row key={c.chapter} c={c} done={done.has(c.chapter)} />)}
                   </ol>
                 </div>
               ))}
