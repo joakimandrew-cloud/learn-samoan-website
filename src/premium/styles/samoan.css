@@ -7,7 +7,7 @@
 /* The Charcoal and White choice: two small square buttons on the cover's blue block
    (white-red-home.css draws the block). The cover image carries its own perspective and ground
    shadow, so it takes no filter. */
-.sm-cover-colours { display: flex; padding: 14px 20px; }
+.sm-cover-colours { display: flex; padding: 14px 0 14px 20px; }
 .sm-cover-colours button {
   min-width: 96px;
   min-height: 44px;
