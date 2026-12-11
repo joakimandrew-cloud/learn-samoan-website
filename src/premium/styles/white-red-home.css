@@ -1,7 +1,7 @@
 /* The home page, in the white mix (DECISIONS 2026-12-02; drawn in
    reviews/2026-12-02-site-redesign/directions/4-mix/home.html): the live type, blue, white ground
    and tile band, made square and ruled. Each major block opens with a 3 px ink rule, eyebrows
-   sit in outlined boxes, buttons are flat squares, and the cover stands on a flat blue block.
+   sit in outlined boxes, buttons are flat squares, and the cover sits on white.
    The --wr-* names are kept: the sentence play (lib/blueprint/sentence-bloom.js) reads them. */
 .wr-home {
   --wr-red: var(--red);
@@ -118,7 +118,7 @@
 .wr-home__book-or,
 .wr-home__book-note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* The Refined Cutouts cover sits on the same paper as the hero copy. */
+/* The transparent cover includes its own shadow. */
 .wr-home__hero-visual { display: grid; min-width: 0; }
 .wr-home__hero-book {
   display: grid;
@@ -131,21 +131,13 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(85%, 400px);
-  /* Centre the book itself within the original mockup's image bounds. */
-  transform: translate(-52.1%, -49.4%);
-  filter: drop-shadow(0 5px 8px #1a18152b);
+  width: min(77%, 364px);
+  transform: translate(-50%, -50%);
 }
 .wr-home__cover-art img {
   display: block;
   width: 100%;
   height: auto;
-  /* Follow the book silhouette to mask the studio reflection and backdrop. */
-  clip-path: polygon(
-    12.18% 11.2%, 13.05% 10.72%, 82.28% 8.47%, 85.46% 8.33%,
-    91.55% 9.94%, 92.1% 10.43%, 92.1% 82.98%, 91.78% 83.41%,
-    23.86% 90.48%, 22.94% 90.44%, 12.82% 87.30%, 12.38% 86.80%
-  );
 }
 .wr-home__hero-book figcaption {
   display: flex;
@@ -220,7 +212,7 @@
   .wr-home__book-route a:first-of-type { border-left: 0; padding-left: 0; }
   .wr-home__hero-visual { margin: 30px calc(-1 * var(--gutter)) 0; }
   .wr-home__cover { aspect-ratio: 390 / 347; }
-  .wr-home__cover-art { width: min(68.5%, 400px); }
+  .wr-home__cover-art { width: min(62%, 364px); }
   .wr-home .wr-home__band.kp-band { margin-top: 0; border-top: 0; }
 
   .wr-home__sentence { padding-top: 60px; }

@@ -12,7 +12,7 @@ import { CHAPTER_COUNT } from '@app/lib/course.js'
 import '../styles/white-red-home.css'
 import '../styles/home-practice-film.css'
 
-const COVER_PATH = `${import.meta.env.BASE_URL}covers/2026-12-03-refined-cutouts/cover-refined-cutouts`
+const COVER_PATH = `${import.meta.env.BASE_URL}covers/2026-12-12-navy-macron/cover-navy-macron`
 
 // The chapters the section's second paragraph names, bracketed under the 52 dots.
 const PATTERN_RUNS = [
@@ -64,11 +64,11 @@ export default function Home() {
                 <div className="wr-home__cover-art">
                   <img
                     src={`${COVER_PATH}.webp`}
-                    srcSet={`${COVER_PATH}-640.webp 640w, ${COVER_PATH}.webp 1083w`}
-                    sizes="(max-width: 584px) 68.5vw, 400px"
+                    srcSet={`${COVER_PATH}-640.webp 640w, ${COVER_PATH}.webp 1080w`}
+                    sizes="(max-width: 587px) 62vw, (min-width: 901px) and (max-width: 1100px) 308px, 364px"
                     alt="Learn Sāmoan by Andrew Joakim, with a cream title panel and a cobalt and navy starfish motif."
-                    width={1083}
-                    height={1453}
+                    width={1080}
+                    height={1429}
                     fetchPriority="high"
                     decoding="async"
                   />
