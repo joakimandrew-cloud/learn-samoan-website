@@ -12,6 +12,7 @@ import T, { Inline } from '../components/T.jsx'
 import HomeColourPicker from '../components/HomeColourPicker.jsx'
 import { readHomeColour, saveHomeColour } from '../lib/home-colours.js'
 import FirstQuestion from '../components/FirstQuestion.jsx'
+import SentencePreview from '../components/SentencePreview.jsx'
 import CourseOutline from '../components/CourseOutline.jsx'
 import '../styles/white-red-home.css'
 import '../styles/home-slides.css'
@@ -181,20 +182,23 @@ function Progression() {
       <div className="wr-home__col">
         <div className="wr-home__section-intro">
           <p className="wr-home__eyebrow">A preview of what you’ll learn</p>
-          <h2 id="contrast-title">Every chapter adds a piece.</h2>
-          <p>Start with “I went.” Change who went, talk about the future or add a destination.</p>
+          <h2 id="contrast-title">One word at a time.</h2>
         </div>
-        <ol className="home-rows">
-          {firstExamples.map(row => (
-            <li key={row.number} className="home-rows__row">
-              <div>
-                <p className="home-slides__lesson">Chapter {row.number} · <Inline text={chapters[row.number - 1].title} /></p>
-                <h3><Link to={`/chapters/${row.number}`}>{row.title}</Link></h3>
-              </div>
-              <Example {...row} />
-            </li>
-          ))}
-        </ol>
+        <SentencePreview />
+        <details className="first-examples">
+          <summary>See examples by chapter</summary>
+          <ol className="home-rows">
+            {firstExamples.map(row => (
+              <li key={row.number} className="home-rows__row">
+                <div>
+                  <p className="home-slides__lesson">Chapter {row.number} · <Inline text={chapters[row.number - 1].title} /></p>
+                  <h3><Link to={`/chapters/${row.number}`}>{row.title}</Link></h3>
+                </div>
+                <Example {...row} />
+              </li>
+            ))}
+          </ol>
+        </details>
         <FirstQuestion clue={clue} />
       </div>
     </section>
