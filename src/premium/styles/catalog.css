@@ -121,3 +121,35 @@
   .source-missing h1 { margin: 20px 0 18px; font-size: clamp(44px, 12.4vw, 60px); }
   .source-missing p:not(.eyebrow) { font-size: 17px; }
 }
+
+/* Shared opening across the reference and practice catalogues. */
+.wr-inner .catalog-page {
+  --ink: #10254c;
+  --body: #344664;
+  --muted: #52647d;
+  --rule: #c2cfe3;
+  --paper-soft: #f2f6fd;
+  color: var(--ink);
+}
+.catalog-page .catalog-hero > .wrap { padding-top: 0; }
+.catalog-page .catalog-hero > .wrap::before { content: none; }
+.catalog-page .catalog-hero h1.display {
+  margin-block: 16px 20px; text-transform: none;
+  font: 725 clamp(35px, 6vw, 68px)/1.05 var(--f-ui);
+  letter-spacing: -.05em; overflow-wrap: anywhere;
+}
+.catalog-page .catalog-hero p.eyebrow {
+  padding: 0; border: 0; color: var(--red);
+  font: 660 12px/1.55 var(--f-ui); letter-spacing: .105em;
+}
+.catalog-page .catalog-hero p:last-child:not(.eyebrow) {
+  font: 430 clamp(18px, 1.8vw, 21px)/1.55 var(--f-serif); max-width: 52ch;
+}
+.catalog-page .catalog-body { padding-top: clamp(28px, 4vw, 52px); }
+.catalog-page .catalog-group > header h2 {
+  font: 705 clamp(30px, 3.6vw, 44px)/1.1 var(--f-ui); letter-spacing: -.04em;
+  text-transform: none; overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .catalog-page .catalog-hero.band { padding-top: 32px; }
+}

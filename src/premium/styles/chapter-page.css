@@ -181,6 +181,8 @@ html[data-hdr='shown'] .pl-contents { top: calc(var(--hdr-h) + 16px); }
 .ps-c { flex: none; color: var(--muted); font-size: 13px; font-weight: 450; font-variant-numeric: tabular-nums; }
 .ps-sub-k { flex: none; color: var(--muted); font-size: 13px; font-weight: 500; }
 .ps-chapter { flex-direction: column; align-items: flex-start; gap: 0; }
+.ps-row.ps-practice { padding-left: 51px; color: var(--red); font-size: 14px; }
+.ps-practice::before { content: '↳'; align-self: flex-start; }
 .ps-plain { font-weight: 600; }
 .ps-plain.is-sub { padding-left: 24px; font-weight: 500; }
 .ps-site summary { cursor: pointer; list-style: none; }

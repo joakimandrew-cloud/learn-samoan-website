@@ -12,7 +12,7 @@ export function ChapterLinks({ entry, short = false }) {
   return entry.chapters.map((chapter, index) => (
     <span key={chapter.number}>
       {index > 0 && ', '}
-      <Link className={short ? 'dictionary-lesson' : undefined} to={chapter.href}>
+      <Link className={short ? 'dictionary-lesson' : undefined} to={chapter.href} state={{ courseDetour: true }}>
         {short ? `Chapter ${chapter.number}` : <>Chapter {chapter.number}{chapter.title ? <>: <Md text={chapter.title} /></> : null}</>}
       </Link>
     </span>

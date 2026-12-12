@@ -2,6 +2,8 @@
 // reviews/lesson-simplify-2026-11-06/Direction.md parts 2, 3, 5 and 8). Plain JavaScript, so
 // the page, scripts/premium/check-figures.mjs and test/chapter-page.test.js share one copy.
 
+import { exerciseAnchor } from './exercise-progress.js'
+
 export const FIGURE_KINDS = new Set(['anatomy', 'builder', 'contrast', 'grid', 'scale', 'dialogue'])
 
 /** A chapter's blocks grouped into its sections, with the Exercises slot as a section of its own. */
@@ -15,6 +17,24 @@ export function groupSections(blocks) {
     if (cur) cur.blocks.push(b)
   }
   return sections
+}
+
+/** Link only to practice that the reader renders under this teaching section. */
+export function sectionPractice(section, context, quick, exercises) {
+  return section.blocks.flatMap(block => {
+    if (block.type === 'interactive') {
+      const item = context.interactives.get(block.id)
+      if (!item || context.replaces.includes(block.id) || FIGURE_KINDS.has(item.kind)) return []
+      return [{ id: 'practice-' + item.id, title: item.title }]
+    }
+    if (block.type !== 'quick-practice' && block.type !== 'exercise') return []
+    const source = block.type === 'quick-practice' ? quick : exercises
+    const exercise = source?.find(item => item.id === block.id)
+    if (!exercise?.title) return []
+    const title = block.type === 'quick-practice' ? exercise.title
+      : exercise.number == null ? 'Self-check' : 'Exercise ' + exercise.number + ' · ' + exercise.title
+    return [{ id: exerciseAnchor(exercise), title }]
+  })
 }
 
 /** Which of a chapter's figures sit after which block of a section: each at its first matching block. */

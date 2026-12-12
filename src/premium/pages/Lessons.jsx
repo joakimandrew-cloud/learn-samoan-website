@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTitle } from '../lib/title.js'
 import { STATIC_META } from '@app/seo/meta.js'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion as Motion } from 'motion/react'
+import { motion as Motion } from 'motion/react'
 import chapters from '@app/data/chapters.json'
 import { LESSON_TIERS, LESSON_GROUPS, filterLessons, lessonLevel } from '@app/lib/lesson-browser.js'
 import { CHAPTER_COUNT } from '@app/lib/course.js'
@@ -11,36 +11,34 @@ import { Md } from '../components/lesson/Blocks.jsx'
 import { lessonColours, lessonTile } from '../lib/lesson-colour.js'
 import T from '../components/T.jsx'
 import { Tile } from '../components/Tile.jsx'
+import { useCourseAction } from '../lib/course-action.js'
 import { useProgress } from '../lib/progress.js'
 import ChapterDots from '../components/ChapterDots.jsx'
 import '../styles/lessons.css'
 
 const LEVELS = [{ key: 'all', name: 'All' }, ...LESSON_TIERS.map(t => ({ key: t.key, name: t.name }))]
-// Same tile, flip and shade as the lesson's square on the homepage map.
+// Keep the chapter colours stable across filtered lists.
 const COLOURS = lessonColours(chapters, lessonLevel)
 
-
-function ResumeCard() {
-  const { done, last } = useProgress()
-  // Resume the last chapter opened; once it is finished, offer the next one.
-  const target = last ? (done.has(last) ? Math.min(CHAPTER_COUNT, last + 1) : last) : 1
+function ResumeCard({ done }) {
+  const { target, kind, label, to, other } = useCourseAction()
   const lesson = chapters.find(c => c.chapter === target)
-  const resuming = Boolean(last)
-  const complete = done.size >= CHAPTER_COUNT
-  const upNext = resuming && done.has(last) && target !== last
+  const complete = done.size === CHAPTER_COUNT
+  const context = { start: 'Your first chapter', resume: 'Continue reading', next: 'Up next', review: 'Review' }
   return (
-    <Motion.aside className="resume" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, delay: .2, ease: [.16, 1, .3, 1] }}>
+    <Motion.aside className="resume" data-first={kind === 'start'} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, delay: .2, ease: [.16, 1, .3, 1] }}>
       <div className="resume-top">
-        <span className="resume-k">{complete ? 'Course complete' : upNext ? 'Up next' : resuming ? 'Pick up where you left off' : 'Your first chapter'}</span>
+        <span className="resume-k">{complete ? 'Course complete' : context[kind]}</span>
         <span className="resume-n display" aria-hidden="true">{String(lesson.chapter).padStart(2, '0')}</span>
       </div>
       <h2 className="resume-title display"><Md text={lesson.title} /></h2>
       {lesson.example && (
         <p className="resume-ex"><T>{lesson.example.samoan}</T> <span><Md text={lesson.example.english} /></span></p>
       )}
-      <Link to={`/chapters/${lesson.chapter}`} className="btn resume-btn">
-        {complete ? `Review Chapter ${lesson.chapter}` : upNext ? `Start Chapter ${lesson.chapter}` : resuming ? `Continue Chapter ${lesson.chapter}` : "Start Chapter 1, it's free"} <EntryMotif size={20} />
+      <Link to={to} state={{ courseResume: true }} className="btn resume-btn">
+        {label} <EntryMotif size={20} />
       </Link>
+      {other && <Link to={other.to} state={{ courseResume: true, courseDetour: true }} className="btn btn-sm">{other.label}</Link>}
       <div className="resume-meter" aria-label={`${done.size} of ${CHAPTER_COUNT} chapters complete`}>
         <ChapterDots layout="line" tone="light" count={chapters.length} filled={[...done]} />
         <span>{done.size} of {CHAPTER_COUNT} complete</span>
@@ -55,7 +53,7 @@ function ResumeCard() {
 function BandHead({ band, lead, done, shown }) {
   const finished = band.filter(c => done.has(c.chapter)).length
   return (
-    <div className="grp-head">
+    <div className="grp-head" data-started={finished > 0}>
       <h3><span>{band.length} chapters</span></h3>
       <p><Md text={lead} /></p>
       <div className="grp-progress" aria-label={`${finished} of ${band.length} chapters in this band complete`}>
@@ -76,7 +74,6 @@ function Row({ c, i, done }) {
       layout="position"
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0 }}
       viewport={{ once: true, margin: '-6% 0px' }}
       transition={{ duration: .6, delay: (i % 6) * .04, ease: [.16, 1, .3, 1] }}
     >
@@ -136,19 +133,13 @@ export default function Lessons() {
       <section className="lx-hero">
         <div className="wrap lx-hero-grid">
           <div>
-            <Motion.p className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .05 }}>The full course · Beginner to advanced</Motion.p>
-            <h1 className="lx-h1 display">
-              {[`${CHAPTER_COUNT} chapters.`, 'One clear path.'].map((l, i) => (
-                <span className="lx-line" key={l}>
-                  <Motion.span initial={{ y: '105%' }} animate={{ y: 0 }} transition={{ duration: 1, delay: .08 + i * .08, ease: [.16, 1, .3, 1] }}>{l}</Motion.span>
-                </span>
-              ))}
-            </h1>
+            <Motion.p className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .05 }}>Beginner to advanced</Motion.p>
+            <h1 className="lx-h1 display">Browse {CHAPTER_COUNT} chapters</h1>
             <Motion.p className="lx-lead" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .35, duration: .8 }}>
               Every chapter has worked examples, exercises with answers and a 10-question quiz. Start at the beginning or find the chapter you need.
             </Motion.p>
           </div>
-          <ResumeCard />
+          <ResumeCard done={done} />
         </div>
       </section>
 
@@ -174,32 +165,31 @@ export default function Lessons() {
       </div>
 
       <div className="wrap lx-list" ref={listRef}>
-        <AnimatePresence mode="popLayout">
-          {tiers.length === 0 && (
-            <Motion.div className="lx-empty" key="empty" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-              <p className="lx-empty-t">{query ? <>No chapter matches “{query}”.</> : `No ${LEVELS.find(item => item.key === level)?.name || ''} chapters match.`}</p>
-              <p>Try a topic like <button onClick={() => { setLevel('all'); setQuery('possessives') }}>possessives</button> or a Sāmoan word like <button onClick={() => { setLevel('all'); setQuery('faʻa') }} lang="sm" className="to">faʻa</button>.</p>
-              <button className="btn btn-ghost btn-sm" onClick={() => { setQuery(''); setLevel('all') }}>Show all {CHAPTER_COUNT} chapters</button>
-            </Motion.div>
-          )}
-          {tiers.map(t => (
-            <Motion.section key={t.key} className={`tier-block lvl-${t.key}`} layout="position" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-              <header className="tier-head">
-                <h2 className="display">{t.name}</h2>
-                <p className="tier-blurb">{t.blurb}</p>
-                <span className="tier-meta">Chapters {t.total[0].chapter} to {t.total[t.total.length - 1].chapter}</span>
-              </header>
-              {t.groups.map(g => (
-                <div key={g.key} className="grp">
-                  <BandHead band={t.total} lead={g.lead} done={done} shown={g.lessons.length} />
-                  <ol className="rows">
-                    {g.lessons.map((c, i) => <Row key={c.chapter} c={c} i={i} done={done.has(c.chapter)} />)}
-                  </ol>
-                </div>
-              ))}
-            </Motion.section>
-          ))}
-        </AnimatePresence>
+        {/* Remove old results immediately, including links reachable from the keyboard. */}
+        {tiers.length === 0 && (
+          <Motion.div className="lx-empty" key="empty" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
+            <p className="lx-empty-t">{query ? <>No chapter matches “{query}”.</> : `No ${LEVELS.find(item => item.key === level)?.name || ''} chapters match.`}</p>
+            <p>Try a topic like <button onClick={() => { setLevel('all'); setQuery('possessives') }}>possessives</button> or a Sāmoan word like <button onClick={() => { setLevel('all'); setQuery('faʻa') }} lang="sm" className="to">faʻa</button>.</p>
+            <button className="btn btn-ghost btn-sm" onClick={() => { setQuery(''); setLevel('all') }}>Show all {CHAPTER_COUNT} chapters</button>
+          </Motion.div>
+        )}
+        {tiers.map(t => (
+          <Motion.section key={t.key} className={`tier-block lvl-${t.key}`} layout="position" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+            <header className="tier-head">
+              <h2 className="display">{t.name}</h2>
+              <p className="tier-blurb">{t.blurb}</p>
+              <span className="tier-meta">Chapters {t.total[0].chapter} to {t.total[t.total.length - 1].chapter}</span>
+            </header>
+            {t.groups.map(g => (
+              <div key={g.key} className="grp">
+                <BandHead band={t.total} lead={g.lead} done={done} shown={g.lessons.length} />
+                <ol className="rows">
+                  {g.lessons.map((c, i) => <Row key={c.chapter} c={c} i={i} done={done.has(c.chapter)} />)}
+                </ol>
+              </div>
+            ))}
+          </Motion.section>
+        ))}
       </div>
 
     </div>

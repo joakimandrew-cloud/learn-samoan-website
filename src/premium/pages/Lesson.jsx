@@ -22,16 +22,18 @@ import LessonFish from '../components/LessonFish.jsx'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useTitle } from '../lib/title.js'
 import { chapterTitle, withTail } from '@app/seo/meta.js'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion as Motion } from 'motion/react'
 import chapters from '@app/data/chapters.json'
 import bookExercises from '@app/data/book-exercises.json'
 import { lessonLevel } from '@app/lib/lesson-browser.js'
 import { loadLesson } from '../lib/book.js'
-import { markLessonDone, markLessonOpened, useProgress } from '../lib/progress.js'
+import { markLessonDone, useProgress } from '../lib/progress.js'
 import { Examples, Pairs, Table, Note, Para, List, WordCards, Md, RevealOff } from '../components/lesson/Blocks.jsx'
 import { ExerciseSet } from '../components/lesson/Exercises.jsx'
 import { SteppedExercises, SteppedSet } from '../components/lesson/SteppedExercises.jsx'
+import { useChapterReading } from '../lib/chapter-reading.js'
+import RecallCheck from '../components/lesson/RecallCheck.jsx'
 import Contents from '../components/lesson/Contents.jsx'
 import ChapterDots from '../components/ChapterDots.jsx'
 import quickPractice from '@app/data/quick-practice.json'
@@ -39,7 +41,7 @@ import { CHAPTER_COUNT } from '@app/lib/course.js'
 import { Tile } from '../components/Tile.jsx'
 import { lessonColours, lessonTile } from '../lib/lesson-colour.js'
 import { exerciseAnchor, readExerciseState } from '../lib/exercise-progress.js'
-import { figureNumbers, figurePlaces, groupSections as groupChapterSections, lengthLine, readingMinutes, vocabularyCount } from '../lib/chapter-page.js'
+import { figureNumbers, figurePlaces, groupSections as groupChapterSections, lengthLine, readingMinutes, sectionPractice, vocabularyCount } from '../lib/chapter-page.js'
 import Interactive from '../components/interactive/Interactive.jsx'
 import Figure from '../figure-engine/Figure.jsx'
 import LoadFailure from '../components/LoadFailure.jsx'
@@ -47,6 +49,7 @@ import '../styles/lesson.css'
 import '../styles/lesson-experience.css'
 import '../styles/source-core.css'
 import '../styles/chapter-page.css'
+import '../styles/reader-type.css'
 
 const COLOURS = lessonColours(chapters, lessonLevel)
 
@@ -297,12 +300,7 @@ function Finish({ n, meta, next, exStats, vocabCount, firstUnfinishedHref }) {
   )
 }
 
-/**
- * The opening (the white mix, DECISIONS 2026-12-02): under a 3 px rule, a ruled row of cells
- * (where the chapter sits in the course in the outlined label box, then the read time, the
- * exercises and the new words), the title, the intro, and the 52 chapters as dots with this
- * one filled. No art, no motion.
- */
+// Introduce the chapter with its length, title, text and course position.
 function Hero({ n, meta, lesson, ctx, length }) {
   // The book prints a closing rule under the intro; the ruled strip of dots stands in its place.
   const intro = lesson?.intro || []
@@ -318,7 +316,7 @@ function Hero({ n, meta, lesson, ctx, length }) {
           <p className="pl-kicker"><span className="label-box">{`Chapter ${n} of ${CHAPTER_COUNT}`}</span></p>
           {cells.map(cell => <p key={cell} className="pl-info-cell">{cell}</p>)}
         </div>
-        <h1 className={`ls-h1 display ${longWord ? 'is-long-word' : ''}`}><Md text={meta.title} /></h1>
+        <h1 id="chapter-introduction" tabIndex={-1} className={`ls-h1 display ${longWord ? 'is-long-word' : ''}`}><Md text={meta.title} /></h1>
         {body.map((block, i) => (block.type === 'p'
           ? <p key={i} className="ls-intro"><Md text={block.text} /></p>
           : block.type === 'hr' ? <hr key={i} className="ls-intro-rule" /> : <div key={i} className="ls-intro-block"><RenderBlock block={block} n={n} ctx={ctx} /></div>))}
@@ -349,6 +347,7 @@ function usePastHero(heroRef) {
 }
 
 export default function Lesson() {
+  const location = useLocation()
   const { num } = useParams()
   const [params] = useSearchParams()
   const n = Number(num)
@@ -367,9 +366,8 @@ export default function Lesson() {
     Promise.all([loadLesson(n), loadFigureFile(n)])
       .then(([lesson, file]) => { if (live) setLoaded({ n, lesson, file }) })
       .catch(() => { if (live) setLoadError(true) })
-    if (meta) markLessonOpened(n)
     return () => { live = false }
-  }, [n]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [n])
 
   const currentLesson = loaded?.n === n ? loaded.lesson : null
   const file = loaded?.n === n ? loaded.file : null
@@ -381,13 +379,20 @@ export default function Lesson() {
 
   useEffect(() => {
     if (!sections.length) return undefined
-    const els = [...sections.map(s => document.getElementById(s.id)), document.getElementById('finish')].filter(Boolean)
+    const els = [...sections.map(s => document.getElementById(s.id)), document.getElementById('recall-check'), document.getElementById('finish')].filter(Boolean)
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id) })
     }, { rootMargin: '-30% 0px -60% 0px' })
     els.forEach(el => io.observe(el))
     return () => io.disconnect()
   }, [sections])
+
+  useChapterReading({
+    chapter: n, sections, active,
+    ready: Boolean(meta && currentLesson && !solo),
+    detour: location.state?.courseDetour === true,
+    resumeHash: location.state?.courseResume ? location.hash : '',
+  })
 
   const ex = useMemo(() => ({ ...storedExerciseProgress, ...(exerciseProgress[n] || {}) }), [exerciseProgress, n, storedExerciseProgress])
   const onProgress = (id, state, total) => setExerciseProgress(all => ({
@@ -402,6 +407,9 @@ export default function Lesson() {
   const firstUnfinishedHref = useMemo(() => firstUnfinishedExerciseHref(exercises, ex), [ex, exercises])
   const slotExercises = currentLesson?.slotExercises || []
   const placed = useMemo(() => interactiveContext(currentLesson, n, { figures, replaces }), [currentLesson, n, figures, replaces])
+  const navigation = useMemo(() => sections.map(section => ({
+    ...section, practice: sectionPractice(section, placed, quickPractice[String(n)], exercises),
+  })), [sections, placed, n, exercises])
   const ctx = { onProgress, stepped: true, ...placed }
 
   if (!meta) return <div className="wrap" style={{ padding: '160px 0' }}><h1 className="display">No Chapter {num}</h1><Link to="/chapters" className="link">All chapters</Link></div>
@@ -418,7 +426,7 @@ export default function Lesson() {
       <article className="lesson pl">
         <div ref={heroRef}><Hero n={n} meta={meta} lesson={currentLesson} ctx={ctx} length={length} /></div>
         {currentLesson && (
-          <Contents n={n} level={LEVEL_NAME[lessonLevel(meta)]} sections={sections} active={active} exStats={exStats} prev={prev} next={next} />
+          <Contents n={n} level={LEVEL_NAME[lessonLevel(meta)]} sections={navigation} active={active} exStats={exStats} hasCards={vocabCount > 0} prev={prev} next={next} />
         )}
         <div className="pl-col ls-body pl-body">
           {!currentLesson && <div className="ls-skel" aria-busy="true">{[...Array(6)].map((_, i) => <i key={i} />)}</div>}
@@ -436,6 +444,7 @@ export default function Lesson() {
             </section>
           ))}
         </div>
+        {currentLesson && <RecallCheck key={n} n={n} sections={sections} intro={currentLesson.intro} />}
         {currentLesson && <Finish n={n} meta={meta} next={next} exStats={exStats} vocabCount={vocabCount} firstUnfinishedHref={firstUnfinishedHref} />}
       </article>
     </RevealOff.Provider>

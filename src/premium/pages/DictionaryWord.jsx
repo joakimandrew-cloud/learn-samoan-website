@@ -78,7 +78,7 @@ function Entry({ entry, words }) {
               <li key={`${pair.chapter}-${pair.line}`} className="dictionary-pair">
                 <Sentence pair={pair} />
                 <span className="dictionary-pair-en">{pair.englishDisplay}</span>
-                <Link className="dictionary-pair-from" to={`/chapters/${pair.chapter}`}>Chapter {pair.chapter}</Link>
+                <Link className="dictionary-pair-from" state={{ courseDetour: true }} to={`/chapters/${pair.chapter}`}>Chapter {pair.chapter}</Link>
               </li>
             ))}
           </ul>
@@ -123,7 +123,7 @@ export default function DictionaryWord() {
               <div>
                 <p className="catalog-kicker">Taught in the same chapter</p>
                 <h2 id={`same-chapter-${group.chapter.number}`}>Chapter {group.chapter.number}</h2>
-                <p>The other words this chapter teaches. <Link to={group.chapter.href}>Open Chapter {group.chapter.number}</Link></p>
+                <p>The other words this chapter teaches. <Link to={group.chapter.href} state={{ courseDetour: true }}>Open Chapter {group.chapter.number}</Link></p>
               </div>
             </header>
             <WordLinks words={group.words} label={`Other words of Chapter ${group.chapter.number}`} />

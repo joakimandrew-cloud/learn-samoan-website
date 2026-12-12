@@ -2,7 +2,8 @@ import EntryMotif from './EntryMotif.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion as Motion, useScroll, useSpring } from 'motion/react'
-import { useProgress } from '../lib/progress.js'
+import { useCourseAction } from '../lib/course-action.js'
+import { Tile } from './Tile.jsx'
 import { CHAPTER_COUNT, COURSE_NAME } from '@app/lib/course.js'
 
 const NAV = [
@@ -15,21 +16,19 @@ const NAV = [
   { to: '/reference', label: 'Reference' },
 ]
 
-// Games sits in the header: measured in a browser at 881, 960, 1024, 1100, 1260 and 1280 wide,
-// with the longest button ("Continue Chapter 52"), the seven links stay on one line. The full-screen
-// menu lists every header link and adds Games only if the header does not carry it.
+// Include Games in the sheet even when the desktop navigation omits it.
 const GAMES_LINK = { to: '/games', label: 'Games' }
 const MENU_NAV = NAV.some(n => n.to === GAMES_LINK.to) ? NAV : [...NAV, GAMES_LINK]
 
-// Under 700 px the header is the slim one (wordmark, the start button, one menu button) and it
-// stays at the top as the page scrolls (the white mix, DECISIONS 2026-12-02). chrome.css draws it
-// at the same width.
+// Keep the compact header visible as the page scrolls. On narrow phones
+// the course action lives in the menu and on the page itself.
 const SLIM_QUERY = '(max-width: 699.98px)'
 
-// Text-only wordmark: the logo is still to be chosen (DECISIONS, logo pending).
+// The course's opening ornament repeats the existing decorative tile.
 export function Wordmark({ compact = false }) {
   return (
     <Link to="/" className={`wm ${compact ? 'is-compact' : ''}`} aria-label={`${COURSE_NAME}, home`}>
+      <Tile kind="block" className="wm-ornament" />
       <span className="wm-text">{COURSE_NAME}</span>
     </Link>
   )
@@ -113,12 +112,10 @@ export function Header({ progress = false }) {
   }, [hidden])
 
 
-  const { done, last } = useProgress()
-  const next = last ? (done.has(last) ? Math.min(CHAPTER_COUNT, last + 1) : last) : 1
-  const ctaLabel = !last ? 'Start Chapter 1' : done.has(last) ? `Start Chapter ${next}` : `Continue Chapter ${next}`
+  const { to, label: ctaLabel, other } = useCourseAction()
   // "Continue Chapter 52" is the longest the button gets; chrome.css closes the slim header up for it.
   const longCta = ctaLabel.length > 16
-  const hideCta = /^\/(chapters\/\d+|quizzes)/.test(loc.pathname) || (__TEST_BUILD__ && /^\/__proto\/chapter\/\d+/.test(loc.pathname))
+  const hideCta = ['/', '/chapters'].includes(loc.pathname) || /^\/(chapters\/\d+|quizzes)/.test(loc.pathname) || (__TEST_BUILD__ && /^\/__proto\/chapter\/\d+/.test(loc.pathname))
   const toggleMenu = () => {
     if (!open) setHidden(false)
     setMenuPath(open ? null : loc.pathname)
@@ -147,7 +144,7 @@ export function Header({ progress = false }) {
             ))}
           </nav>
           <div className="hdr-cta">
-            {!hideCta && <Link to={`/chapters/${next}`} className="btn btn-primary btn-sm">{ctaLabel}</Link>}
+            {!hideCta && <Link to={to} state={{ courseResume: true }} className="btn btn-primary btn-sm">{ctaLabel}</Link>}
             <button ref={toggleRef} className="hdr-burger" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="site-menu" onClick={toggleMenu}>
               <span /><span /><span />
             </button>
@@ -174,7 +171,8 @@ export function Header({ progress = false }) {
               ))}
             </nav>
             <div className="sheet-foot">
-              <Link to="/chapters/1" className="btn btn-primary">Start Chapter 1, it's free <EntryMotif size={20} /></Link>
+              <Link to={to} state={{ courseResume: true }} className="btn btn-primary">{ctaLabel} <EntryMotif size={20} /></Link>
+              {other && <Link to={other.to} state={{ courseResume: true, courseDetour: true }} className="btn btn-ghost">{other.label}</Link>}
               <Link to="/reference" className="btn btn-ghost">Pronunciation and reference</Link>
             </div>
           </Motion.div>

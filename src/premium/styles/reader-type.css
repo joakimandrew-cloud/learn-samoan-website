@@ -1,0 +1,41 @@
+
+/* Typeset the reading independently of the figure and practice engines. */
+.wr-inner .pl .pl-hero { padding-top: clamp(32px, 4.5vw, 70px); }
+.pl .pl-info { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 20px; border: 0; }
+.pl .pl-info > p { border: 0; padding: 0; font: 450 14px/1.5 var(--f-ui); color: #53647d; }
+.pl .pl-info .pl-kicker { margin-right: auto; }
+.pl .pl-kicker .label-box { font: 690 12px/1.6 var(--f-ui); letter-spacing: .125em; padding: 0; border: 0; }
+.wr-inner .pl .ls-h1, .wr-inner .pl .ls-h2 {
+  font-family: var(--f-ui); text-transform: none; color: #10254c;
+  font-weight: 730; letter-spacing: -.044em; text-wrap: balance; line-height: 1.09;
+  overflow-wrap: anywhere;
+}
+.wr-inner .pl .ls-h1 { font-size: clamp(38px, 5.3vw, 64px); margin-block: 22px; }
+.wr-inner .pl .ls-intro { color: #233853; font-size: clamp(18px, 2.1vw, 21px); line-height: 1.56; margin-bottom: 22px; }
+.pl .pl-map { border: none; padding: 0; }
+.pl .pl-map .chapter-dots__row { justify-content: space-between; }
+.pl .pl-map .chapter-dots { --dot: 7px; --dot-gap: 6px; --ink: #91a2c0; }
+.wr-inner .pl .ls-sec, .wr-inner .pl .ls-sec + .ls-sec { margin-top: clamp(40px, 5vw, 66px); }
+.pl .ls-sec-head { border-top: 1px solid #c8d3e5; padding-top: 24px; margin-bottom: 24px; }
+.wr-inner .pl .ls-h2 { font-size: clamp(32px, 3.4vw, 44px); }
+.wr-inner .pl .ls-sec-n { top: 24px; color: var(--red); font: 500 38px/1.15 var(--f-serif); letter-spacing: -.03em; }
+.wr-inner .pl .ex-block { border: 0; background: #f2f6fd; margin-block: 24px 28px; }
+.pl .ex-block.is-counted > .pair::before { display: none; }
+.wr-inner .pl .ex-block > * + * { border-color: #cbd7ee; }
+.wr-inner .pl .ex-block .pair .pair-en { color: #304567; font: 430 16px/1.5 var(--f-ui); margin-top: 6px; }
+.wr-inner .pl .ex-block .pair.is-big .pair-to { font-size: clamp(31px, 3vw, 40px) !important; }
+@media (max-width: 1020px) {
+  .pl .ls-sec-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: nowrap; }
+  .wr-inner .pl .ls-sec-n { margin: 0; position: static; font-size: 28px; }
+}
+@media (max-width: 699.98px) {
+  .pl .pl-info { gap: 8px 14px; }
+  .pl .pl-info > .pl-kicker { width: 100%; }
+  .pl .pl-info .pl-info-cell { font-size: 12.5px; }
+  .wr-inner .pl .ls-h1 { font-size: clamp(32px, 9.8vw, 48px); margin-block: 16px; }
+  .wr-inner .pl .ls-h1.is-long-word { font-size: clamp(29px, 9vw, 44px); }
+  .pl .ls-sec-head { padding-top: 19px; margin-bottom: 18px; }
+  .wr-inner .pl .ex-block > * { padding: 17px 20px; }
+  .wr-inner .pl .ex-block { margin-block: 18px 24px; }
+  .pl .pl-map .chapter-dots { --dot: 6px; --dot-gap: 4px; }
+}

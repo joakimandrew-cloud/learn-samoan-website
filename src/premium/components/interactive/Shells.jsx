@@ -43,9 +43,9 @@ export function Figure({ label, title, caption, kind, children }) {
   )
 }
 
-export function Practice({ title, intro, children }) {
+export function Practice({ id, title, intro, children }) {
   return (
-    <section className="lesson-practice embedded-drill ix-practice" aria-label={`Interactive practice: ${String(title).replace(/\*/g, '')}`}>
+    <section id={id} className="lesson-practice embedded-drill ix-practice" aria-label={`Interactive practice: ${String(title).replace(/\*/g, '')}`}>
       <header>
         <span>Interactive practice</span>
         <h3><Md text={title} /></h3>

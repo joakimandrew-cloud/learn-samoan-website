@@ -36,7 +36,7 @@ export default function Interactive({ item, figure }) {
   if (Drill) {
     return (
       <InteractiveBoundary id={item.id}>
-        <Practice title={item.title} intro={item.intro}>
+        <Practice id={'practice-' + item.id} title={item.title} intro={item.intro}>
           <Drill data={item.data} id={item.id} />
         </Practice>
       </InteractiveBoundary>

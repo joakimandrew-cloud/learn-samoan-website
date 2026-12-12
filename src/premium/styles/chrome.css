@@ -157,7 +157,8 @@
 .ftr-note { color: var(--body); font-size: 15px; }
 .ftr-note + .ftr-note { margin-top: 10px; }
 .ftr-colophon { padding: 18px 0 40px; color: var(--muted); font-size: 13px; }
-@media (max-width: 880px) {
+.ftr { container-type: inline-size; }
+@container (max-width: 55em) {
   .ftr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ftr-grid > * { padding-top: 20px; padding-bottom: 22px; }
   .ftr-grid > * + * { padding-left: 16px; }
@@ -166,4 +167,42 @@
   .ftr-grid > :nth-child(4) { grid-column: 1 / -1; border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); }
   .ftr .wm { min-height: 44px; }
   .ftr-col a { min-height: 44px; min-width: 44px; }
+}
+
+/* The title and the course ornament form a single signature. */
+.hdr, .ftr { --ink: #10254c; --body: #223554; --rule: #cbd4e4; }
+.hdr { border-color: #dce2ec; container-type: inline-size; }
+.hdr .wm, .ftr .wm { gap: 10px; }
+.hdr .wm .wm-text, .ftr .wm .wm-text {
+  font: 770 23px/1.1 var(--f-ui);
+  text-transform: none;
+  letter-spacing: -.055em;
+}
+.wm .wm-ornament { width: 32px; height: 32px; color: var(--red); --kp-ground: transparent; }
+.hdr-cta:has(> .hdr-burger:only-child) { display: none; }
+.hdr-nav .hdr-link:last-child { padding-right: 0; }
+.hdr-burger { border: 0; color: var(--ink); }
+.hdr-burger[aria-expanded='true'] { color: white; }
+.sheet .sheet-link { font: 620 clamp(24px, 6vw, 32px)/1.2 var(--f-ui); text-transform: none; letter-spacing: -.035em; }
+@media (min-width: 881px) and (max-width: 1100px) {
+  .hdr .wm .wm-text { font-size: 18px; }
+  .hdr .wm-ornament { width: 24px; height: 24px; }
+  .hdr .wm { gap: 6px; }
+  .hdr-cta .btn { padding-inline: 10px; font-size: 13px; }
+}
+@media (max-width: 880px) {
+  .hdr-cta:has(> .hdr-burger:only-child) { display: flex; }
+  .hdr .wm .wm-text { font-size: 21px; }
+  .hdr .wm-ornament { width: 28px; height: 28px; }
+  .hdr .wm { gap: 7px; }
+  .hdr-burger { margin-right: -8px; }
+}
+/* A zoomed or embedded header can be narrower than its viewport. */
+@container (max-width: 55em) {
+  .hdr-nav { display: none; }
+  .hdr-cta:has(> .hdr-burger:only-child) { display: flex; }
+  .hdr-burger { display: block; }
+}
+@media (max-width: 520px) {
+  .hdr-cta > .btn { display: none; }
 }

@@ -1,0 +1,89 @@
+#chapter-introduction { scroll-margin-top: calc(var(--chapter-control-h) + 24px); }
+
+.pl .recall-check {
+  margin-top: clamp(44px, 7vw, 72px);
+  color: #10254c;
+  scroll-margin-top: calc(var(--chapter-control-h) + 24px);
+}
+
+.recall-title {
+  margin: 0;
+  font: 730 clamp(25px, 3vw, 32px)/1.15 var(--f-ui);
+  letter-spacing: -.035em;
+}
+
+.recall-instruction {
+  margin: 6px 0 16px;
+  color: #435674;
+  font: 430 15px/1.5 var(--f-ui);
+}
+
+.recall-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recall-item {
+  padding: 14px clamp(14px, 2.15vw, 20px);
+  border: 1px solid #c8d3e5;
+  background: #f2f6fd;
+  overflow-wrap: anywhere;
+}
+
+.recall-samoan {
+  margin: 0;
+  font-size: clamp(22px, 2.6vw, 27px);
+  line-height: 1.2;
+}
+
+.recall-english {
+  margin: 8px 0 0;
+  color: #304567;
+  font: 430 15px/1.5 var(--f-ui);
+}
+
+.recall-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.recall-btn {
+  min-height: 44px;
+  padding: 5px 9px;
+  border: 1px solid #7286a8;
+  background: #fff;
+  font: 600 13px/1.25 var(--f-ui);
+}
+
+.recall-btn:hover {
+  border-color: var(--red);
+  background: #e5edfc;
+}
+
+.recall-btn[aria-pressed='true'] {
+  border-color: var(--red-deep);
+  background: var(--red-deep);
+  color: #fff;
+}
+
+.recall-review {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--red);
+  font: 620 14px/1.4 var(--f-ui);
+  text-decoration: underline;
+}
+
+.pl #chapter-introduction { scroll-margin-top: calc(var(--chapter-control-h) + 24px); }
+
+@media (max-width: 639px) {
+  .recall-list { grid-template-columns: 1fr; }
+}

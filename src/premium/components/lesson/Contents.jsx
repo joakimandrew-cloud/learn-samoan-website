@@ -43,8 +43,8 @@ function reduced() {
 function focusTarget(id) {
   const node = document.getElementById(id)
   if (!node) return
-  const heading = node.querySelector('.ls-h2') || node.querySelector('.finish-h') || node
-  if (!heading.hasAttribute('tabindex') && heading !== node) heading.setAttribute('tabindex', '-1')
+  const heading = node.querySelector('.ls-h2, .finish-h, #recall-check-heading, .ix-practice > header h3, .xs-head h3') || node
+  if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1')
   heading.focus?.({ preventScroll: true })
   node.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' })
 }
@@ -70,8 +70,8 @@ function Mark({ state }) {
   return <span className={`ps-mark is-${state}`} aria-hidden="true" />
 }
 
-export function ContentsSheet({ dialogRef, n, level, sections, active, exStats, prev, next, onClose }) {
-  const activeIndex = active === 'finish' ? sections.length : sections.findIndex(section => section.id === active)
+export function ContentsSheet({ dialogRef, n, level, sections, active, exStats, hasCards, prev, next, onClose }) {
+  const activeIndex = ['finish', 'recall-check'].includes(active) ? sections.length : sections.findIndex(section => section.id === active)
   const go = id => {
     const url = new URL(window.location.href)
     url.hash = id
@@ -111,9 +111,21 @@ export function ContentsSheet({ dialogRef, n, level, sections, active, exStats, 
                     <span className="ps-t"><Md text={section.title} /></span>
                     {section.exercises && exStats.total > 0 && <span className="ps-c">{`${exStats.answered}/${exStats.total}`}</span>}
                   </button>
+                  {section.practice?.map(({ id, title }) => (
+                    <button key={id} className="ps-row ps-practice" type="button" onClick={() => go(id)}>
+                      <span><Md text={title} /></span>
+                    </button>
+                  ))}
                 </li>
               )
             })}
+            <li>
+              <button type="button" className={active === 'recall-check' ? 'ps-row is-on' : 'ps-row'} aria-current={active === 'recall-check' ? 'location' : undefined} onClick={() => go('recall-check')}>
+                <Mark state={active === 'recall-check' ? 'on' : 'todo'} />
+                <span className="ps-n" />
+                <span className="ps-t">Quick recall</span>
+              </button>
+            </li>
             <li>
               <button type="button" className={`ps-row ${active === 'finish' ? 'is-on' : ''}`} aria-current={active === 'finish' ? 'location' : undefined} onClick={() => go('finish')}>
                 <Mark state={active === 'finish' ? 'on' : 'todo'} />
@@ -123,6 +135,11 @@ export function ContentsSheet({ dialogRef, n, level, sections, active, exStats, 
             </li>
           </ol>
         </section>
+
+        <nav className="ps-group" aria-label="Chapter practice">
+          <Link className="ps-row ps-plain" to={'/quizzes/' + n}>Chapter {n} quiz</Link>
+          {hasCards && <Link className="ps-row ps-plain" to={'/cards?chapter=' + n}>Chapter {n} flip cards</Link>}
+        </nav>
 
         <nav className="ps-group ps-foot" aria-label="Other chapters">
           {prev && (
@@ -151,14 +168,14 @@ export function ContentsSheet({ dialogRef, n, level, sections, active, exStats, 
 }
 
 /** The Contents button in its two forms, and the sheet. */
-export default function Contents({ n, level, sections, active, exStats, prev, next }) {
+export default function Contents({ n, level, sections, active, exStats, hasCards, prev, next }) {
   const dialogRef = useRef(null)
   const openerRef = useRef(null)
   const barOpenerRef = useRef(null)
   const afterRef = useRef(null)
   const [open, setOpen] = useState(false)
   const state = compassState(sections, active)
-  const k = active === 'finish' ? sections.length : Math.max(0, state.index ?? 0) + 1
+  const k = ['finish', 'recall-check'].includes(active) ? sections.length : Math.max(0, state.index ?? 0) + 1
 
   const openSheet = from => {
     afterRef.current = { type: 'opener', from }
@@ -182,7 +199,7 @@ export default function Contents({ n, level, sections, active, exStats, prev, ne
     return () => { document.documentElement.style.overflow = '' }
   }, [open])
 
-  const title = active === 'finish' ? 'Finish' : state.title
+  const title = active === 'finish' ? 'Finish' : active === 'recall-check' ? 'Quick recall' : state.title
   const count = `${k} of ${sections.length}`
   const slot = useHeaderSlot()
   const bar = (
@@ -202,7 +219,7 @@ export default function Contents({ n, level, sections, active, exStats, prev, ne
         <span className="pl-contents-c" aria-hidden="true">{count}</span>
       </button>
       {slot ? createPortal(bar, slot) : bar}
-      <ContentsSheet dialogRef={dialogRef} n={n} level={level} sections={sections} active={active} exStats={exStats} prev={prev} next={next} onClose={onClose} />
+      <ContentsSheet dialogRef={dialogRef} n={n} level={level} sections={sections} active={active} exStats={exStats} hasCards={hasCards} prev={prev} next={next} onClose={onClose} />
     </>
   )
 }
