@@ -1,45 +1,83 @@
 import EntryMotif from './EntryMotif.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion as Motion, useScroll, useSpring } from 'motion/react'
+import { AnimatePresence, motion as Motion, useIsPresent, useReducedMotion, useScroll, useSpring } from 'motion/react'
 import { useCourseAction } from '../lib/course-action.js'
 import { Tile } from './Tile.jsx'
 import { CHAPTER_COUNT, COURSE_NAME } from '@app/lib/course.js'
 
+const GAMES_LINK = { to: '/games', label: 'Games' }
 const NAV = [
-  { to: '/chapters', label: 'Chapters' },
-  { to: '/drills', label: 'Drills' },
+  { to: '/chapters', label: 'Chapters', related: /^\/__proto\/chapter\/\d/ },
+  { to: '/drills', label: 'Drills', related: /^\/drill\// },
+  GAMES_LINK,
   { to: '/quizzes', label: 'Quizzes' },
   { to: '/cards', label: 'Flip cards' },
-  { to: '/games', label: 'Games' },
   { to: '/dictionary', label: 'Dictionary' },
-  { to: '/reference', label: 'Reference' },
+  { to: '/reference', label: 'Reference', related: /^\/(charts|introduction|pronunciation|alphabet|greetings|word-lists)\/?$/ },
 ]
 
-// Include Games in the sheet even when the desktop navigation omits it.
-const GAMES_LINK = { to: '/games', label: 'Games' }
 const MENU_NAV = NAV.some(n => n.to === GAMES_LINK.to) ? NAV : [...NAV, GAMES_LINK]
+const MENU_LINKS = [{ to: '/', label: 'Home' }, ...MENU_NAV]
+const CHAPTER_PATH = /^\/(?:chapters|__proto\/chapter)\/\d+\/?$/
 
-// Keep the compact header visible as the page scrolls. On narrow phones
-// the course action lives in the menu and on the page itself.
+// The chapter reader uses the compact header as its contents bar.
 const SLIM_QUERY = '(max-width: 699.98px)'
 
-// The course's opening ornament repeats the existing decorative tile.
-export function Wordmark({ compact = false }) {
+export function Wordmark({ inert = false }) {
   return (
-    <Link to="/" className={`wm ${compact ? 'is-compact' : ''}`} aria-label={`${COURSE_NAME}, home`}>
-      <Tile kind="block" className="wm-ornament" />
+    <Link to="/" className="wm" aria-label={`${COURSE_NAME}, home`} inert={inert}>
+      <Tile kind="block" className="wm-mark" />
       <span className="wm-text">{COURSE_NAME}</span>
     </Link>
   )
 }
 
+function MenuSheet({ to, label, other, onNavigate }) {
+  const present = useIsPresent()
+  const reduced = useReducedMotion()
+  return (
+    <Motion.div
+      id="site-menu"
+      className="sheet band grain"
+      inert={!present}
+      aria-hidden={!present}
+      initial={reduced ? false : { clipPath: 'inset(0 0 100% 0)' }}
+      animate={{ clipPath: 'inset(0 0 0% 0)' }}
+      exit={{ clipPath: 'inset(0 0 100% 0)' }}
+      transition={{ duration: reduced ? 0 : .55, ease: [.76, 0, .24, 1] }}
+      onClick={event => {
+        if (event.target.closest('a')) onNavigate()
+      }}
+    >
+      <nav className="sheet-nav" aria-label="Menu">
+        {MENU_LINKS.map((entry, index) => (
+          <Motion.div
+            key={entry.to}
+            initial={reduced ? false : { y: 40, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: reduced ? 0 : .18 + index * .05, duration: reduced ? 0 : .6, ease: [.16, 1, .3, 1] }}
+          >
+            <NavLink to={entry.to} className="sheet-link display">{entry.label}</NavLink>
+          </Motion.div>
+        ))}
+      </nav>
+      <div className="sheet-foot">
+        <Link to={to} state={{ courseResume: true }} className="btn btn-primary">{label} <EntryMotif size={20} /></Link>
+        {other && <Link to={other.to} state={{ courseResume: true, courseDetour: true }} className="btn btn-ghost">{other.label}</Link>}
+        <Link to="/reference" className="btn btn-ghost">Pronunciation and reference</Link>
+      </div>
+    </Motion.div>
+  )
+}
+
 export function Header({ progress = false }) {
-  const [menuPath, setMenuPath] = useState(null)
+  const [menuLocation, setMenuLocation] = useState(null)
   const [hidden, setHidden] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const loc = useLocation()
-  const open = menuPath === loc.pathname
+  const { key, pathname } = useLocation()
+  const open = menuLocation === key
+  const readingChapter = CHAPTER_PATH.test(pathname)
   const menuRef = useRef(null)
   const headerRef = useRef(null)
   const toggleRef = useRef(null)
@@ -51,18 +89,18 @@ export function Header({ progress = false }) {
     const onScroll = () => {
       const y = window.scrollY
       setScrolled(y > 8)
-      // A chapter page: the site header stays away until the top of the page, so a scroll back
-      // up to re-read adds no chrome (reviews/lesson-simplify-2026-11-06/Direction.md, E02).
-      const stays = /\/chapters\/\d+\/?$/.test(window.location.pathname) || (__TEST_BUILD__ && /\/__proto\/chapter\/\d+\/?$/.test(window.location.pathname))
+      // On a chapter page, scrolling up to reread keeps the bar out of the text.
       if (window.matchMedia(SLIM_QUERY).matches) setHidden(false)
       else if (!open && !headerRef.current?.contains(document.activeElement)) {
-        setHidden(stays ? y > 240 : y > 240 && y > last + 2 ? true : y < last - 2 ? false : hidden)
+        if (readingChapter) setHidden(y > 240)
+        else if (y > 240 && y > last + 2) setHidden(true)
+        else if (y < last - 2) setHidden(false)
       }
       last = y
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [open, hidden])
+  }, [open, readingChapter])
 
   // A window narrowed to the slim header brings a hidden header back.
   useEffect(() => {
@@ -81,7 +119,7 @@ export function Header({ progress = false }) {
       // Native link/button activation still runs because default is preserved.
       e.stopPropagation()
       if (e.key === 'Escape') {
-        setMenuPath(null)
+        setMenuLocation(null)
         toggleRef.current?.focus()
       }
       if (e.key !== 'Tab') return
@@ -95,8 +133,12 @@ export function Header({ progress = false }) {
         ;(e.shiftKey ? last : first)?.focus()
       }
     }
-    const desktop = window.matchMedia('(min-width: 881px)')
-    const onResize = () => { if (desktop.matches) setMenuPath(null) }
+    const desktop = window.matchMedia('(width > 880px)')
+    const onResize = () => {
+      if (!desktop.matches) return
+      setMenuLocation(null)
+      requestAnimationFrame(() => headerRef.current?.querySelector('.wm')?.focus())
+    }
     window.addEventListener('keydown', onKey, true)
     desktop.addEventListener('change', onResize)
     return () => {
@@ -112,72 +154,44 @@ export function Header({ progress = false }) {
   }, [hidden])
 
 
-  const { to, label: ctaLabel, other } = useCourseAction()
-  // "Continue Chapter 52" is the longest the button gets; chrome.css closes the slim header up for it.
-  const longCta = ctaLabel.length > 16
-  const hideCta = ['/', '/chapters'].includes(loc.pathname) || /^\/(chapters\/\d+|quizzes)/.test(loc.pathname) || (__TEST_BUILD__ && /^\/__proto\/chapter\/\d+/.test(loc.pathname))
+  const courseAction = useCourseAction()
+  const hideCta = readingChapter || /^\/(quizzes|drills?)(\/|$)/.test(pathname)
   const toggleMenu = () => {
     if (!open) setHidden(false)
-    setMenuPath(open ? null : loc.pathname)
+    setMenuLocation(open ? null : key)
   }
 
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <div className={`navigation-shell${hidden ? ' is-hidden' : ''}`} ref={menuRef} role={open ? 'dialog' : undefined} aria-modal={open ? true : undefined} aria-label={open ? 'Site menu' : undefined} onFocusCapture={event => {
+      <div className="navigation-shell" ref={menuRef} role={open ? 'dialog' : undefined} aria-modal={open || undefined} aria-label={open ? 'Site menu' : undefined} onFocusCapture={event => {
         if (headerRef.current?.contains(event.target)) setHidden(false)
-      }} onClick={event => {
-        if (open && event.target.closest('a')) setMenuPath(null)
       }}>
-      <header ref={headerRef} className={`hdr ${hidden ? 'is-hidden' : ''} ${scrolled ? 'is-scrolled' : ''} ${longCta ? 'has-long-cta' : ''}`}>
-        <div className="hdr-in">
-          <Wordmark />
-          {/* A chapter page's own bar (section count, section title, Contents) sits here under 700 px
-              once the page is past its opening, in the wordmark's place: one row of controls, not two
-              stacked bars (Contents.jsx portals it in; chapter-page.css shows it). */}
-          <div className="hdr-chapter" id="hdr-chapter" />
-          <nav className="hdr-nav" aria-label="Main">
-            {NAV.map(n => (
-              <NavLink key={n.to} to={n.to} className={({ isActive }) => `hdr-link ${isActive || (n.to === '/reference' && /^\/(charts|introduction|pronunciation)/.test(loc.pathname)) || (n.to === '/drills' && /^\/drill\//.test(loc.pathname)) ? 'is-active' : ''}`}>
-                {n.label}
-              </NavLink>
-            ))}
-          </nav>
-          <div className="hdr-cta">
-            {!hideCta && <Link to={to} state={{ courseResume: true }} className="btn btn-primary btn-sm">{ctaLabel}</Link>}
-            <button ref={toggleRef} className="hdr-burger" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="site-menu" onClick={toggleMenu}>
-              <span /><span /><span />
-            </button>
-          </div>
-        </div>
-        {progress && <Motion.div className="hdr-progress" style={{ scaleX: bar }} />}
-      </header>
-
-      <AnimatePresence>
-        {open && (
-          <Motion.div
-            id="site-menu"
-            className="sheet"
-            initial={{ clipPath: 'inset(0 0 100% 0)' }}
-            animate={{ clipPath: 'inset(0 0 0% 0)' }}
-            exit={{ clipPath: 'inset(0 0 100% 0)' }}
-            transition={{ duration: .55, ease: [.76, 0, .24, 1] }}
-          >
-            <nav className="sheet-nav" aria-label="Menu">
-              {[{ to: '/', label: 'Home' }, ...MENU_NAV].map((n, i) => (
-                <Motion.div key={n.to} initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: .18 + i * .05, duration: .6, ease: [.16, 1, .3, 1] }}>
-                  <Link to={n.to} className="sheet-link display">{n.label}</Link>
-                </Motion.div>
+        <header ref={headerRef} className={`hdr${hidden ? ' is-hidden' : ''}${scrolled ? ' is-scrolled' : ''}`}>
+          <div className="hdr-in">
+            <Wordmark inert={open} />
+            {/* Contents.jsx inserts the compact chapter controls here. */}
+            <div className="hdr-chapter" id="hdr-chapter" inert={open} />
+            <nav className="hdr-nav" aria-label="Main" inert={open}>
+              {NAV.map(entry => (
+                <NavLink key={entry.to} to={entry.to} className={({ isActive }) => `hdr-link${isActive || entry.related?.test(pathname) ? ' is-active' : ''}`}>
+                  {entry.label}
+                </NavLink>
               ))}
             </nav>
-            <div className="sheet-foot">
-              <Link to={to} state={{ courseResume: true }} className="btn btn-primary">{ctaLabel} <EntryMotif size={20} /></Link>
-              {other && <Link to={other.to} state={{ courseResume: true, courseDetour: true }} className="btn btn-ghost">{other.label}</Link>}
-              <Link to="/reference" className="btn btn-ghost">Pronunciation and reference</Link>
+            <div className="hdr-cta">
+              {!hideCta && <Link to={courseAction.to} state={{ courseResume: true }} className="btn btn-primary btn-sm" inert={open}>{courseAction.label}</Link>}
+              <button ref={toggleRef} type="button" className="hdr-burger" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls={open ? 'site-menu' : undefined} onClick={toggleMenu}>
+                <span /><span />
+              </button>
             </div>
-          </Motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+          {progress && <Motion.div className="hdr-progress" style={{ scaleX: bar }} />}
+        </header>
+
+        <AnimatePresence>
+          {open && <MenuSheet {...courseAction} onNavigate={() => setMenuLocation(null)} />}
+        </AnimatePresence>
       </div>
     </>
   )
@@ -186,40 +200,46 @@ export function Header({ progress = false }) {
 export function Footer() {
   const compact = useLocation().pathname === '/'
   return (
-    <footer className={`ftr${compact ? ' ftr--compact' : ''}`}>
-      <div className="ftr-in">
-        <div className="ftr-grid">
-          <div className="ftr-brand">
-            {compact ? <Wordmark /> : <p className="ftr-big display">Learn Sāmoan.<br />One sentence<br />at a time.</p>}
-          </div>
-          <div className="ftr-col">
-            <h2>Learn</h2>
-            <Link to="/chapters">All {CHAPTER_COUNT} chapters</Link>
-            <Link to="/chapters/1">Chapter 1</Link>
-            <Link to="/drills">Drills</Link>
-            <Link to="/quizzes">Quizzes</Link>
-            <Link to="/cards">Flip cards</Link>
-            <Link to="/games">Games</Link>
-          </div>
-          <div className="ftr-col">
-            <h2>Reference</h2>
-            <Link to="/introduction">Sounds and spelling</Link>
-            <Link to="/pronunciation">Pronunciation guide</Link>
-            <Link to="/alphabet">The alphabet</Link>
-            <Link to="/greetings">Greetings</Link>
-            <Link to="/charts">Reference charts</Link>
-            <Link to="/dictionary">Dictionary</Link>
-            <Link to="/word-lists">Word lists</Link>
-          </div>
-          <div className="ftr-col">
-            <h2>The course</h2>
-            <span className="ftr-note">{CHAPTER_COUNT} chapters, Beginner to Advanced.</span>
-            <span className="ftr-note">Every chapter has worked examples, exercises with answers and a 10-question quiz.</span>
-          </div>
+    <footer className={`ftr band grain${compact ? ' ftr--compact' : ''}`}>
+      <div className="ftr-band" aria-hidden="true">
+        {Array.from({ length: 80 }, (_, index) => (
+          <Tile key={index} kind={index % 2 ? 'ring' : 'block'} invert={index % 2 === 1} />
+        ))}
+      </div>
+      <div className="wrap ftr-grid">
+        <div className="ftr-brand">
+          {compact ? <Wordmark /> : <>
+            <Tile kind="block" className="ftr-mark" />
+            <p className="ftr-big display">{COURSE_NAME}.<br />One sentence<br />at a time.</p>
+          </>}
         </div>
-        <div className="ftr-colophon">
-          <span>{COURSE_NAME} · © 2026 Andrew Joakim</span>
+        <div className="ftr-col">
+          <h2>Learn</h2>
+          <Link to="/chapters">All {CHAPTER_COUNT} chapters</Link>
+          <Link to="/chapters/1">Chapter 1</Link>
+          <Link to="/drills">Drills</Link>
+          <Link to="/games">Games</Link>
+          <Link to="/quizzes">Quizzes</Link>
+          <Link to="/cards">Flip cards</Link>
+          <Link to="/dictionary">Dictionary</Link>
+          <Link to="/charts">Reference charts</Link>
         </div>
+        <div className="ftr-col">
+          <h2>Reference</h2>
+          <Link to="/introduction">Sounds and spelling</Link>
+          <Link to="/pronunciation">Pronunciation guide</Link>
+          <Link to="/alphabet">The alphabet</Link>
+          <Link to="/greetings">Greetings</Link>
+          <Link to="/word-lists">Word lists</Link>
+        </div>
+        <div className="ftr-col">
+          <h2>The course</h2>
+          <span className="ftr-note">{CHAPTER_COUNT} chapters, Beginner to Advanced.</span>
+          <span className="ftr-note">Every chapter has worked examples, exercises with answers and a 10-question quiz.</span>
+        </div>
+      </div>
+      <div className="wrap ftr-colophon">
+        <span>{COURSE_NAME} · © 2026 Andrew Joakim</span>
       </div>
     </footer>
   )

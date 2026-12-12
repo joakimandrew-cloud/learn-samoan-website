@@ -151,81 +151,54 @@ export function List({ ordered, items }) {
   )
 }
 
-/* Words to Learn: source groups share one deck, with each source label kept above its own
-   words (DECISIONS 2026-06-16: one merged table). The white mix (DECISIONS 2026-12-02) draws
-   each group twice from the same rows: index cards at 700 px and wider, a ruled table of word
-   and meaning below that, with the group's count under it. lesson.css shows one of the two. */
-const nn = number => String(number).padStart(2, '0')
-
+// The same word groups feed the reading table and the practice deck at every width.
+// Keep the chapter's own heading, notes and column labels beside each group's rows.
 export function WordCards({ groups, lesson }) {
   const tables = useMemo(() => groups.map(group => group.table), [groups])
   const words = useMemo(() => lessonCards(tables, lesson), [tables, lesson])
   const [view, setView] = useState('table')
   const helpId = useId()
-  // Each group's first card number, so the cards count through the chapter's words in order.
-  const firsts = groups.reduce((out, group, index) => [...out, index ? out[index - 1] + groups[index - 1].table.body.length : 1], [])
   return (
     <div className="words">
       <div className="words-toolbar">
-        <p>{words.length} words from this chapter</p>
+        <p>{words.length} {words.length === 1 ? 'word' : 'words'} from this chapter</p>
         <div className="words-view-options" role="group" aria-label="Vocabulary view" aria-describedby={helpId}>
-          <button type="button" className="btn" aria-pressed={view === 'table'} onClick={() => setView('table')}>Read the table</button>
-          <button type="button" className="btn" aria-pressed={view === 'cards'} onClick={() => setView('cards')}>Practise with flip cards</button>
+          <button type="button" aria-pressed={view === 'table'} onClick={() => setView('table')}>Read the table</button>
+          <button type="button" aria-pressed={view === 'cards'} onClick={() => setView('cards')}>Practise with flip cards</button>
         </div>
       </div>
       <p className="words-view-help" id={helpId}>Scan every word in the table, or use flip cards to test yourself one word at a time.</p>
       {view === 'table' ? (
-        <div className="words-groups">
-          {groups.map((group, groupIndex) => {
-            const [wordHead, ...restHeads] = group.table.head
-            const count = group.table.body.length
-            return (
-              <section className="words-group" key={`${lesson}-${groupIndex}`}>
-                {group.label && (
-                  <p className="words-group-label">
-                    {groups.length > 1 && <span className="words-group-n" aria-hidden="true">{nn(groupIndex + 1)}</span>}
-                    <span><Md text={group.label} /></span>
-                  </p>
-                )}
-                {group.note && <p className="words-group-note"><Md text={group.note} /></p>}
-                <ul className="words-cards">
+        <div className="tbl-wrap words-table">
+          <div className="tbl-scroll">
+            <table className="tbl" aria-label={`Chapter ${lesson} vocabulary`}>
+              {groups.map((group, groupIndex) => (
+                <tbody className="words-group" key={`${lesson}-${groupIndex}`}>
+                  {(group.label || group.note) && (
+                    <tr className="words-group-label">
+                      <th scope="rowgroup" colSpan={group.table.head.length}>
+                        {group.label && <Md text={group.label} />}
+                        {group.note && <p className="words-group-note"><Md text={group.note} /></p>}
+                      </th>
+                    </tr>
+                  )}
+                  <tr className="words-group-cols">{group.table.head.map((heading, index) => <th key={index} scope="col"><Md text={heading} /></th>)}</tr>
                   {group.table.body.map((row, rowIndex) => (
-                    <li className="word-card" key={rowIndex}>
-                      <span className="word-card-top">
-                        <span><Md text={wordHead} /></span>
-                        <span>{`${nn(firsts[groupIndex] + rowIndex)} / ${nn(words.length)}`}</span>
-                      </span>
-                      <T className="word-card-w">{plainInline(row[0])}</T>
-                      {row.slice(1).map((cell, cellIndex) => (
-                        <span className="word-card-row" key={cellIndex}>
-                          <span className="word-card-k"><Md text={restHeads[cellIndex] ?? ''} /></span>
-                          <span className="word-card-m"><Md text={cell} /></span>
-                        </span>
-                      ))}
-                    </li>
+                    <tr className="words-row" key={`${groupIndex}-${rowIndex}`}>
+                      {row.map((cell, cellIndex) => <td key={cellIndex}>{cellIndex === 0 ? <T>{plainInline(cell)}</T> : <Md text={cell} />}</td>)}
+                    </tr>
                   ))}
-                </ul>
-                <table className="words-tab">
-                  <thead><tr>{group.table.head.map((heading, index) => <th key={index} scope="col"><Md text={heading} /></th>)}</tr></thead>
-                  <tbody>
-                    {group.table.body.map((row, rowIndex) => (
-                      <tr className="words-row" key={rowIndex}>
-                        {row.map((cell, cellIndex) => <td key={cellIndex}>{cellIndex === 0 ? <T>{plainInline(cell)}</T> : <Md text={cell} />}</td>)}
-                      </tr>
-                    ))}
-                  </tbody>
-                  <tfoot><tr><td colSpan={group.table.head.length}>{`${count} ${count === 1 ? 'word' : 'words'}`}</td></tr></tfoot>
-                </table>
-              </section>
-            )
-          })}
+                </tbody>
+              ))}
+            </table>
+          </div>
         </div>
       ) : (
         <EmbeddedWordDeck key={lessonDeckKey(lesson)} words={words} lesson={lesson} />
       )}
-      <Link to={`/cards?chapter=${lesson}`} className="btn btn-ghost words-cta">
-          <span>Open the full Chapter {lesson} deck</span>
-          <EntryMotif size={20} />
+      <Link to={`/cards?chapter=${lesson}`} className="words-cta">
+        <span>Open the full Chapter {lesson} deck</span>
+        <EntryMotif size={20} />
       </Link>
     </div>
   )

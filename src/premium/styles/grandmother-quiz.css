@@ -7,8 +7,7 @@
 .gq-stage { max-width: 780px; }
 .gq-progress { display: flex; align-items: center; gap: 18px; margin-bottom: 16px; }
 .gq-progress .qz-count { flex: none; margin: 0; }
-/* The sentence stands in the 2 px ink frame the chapter quiz uses. */
-.gq .gq-card { max-width: none; margin: 0; padding: 26px 32px 30px; border: 2px solid var(--rule); background: var(--paper); }
+.gq .gq-card { max-width: none; margin: 0; padding: 26px 32px 30px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper-soft); }
 .gq .qz-why { margin-top: 18px; }
 .gq-phrase { margin: 8px 0 18px; color: var(--red); font-size: clamp(30px, 5.4vw, 46px); font-weight: 600; line-height: 1.14; overflow-wrap: anywhere; }
 .gq-prompt { margin: 0 0 16px; font: 650 17px/1.4 var(--f-ui); }

@@ -26,7 +26,7 @@ function ResumeCard({ done }) {
   const complete = done.size === CHAPTER_COUNT
   const context = { start: 'Your first chapter', resume: 'Continue reading', next: 'Up next', review: 'Review' }
   return (
-    <Motion.aside className="resume" data-first={kind === 'start'} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, delay: .2, ease: [.16, 1, .3, 1] }}>
+    <Motion.aside className="resume band grain" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, delay: .2, ease: [.16, 1, .3, 1] }}>
       <div className="resume-top">
         <span className="resume-k">{complete ? 'Course complete' : context[kind]}</span>
         <span className="resume-n display" aria-hidden="true">{String(lesson.chapter).padStart(2, '0')}</span>
@@ -35,10 +35,10 @@ function ResumeCard({ done }) {
       {lesson.example && (
         <p className="resume-ex"><T>{lesson.example.samoan}</T> <span><Md text={lesson.example.english} /></span></p>
       )}
-      <Link to={to} state={{ courseResume: true }} className="btn resume-btn">
+      <Link to={to} state={{ courseResume: true }} className="btn btn-primary">
         {label} <EntryMotif size={20} />
       </Link>
-      {other && <Link to={other.to} state={{ courseResume: true, courseDetour: true }} className="btn btn-sm">{other.label}</Link>}
+      {other && <Link to={other.to} state={{ courseResume: true, courseDetour: true }} className="btn btn-ghost btn-sm">{other.label}</Link>}
       <div className="resume-meter" aria-label={`${done.size} of ${CHAPTER_COUNT} chapters complete`}>
         <ChapterDots layout="line" tone="light" count={chapters.length} filled={[...done]} />
         <span>{done.size} of {CHAPTER_COUNT} complete</span>
@@ -91,7 +91,7 @@ function Row({ c, i, done }) {
           </span>
         )}
         <span className="row-end" aria-hidden="true">
-          {done ? <span className="row-check">✓</span> : <EntryMotif className="entry-row" size={20} />}
+          {done ? <span className="row-check">✓</span> : <span className="row-arr" />}
         </span>
       </Link>
     </Motion.li>
@@ -134,7 +134,7 @@ export default function Lessons() {
         <div className="wrap lx-hero-grid">
           <div>
             <Motion.p className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .05 }}>Beginner to advanced</Motion.p>
-            <h1 className="lx-h1 display">Browse {CHAPTER_COUNT} chapters</h1>
+            <h1 className="lx-h1 display"><span className="lx-line">Browse {CHAPTER_COUNT}</span>{' '}<span className="lx-line">chapters</span></h1>
             <Motion.p className="lx-lead" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .35, duration: .8 }}>
               Every chapter has worked examples, exercises with answers and a 10-question quiz. Start at the beginning or find the chapter you need.
             </Motion.p>
@@ -148,8 +148,14 @@ export default function Lessons() {
           <label className="lx-search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
             <span className="visually-hidden">Search chapters</span>
-            <input ref={inputRef} value={query} onChange={e => setQuery(e.target.value)} placeholder="Search chapters" />
+            <input ref={inputRef} value={query} onChange={e => setQuery(e.target.value)} placeholder="Search" />
             {query && <button className="lx-clear" onClick={() => { setQuery(''); inputRef.current?.focus() }} aria-label="Clear search">×</button>}
+          </label>
+          <label className="lx-level-sel">
+            <span className="visually-hidden">Level</span>
+            <select value={level} onChange={e => setLevel(e.target.value)}>
+              {LEVELS.map(l => <option key={l.key} value={l.key}>{l.key === 'all' ? 'All levels' : l.name}</option>)}
+            </select>
           </label>
           <span id="lx-level-label" className="visually-hidden">Level</span>
           <div className="seg" role="radiogroup" aria-labelledby="lx-level-label">

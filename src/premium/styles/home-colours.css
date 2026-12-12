@@ -1,0 +1,106 @@
+/* Homepage palettes. Teaching and feedback surfaces keep their own colours. */
+.wr-home[data-home-theme] {
+  --home-accent: var(--red);
+  --home-accent-deep: var(--red-deep);
+  --home-accent-soft: var(--red-soft);
+  --home-eyebrow: var(--home-accent);
+  --home-ink: #171717;
+  --home-muted: #5c5c5c;
+  --home-hero: #fff;
+  --home-sentence: #fff;
+  --home-course: #171717;
+  --home-course-muted: #c9c5bf;
+  --home-access: #f2f2f0;
+  --home-focus: var(--home-accent-deep);
+
+  --wr-red: var(--home-accent);
+  --wr-red-deep: var(--home-accent-deep);
+  --wr-red-pale: var(--home-accent-soft);
+  --wr-ink: var(--home-ink);
+  --wr-muted: var(--home-muted);
+  --wr-wash: var(--home-access);
+  color: var(--home-ink);
+  background: var(--home-hero);
+}
+
+.wr-home[data-home-theme='black'] {
+  --home-accent: #91411f;
+  --home-accent-deep: #6f2f15;
+  --home-accent-soft: #f0d5c3;
+  --home-eyebrow: #873817;
+  --home-ink: #211b18;
+  --home-muted: #665950;
+  --home-hero: #f7f0e8;
+  --home-sentence: #fffaf5;
+  --home-course: #211b18;
+  --home-course-muted: #d8c8bc;
+  --home-access: #eee4d8;
+  --home-focus: #6f2f15;
+}
+
+.wr-home[data-home-theme='blue'] {
+  --home-accent: #1746ae;
+  --home-accent-deep: #102f78;
+  --home-accent-soft: #dce8ff;
+  --home-eyebrow: #1746ae;
+  --home-ink: #101a30;
+  --home-muted: #4d5b75;
+  --home-hero: #f2f7ff;
+  --home-sentence: #fff;
+  --home-course: #101a30;
+  --home-course-muted: #c3cfe6;
+  --home-access: #dce9ff;
+  --home-focus: #102f78;
+}
+
+.wr-home[data-home-theme='white'] {
+  --home-accent: #171717;
+  --home-accent-deep: #000;
+  --home-accent-soft: #ededeb;
+  --home-eyebrow: #171717;
+  --home-ink: #171717;
+  --home-muted: #5c5c5c;
+  --home-hero: #fff;
+  --home-sentence: #fbfbfa;
+  --home-access: #fff;
+  --home-focus: var(--red);
+}
+
+.wr-home[data-home-theme] .wr-home__hero { background: var(--home-hero); }
+.wr-home[data-home-theme] .wr-home__sentence { background: var(--home-sentence); }
+.wr-home[data-home-theme] .wr-home__course { background: var(--home-course); }
+.wr-home[data-home-theme] .wr-home__eyebrow { color: var(--home-eyebrow); }
+.wr-home[data-home-theme] .wr-home__hero-lede { color: var(--home-muted); }
+.wr-home .wr-home-colour { width: fit-content; margin: 0 auto; padding: 0; border: 0; }
+.wr-home .wr-home-colour legend,
+.wr-home .wr-home-colour__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wr-home .wr-home-colour__options { display: flex; gap: 0; }
+.wr-home .wr-home-colour__option { position: relative; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; }
+.wr-home .wr-home-colour__option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.wr-home .wr-home-colour__swatch { width: 20px; height: 20px; border: 1px solid #17171733; border-radius: 50%; box-shadow: 0 0 0 3px var(--home-hero), 0 0 0 4px transparent; transition: box-shadow .18s; }
+.wr-home .wr-home-colour__swatch[data-colour='navy'] { background: var(--red); }
+.wr-home .wr-home-colour__swatch[data-colour='black'] { background: #211b18; }
+.wr-home .wr-home-colour__swatch[data-colour='blue'] { background: #8abaff; }
+.wr-home .wr-home-colour__swatch[data-colour='white'] { background: #fff; border-color: #8a8a8a; }
+.wr-home .wr-home-colour__option:hover .wr-home-colour__swatch { box-shadow: 0 0 0 3px var(--home-hero), 0 0 0 4px #17171766; }
+.wr-home .wr-home-colour__option input:checked + .wr-home-colour__swatch { box-shadow: 0 0 0 3px var(--home-hero), 0 0 0 5px var(--home-ink); }
+.wr-home .wr-home-colour__option input:focus-visible + .wr-home-colour__swatch { outline: 3px solid var(--home-focus); outline-offset: 6px; }
+
+.wr-home[data-home-theme] .wr-home__hero,
+.wr-home[data-home-theme] .wr-home__sentence,
+.wr-home[data-home-theme] .wr-home__practice,
+.wr-home[data-home-theme] .wr-home__course {
+  transition-property: color, background-color, border-color;
+  transition-duration: .22s;
+  transition-timing-function: ease;
+}
+.wr-home[data-home-theme] .wr-home__button { transition: background-color .22s, color .22s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wr-home[data-home-theme] .wr-home__hero,
+  .wr-home[data-home-theme] .wr-home__sentence,
+  .wr-home[data-home-theme] .wr-home__practice,
+  .wr-home[data-home-theme] .wr-home__course,
+  .wr-home[data-home-theme] .wr-home__button,
+  .wr-home .wr-home-colour__swatch { transition: none; }
+}

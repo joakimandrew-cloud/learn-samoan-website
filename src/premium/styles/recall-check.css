@@ -2,19 +2,19 @@
 
 .pl .recall-check {
   margin-top: clamp(44px, 7vw, 72px);
-  color: #10254c;
+  color: var(--ink);
   scroll-margin-top: calc(var(--chapter-control-h) + 24px);
 }
 
 .recall-title {
   margin: 0;
-  font: 730 clamp(25px, 3vw, 32px)/1.15 var(--f-ui);
-  letter-spacing: -.035em;
+  font: 800 clamp(26px, 2.6vw, 36px)/1.04 var(--f-display);
+  text-transform: uppercase;
 }
 
 .recall-instruction {
   margin: 6px 0 16px;
-  color: #435674;
+  color: var(--muted);
   font: 430 15px/1.5 var(--f-ui);
 }
 
@@ -30,8 +30,9 @@
 
 .recall-item {
   padding: 14px clamp(14px, 2.15vw, 20px);
-  border: 1px solid #c8d3e5;
-  background: #f2f6fd;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper-soft);
   overflow-wrap: anywhere;
 }
 
@@ -43,7 +44,7 @@
 
 .recall-english {
   margin: 8px 0 0;
-  color: #304567;
+  color: var(--muted);
   font: 430 15px/1.5 var(--f-ui);
 }
 
@@ -57,14 +58,15 @@
 .recall-btn {
   min-height: 44px;
   padding: 5px 9px;
-  border: 1px solid #7286a8;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
   background: #fff;
   font: 600 13px/1.25 var(--f-ui);
 }
 
 .recall-btn:hover {
   border-color: var(--red);
-  background: #e5edfc;
+  background: var(--red-soft);
 }
 
 .recall-btn[aria-pressed='true'] {

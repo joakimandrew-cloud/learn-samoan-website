@@ -216,10 +216,10 @@ function QuizPage({ fullQuiz, n, lesson }) {
       <div className="qz-top">
         <div className="qz-top-in">
           {practice
-            ? <button type="button" className="qz-close" onClick={backToResult} aria-label="Leave practice, back to quiz result"><span aria-hidden="true">←</span> Quiz result</button>
-            : <Link to={`/chapters/${n}`} className="qz-close" aria-label={`Leave quiz, back to Chapter ${n}`}><span aria-hidden="true">←</span> Chapter {n}</Link>}
+            ? <button type="button" className="qz-close" onClick={backToResult} aria-label="Leave practice, back to quiz result"><span aria-hidden="true">×</span></button>
+            : <Link to={`/chapters/${n}`} className="qz-close" aria-label={`Leave quiz, back to Chapter ${n}`}><span aria-hidden="true">×</span></Link>}
           <div className="qz-title">
-            <span className="qz-k">{practice ? 'Practice' : 'Quiz'}</span>
+            <span className="qz-k">{practice ? 'Practice' : `Chapter ${n} quiz`}</span>
             <span className="qz-t">{practice ? `Quiz score ${originalScore} of ${fullTotal}` : <Md text={lesson?.title || ''} />}</span>
           </div>
           <div className="qz-segs" role="progressbar" aria-valuemin="1" aria-valuemax={total} aria-valuenow={idx + 1} aria-label={`${practice ? 'Practice question' : 'Question'} ${idx + 1} of ${total}`}>

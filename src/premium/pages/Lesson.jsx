@@ -35,7 +35,6 @@ import { SteppedExercises, SteppedSet } from '../components/lesson/SteppedExerci
 import { useChapterReading } from '../lib/chapter-reading.js'
 import RecallCheck from '../components/lesson/RecallCheck.jsx'
 import Contents from '../components/lesson/Contents.jsx'
-import ChapterDots from '../components/ChapterDots.jsx'
 import quickPractice from '@app/data/quick-practice.json'
 import { CHAPTER_COUNT } from '@app/lib/course.js'
 import { Tile } from '../components/Tile.jsx'
@@ -49,7 +48,6 @@ import '../styles/lesson.css'
 import '../styles/lesson-experience.css'
 import '../styles/source-core.css'
 import '../styles/chapter-page.css'
-import '../styles/reader-type.css'
 
 const COLOURS = lessonColours(chapters, lessonLevel)
 
@@ -259,20 +257,16 @@ function Finish({ n, meta, next, exStats, vocabCount, firstUnfinishedHref }) {
   const finish = () => { markLessonDone(n); setPressed(true) }
 
   return (
-    <section className={`finish ${isDone ? 'is-done' : ''}`} id="finish">
+    <section className={`finish band grain ${isDone ? 'is-done' : ''}`} id="finish">
       <AnimatePresence mode="wait" initial={false}>
         {!isDone ? (
           <Motion.div key="ask" className="finish-ask" exit={{ opacity: 0 }} transition={{ duration: .2 }}>
-            <div className="finish-cell">
-              <p className="finish-k"><span className="label-box">End of Chapter {n}</span></p>
-              <h2 className="finish-h display">Ready to mark it done?</h2>
-            </div>
-            <div className="finish-cell">
-              {exStats.total > 0 && (
-                <p className="finish-p">You have answered {exStats.answered} of {exStats.total} exercise items{exStats.answered < exStats.total ? '. You can finish now and come back to the rest.' : '.'}</p>
-              )}
-              <button type="button" className="btn btn-primary finish-b" onClick={finish}>Finish Chapter {n} <EntryMotif size={20} /></button>
-            </div>
+            <p className="finish-k">End of Chapter {n}</p>
+            <h2 className="finish-h display">Ready to mark it done?</h2>
+            {exStats.total > 0 && (
+              <p className="finish-p">You have answered {exStats.answered} of {exStats.total} exercise items{exStats.answered < exStats.total ? '. You can finish now and come back to the rest.' : '.'}</p>
+            )}
+            <button type="button" className="btn btn-primary finish-b" onClick={finish}>Finish Chapter {n} <EntryMotif size={20} /></button>
           </Motion.div>
         ) : (
           <div key="done" className="finish-done">
@@ -286,7 +280,7 @@ function Finish({ n, meta, next, exStats, vocabCount, firstUnfinishedHref }) {
               <Motion.span className="finish-check" initial={pressed ? { opacity: 0 } : false} animate={{ opacity: 1 }} transition={{ duration: .25 }}>✓</Motion.span>
             </div>
             <LessonFish className="finish-fish" />
-            <p className="finish-k"><span className="label-box">Chapter {n} complete</span></p>
+            <p className="finish-k">Chapter {n} complete</p>
             <h2 className="finish-h display"><Md text={meta.title} />. Done.</h2>
             <p className="finish-p">
               {exStats.answered > 0 ? `You got ${exStats.right} of ${exStats.answered} right first time. ` : ''}
@@ -306,21 +300,22 @@ function Hero({ n, meta, lesson, ctx, length }) {
   const intro = lesson?.intro || []
   const closing = intro.at(-1)?.type === 'hr'
   const body = closing ? intro.slice(0, -1) : intro
-  const cells = length ? length.split(', ') : []
   // A title with a very long word ("Counterfactuals") is set a little smaller on a phone, so the word stays whole.
   const longWord = String(meta.title).replace(/[*_]/g, '').split(/\s+/).some(word => [...word].length >= 15)
   return (
     <header className="ls-hero pl-hero">
       <div className="pl-col">
-        <div className="pl-info" style={{ '--cells': cells.length }}>
-          <p className="pl-kicker"><span className="label-box">{`Chapter ${n} of ${CHAPTER_COUNT}`}</span></p>
-          {cells.map(cell => <p key={cell} className="pl-info-cell">{cell}</p>)}
-        </div>
+        <nav className="pl-crumbs" aria-label="Breadcrumb">
+          <Tile {...lessonTile(n)} framed className="pl-crumb-tile" />
+          <Link to="/chapters" className="pl-crumb-a">Chapters</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Chapter {n} of {CHAPTER_COUNT}</span>
+        </nav>
         <h1 id="chapter-introduction" tabIndex={-1} className={`ls-h1 display ${longWord ? 'is-long-word' : ''}`}><Md text={meta.title} /></h1>
         {body.map((block, i) => (block.type === 'p'
           ? <p key={i} className="ls-intro"><Md text={block.text} /></p>
           : block.type === 'hr' ? <hr key={i} className="ls-intro-rule" /> : <div key={i} className="ls-intro-block"><RenderBlock block={block} n={n} ctx={ctx} /></div>))}
-        <div className="pl-map"><ChapterDots filled={[n]} /></div>
+        {length && <p className="pl-length">{length}</p>}
       </div>
     </header>
   )

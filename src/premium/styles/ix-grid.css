@@ -28,14 +28,15 @@
 .ix-grid-rowh { align-self: center; padding-right: 8px; }
 .ix-grid-span { grid-column: 2 / -1; display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 11px; }
 .ix-grid-span::before, .ix-grid-span::after { content: ''; flex: 1; height: 1px; background: var(--line-strong); }
-.ix-grid-td { display: grid; min-width: 0; }
+.ix-grid-td { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
 
 /* Cells: the .cb-chip, centred and filling its square */
-.ix-grid .ix-grid-cell { width: 100%; min-height: 64px; padding: 8px 6px; align-items: center; gap: 3px; text-align: center; }
-.ix-grid .ix-grid-cell .ix-grid-sm { font-size: 22px; line-height: 1.1; opacity: 1; }
+/* Keep text contrast in sync with the highlight as it moves between cells. */
+.ix-grid .ix-grid-cell { transition: border-color .15s ease; width: 100%; min-height: 64px; padding: 8px 6px; align-items: center; gap: 3px; text-align: center; }
+.fig .ix-grid .ix-grid-cell .ix-grid-sm { font-size: 22px; line-height: 1.1; opacity: 1; }
 .ix-grid .ix-grid-cell .ix-grid-en { font-size: 11.5px; line-height: 1.3; color: var(--muted); opacity: 1; overflow-wrap: anywhere; }
 .ix-grid .ix-grid-cell.is-on .ix-grid-en { color: rgba(255, 255, 255, .9); }
-.ix-grid-empty { min-height: 64px; border: 1.5px dashed var(--faint); opacity: .55; }
+.ix-grid-empty { border-radius: 12px; min-height: 64px; border: 1.5px dashed var(--faint); opacity: .55; }
 
 /* Find the form: green when found first time, a dashed green edge when found
    after a miss, red and a shake when wrong, a ring round the answer. */
@@ -78,6 +79,7 @@
 .ix-grid-again:hover { border-color: var(--red-deep); background: var(--red-deep); }
 
 @media (max-width: 640px) {
+  .wr-inner .pl .ix-fig--grid { margin-inline: calc(-1 * var(--gutter)); padding-inline: 12px; border-inline: 0; border-radius: 0; }
   .ix-grid { --ix-gap: 6px; }
   .ix-grid-mode { display: grid; width: 100%; }
   .ix-grid-mode button { padding: 0 8px; font-size: 13.5px; }
@@ -88,7 +90,7 @@
   .ix-grid-corner { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .ix-grid-span { grid-column: 1 / -1; }
   .ix-grid .ix-grid-cell { min-height: 56px; padding: 7px 4px; }
-  .ix-grid .ix-grid-cell .ix-grid-sm { font-size: 19px; }
+  .fig .ix-grid .ix-grid-cell .ix-grid-sm { font-size: clamp(15.5px, 4.72vw, 19px); overflow-wrap: anywhere; }
   .ix-grid .ix-grid-cell .ix-grid-en { font-size: 11px; }
   .ix-grid-empty { min-height: 56px; }
   .ix-grid-panel { padding: 16px 14px 14px; }
